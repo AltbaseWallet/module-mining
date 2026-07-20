@@ -48,18 +48,23 @@ views over the same normalized config.
 
 The Mining module has its own signed GitHub release channel and can advance
 independently while the host wallet remains on the same release. Version
-`0.1.6` starts release epoch 2 so it safely replaces the earlier development
-line that ended at `0.1.25`. Later releases in epoch 2 use normal semantic
-version ordering.
+`0.1.6` is the first public stable release of the module and is compatible
+with Altbase Wallet `0.1.6`.
 
 ## Release contract
 
 - Repository: `AltbaseWallet/module-mining`
 - Stable tag for this release: `v0.1.6`
-- Module archive: `altbase-mining-module-0.1.6.tar.gz`
+- Automatic-update archive: `altbase-mining-module-0.1.6.tar.gz`
+- Windows x64: `altbase-mining-module-0.1.6-windows-x64.tar.gz`
+- Linux x64: `altbase-mining-module-0.1.6-linux-x64.tar.gz`
+- macOS Intel: `altbase-mining-module-0.1.6-macos-x64.tar.gz`
+- macOS Apple Silicon: `altbase-mining-module-0.1.6-macos-arm64.tar.gz`
 - Signed manifest: `altbase-mining-module-0.1.6.manifest.json`
 - Signature: Ed25519 with the Altbase Mining release key embedded in the wallet
-- Package format: one OS-neutral module archive for all supported desktop hosts
+- Package format: signed OS-neutral module code published under explicit
+  platform names; miner executables are selected and downloaded separately for
+  the active host platform
 
 The user starts installation from the wallet. The wallet reads the latest
 stable GitHub release, validates the signed manifest, downloads the exact
@@ -99,7 +104,8 @@ Create the signed GitHub release assets from any supported development host:
 npm run release:mining
 ```
 
-The command writes the two upload-ready assets to `release/mining-module/`.
+The command writes the signed manifest, the backward-compatible automatic-update
+archive, and four platform-labelled archives to `release/mining-module/`.
 
 The frontend vendors Lucide `0.468.0` locally under `frontend/vendor` so an
 installed module never executes UI code from a CDN. The upstream ISC license is
