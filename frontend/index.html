@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Altbase Mining</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/lucide.js"></script>
+</head>
+<body>
+  <div class="wallet-shell">
+    <section class="wallet-workspace">
+      <main class="wallet-main">
+        <section class="screen" data-view="install">
+          <div class="page-title">
+            <div>
+              <h1>Mining</h1>
+              <p>Optional module</p>
+            </div>
+          </div>
+
+          <div class="install-layout">
+            <section class="panel install-main">
+              <div class="module-mark"><i data-lucide="pickaxe"></i></div>
+              <span class="status-pill verified"><i data-lucide="badge-check"></i> Signed by Altbase</span>
+              <h2>Install Mining module</h2>
+              <p class="lead">Add mining controls without placing miner binaries inside the base wallet.</p>
+
+              <div class="module-facts">
+                <div><span>Module version</span><strong id="install-module-version">0.1.6</strong></div>
+                <div><span>Install source</span><strong id="install-module-source">Signed wallet fallback</strong></div>
+                <div><span>Publisher</span><strong>Altbase</strong></div>
+                <div><span>Verification</span><strong>Ed25519 + SHA-256</strong></div>
+              </div>
+
+              <div class="permission-list">
+                <h3>Module permissions</h3>
+                <div><i data-lucide="network"></i><span><strong>Network access</strong><small>Configured pools and direct miner downloads</small></span></div>
+                <div><i data-lucide="cpu"></i><span><strong>Hardware information</strong><small>CPU and GPU identity for compatible job configuration</small></span></div>
+                <div><i data-lucide="square-terminal"></i><span><strong>Start miner processes</strong><small>Only miners that you explicitly install and start</small></span></div>
+                <div><i data-lucide="folder-cog"></i><span><strong>Module storage</strong><small>Dedicated folder outside wallet and seed data</small></span></div>
+              </div>
+
+              <label class="check-row"><input id="install-confirm-downloads" type="checkbox" /><span>I understand miners are separate third-party downloads and may be detected by antivirus software.</span></label>
+              <label class="check-row"><input id="install-confirm-boundary" type="checkbox" /><span>The Mining module may use public wallet addresses, but never seed phrases or private keys.</span></label>
+
+              <div class="button-row">
+                <button class="button primary" id="install-module" disabled><i data-lucide="download"></i><span>Install module</span></button>
+                <button class="button secondary" id="view-module-manifest"><i data-lucide="file-text"></i><span>View package manifest</span></button>
+              </div>
+              <div class="install-progress" id="install-progress" hidden>
+                <div><span>Verifying package...</span><strong>0%</strong></div>
+                <progress value="0" max="100"></progress>
+              </div>
+            </section>
+
+            <aside class="panel trust-panel">
+              <h3>Security boundary</h3>
+              <div class="trust-item safe"><i data-lucide="key-round"></i><span><strong>No seed access</strong><small>Blocked by module permissions</small></span></div>
+              <div class="trust-item safe"><i data-lucide="package-check"></i><span><strong>Verified package</strong><small>Altbase signature and every packaged file are verified</small></span></div>
+              <div class="trust-item safe"><i data-lucide="trash-2"></i><span><strong>Clean removal</strong><small>All module files can be deleted</small></span></div>
+              <div class="trust-item warning"><i data-lucide="triangle-alert"></i><span><strong>Miner risk remains separate</strong><small>Each optional miner has its own publisher and scan result</small></span></div>
+              <hr />
+              <div class="hash-block"><span>Verification method</span><code>Ed25519 release signature + SHA-256 for every file</code></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen active" data-view="dashboard">
+          <div class="page-title title-actions minimal-mining-header">
+            <div><h1>Mining</h1><p id="dashboard-module-version">Optional module 0.1.6</p></div>
+            <div class="button-row">
+              <button class="button primary" id="quick-start-dashboard"><i data-lucide="play"></i><span>Start mining</span></button>
+              <details class="advanced-menu" id="mining-advanced-menu">
+                <summary class="icon-button" data-tooltip="Advanced mining tools" aria-label="Advanced mining tools"><i data-lucide="sliders-horizontal"></i></summary>
+                <div class="advanced-menu-popover">
+                  <button id="refresh-dashboard"><i data-lucide="refresh-cw"></i><span>Refresh</span></button>
+                  <button id="new-mining-job"><i data-lucide="settings-2"></i><span>Expert setup</span></button>
+                  <button data-screen="miners"><i data-lucide="package"></i><span>Miners</span></button>
+                  <button data-screen="pools"><i data-lucide="waves"></i><span>Pools</span></button>
+                  <button data-screen="logs"><i data-lucide="scroll-text"></i><span>Logs</span></button>
+                  <button data-screen="settings"><i data-lucide="shield-check"></i><span>Module</span></button>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric" id="active-job-metric"><span><i data-lucide="activity"></i> Active jobs</span><strong>0</strong><small>No managed processes</small></div>
+            <div class="metric"><span><i data-lucide="gauge"></i> Total hashrate</span><strong>--</strong><small>No active telemetry</small></div>
+            <div class="metric"><span><i data-lucide="zap"></i> Power</span><strong>--</strong><small>Reported by miner</small></div>
+          </div>
+
+          <section class="panel active-jobs compact-jobs">
+            <div class="section-header"><div><h2>Activity</h2><p>Running and saved miners</p></div></div>
+            <div class="empty-state"><strong>No mining jobs yet</strong><small>Press Start mining. The wallet fills in the technical settings automatically.</small></div>
+          </section>
+
+          <section class="panel mini-console-panel">
+            <div class="section-header"><div><h2>Miner output</h2><p id="mini-console-job">No active miner</p></div><span class="live-indicator" id="mini-console-state">Idle</span></div>
+            <pre id="mining-mini-console">Start a miner to see its latest output.</pre>
+          </section>
+
+        </section>
+
+        <section class="screen" data-view="job">
+          <div class="page-title title-actions">
+            <div><button class="back-button" data-screen="dashboard"><i data-lucide="arrow-left"></i><span>Mining</span></button><h1>New mining job</h1><p>Configure a wallet-managed local miner</p></div>
+            <button class="button secondary" id="save-draft"><i data-lucide="save"></i><span>Save draft</span></button>
+          </div>
+
+          <div class="wizard-layout">
+            <nav class="wizard-steps" aria-label="Mining job steps">
+              <button class="active" data-step="1"><b>1</b><span><strong>Coin</strong><small>Network and algorithm</small></span><i data-lucide="check"></i></button>
+              <button data-step="2"><b>2</b><span><strong>Hardware</strong><small>Devices and limits</small></span><i data-lucide="check"></i></button>
+              <button data-step="3"><b>3</b><span><strong>Miner</strong><small>Software and version</small></span><i data-lucide="check"></i></button>
+              <button data-step="4"><b>4</b><span><strong>Pool</strong><small>Endpoint and payout</small></span><i data-lucide="check"></i></button>
+              <button data-step="5"><b>5</b><span><strong>Config</strong><small>Miner configuration</small></span><i data-lucide="check"></i></button>
+              <button data-step="6"><b>6</b><span><strong>Runtime</strong><small>Behavior and recovery</small></span><i data-lucide="check"></i></button>
+              <button data-step="7"><b>7</b><span><strong>Review</strong><small>Verify and start</small></span><i data-lucide="check"></i></button>
+            </nav>
+
+            <section class="panel wizard-panel">
+              <div class="wizard-page active" data-step-page="1">
+                <div class="section-header"><div><span class="step-label">Step 1 of 7</span><h2>Coin and algorithm</h2><p>Choose what this worker will mine.</p></div></div>
+                <div class="field"><span>Coin</span><select id="job-coin" hidden></select><div class="coin-choice-grid" id="job-coin-choices" role="radiogroup" aria-label="Mineable coins"></div><small id="coin-support-note">Only coins with a wallet-managed miner for this platform are shown.</small></div>
+                <label class="field compact-algorithm-field"><span>Algorithm</span><select id="job-algorithm"><option value="progpowz">ProgPoWZ - GPU</option></select><small>Compatible algorithms update with the selected coin and hardware.</small></label>
+                <div class="hardware-mode-section">
+                  <span class="field-label">Mining hardware</span>
+                  <div class="hardware-mode-selector" id="hardware-mode-selector" role="radiogroup" aria-label="Mining hardware">
+                    <button type="button" data-hardware-mode="cpu" role="radio" aria-checked="false"><i data-lucide="cpu"></i><span><strong>CPU</strong><small>Processor algorithms</small></span><em></em></button>
+                    <button type="button" class="active" data-hardware-mode="gpu" role="radio" aria-checked="true"><i data-lucide="monitor-cog"></i><span><strong>GPU</strong><small>Graphics algorithms</small></span><em></em></button>
+                    <button type="button" data-hardware-mode="asic" role="radio" aria-checked="false"><i data-lucide="router"></i><span><strong>ASIC</strong><small>External hardware</small></span><em></em></button>
+                  </div>
+                  <div class="compatibility-note" id="hardware-compatibility"><i data-lucide="info"></i><span>Select a coin to see supported hardware.</span></div>
+                </div>
+                <div class="field-grid two">
+                  <label class="field"><span>Network</span><select id="job-network"><option value="mainnet">Mainnet</option></select></label>
+                  <label class="field"><span>Job name</span><input id="job-name" value="Zano GPU" maxlength="48" /><small>Shown in the dashboard and logs.</small></label>
+                </div>
+                <div class="field"><span id="job-identity-label">Wallet payout address</span><div class="wallet-identity-display"><code id="job-address">Loading from wallet...</code><button class="icon-button" id="copy-job-address" data-tooltip="Copy public mining identity" aria-label="Copy public mining identity" disabled><i data-lucide="copy"></i></button></div><small id="job-identity-help">Selected automatically from the active wallet. There is no manual address entry.</small></div>
+                <div class="info-banner"><i data-lucide="shield-check"></i><span><strong id="job-identity-status">Waiting for the wallet identity.</strong> Mining payouts will appear as normal incoming wallet transactions after pool payout and network confirmation.</span></div>
+              </div>
+
+              <div class="wizard-page" data-step-page="2">
+                <div class="section-header"><div><span class="step-label">Step 2 of 7</span><h2>Hardware</h2><p>Select detected devices and resource limits.</p></div><button class="button secondary small" id="detect-hardware"><i data-lucide="scan-search"></i><span>Detect again</span></button></div>
+                <div class="hardware-list" id="hardware-device-list"></div>
+                <div class="hardware-tabs segmented">
+                  <button class="active" data-hardware-tab="gpu"><i data-lucide="monitor-cog"></i> GPU controls</button>
+                  <button data-hardware-tab="cpu"><i data-lucide="cpu"></i> CPU controls</button>
+                </div>
+
+                <div class="hardware-pane active" data-hardware-pane="gpu">
+                  <div class="control-grid">
+                    <label class="range-field"><span><b>GPU intensity</b><output id="intensity-output">Auto</output></span><input id="intensity" type="range" min="0" max="100" value="0" /><small>Auto is recommended until a benchmark completes.</small></label>
+                    <label class="range-field"><span><b>GPU shutdown temperature</b><output id="temp-output">78 C</output></span><input id="temp-limit" type="range" min="55" max="90" value="78" /><small>The selected miner stops GPU work at this limit when supported.</small></label>
+                  </div>
+                </div>
+
+                <div class="hardware-pane" data-hardware-pane="cpu">
+                  <div class="control-grid">
+                    <label class="range-field"><span><b>CPU threads</b><output id="cpu-threads-output">1 / 1</output></span><input id="cpu-threads" type="range" min="1" max="1" value="1" /><small>Leave at least two threads free for the wallet and operating system.</small></label>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="wizard-page" data-step-page="3">
+                <div class="section-header"><div><span class="step-label">Step 3 of 7</span><h2>Miner software</h2><p>Select a configured release or the latest upstream version.</p></div><button class="button secondary small" id="refresh-catalog"><i data-lucide="refresh-cw"></i><span>Refresh catalog</span></button></div>
+                <div class="miner-choice-list" id="job-miner-choices"><div class="empty-state"><strong>No miner selected</strong><small>Compatible releases load from the local catalog and upstream repositories.</small></div></div>
+                <div class="field-grid two">
+                  <label class="field"><span>Version</span><select id="job-miner-version"><option value="1.23.2">1.23.2 - latest stable</option></select></label>
+                  <label class="field"><span>Release policy</span><input value="Configured and upstream latest releases" readonly /></label>
+                </div>
+                <div class="artifact-details" id="artifact-details">
+                  <div><span>Publisher source</span><a id="artifact-source" href="#">Select a compatible miner</a></div>
+                  <div><span>Artifact</span><strong id="artifact-name">Not selected</strong></div>
+                  <div><span>SHA-256</span><code id="artifact-sha">--</code></div>
+                  <div><span>Download policy</span><strong><i data-lucide="download"></i> No checksum gate</strong></div>
+                  <div><span>License / fee</span><strong id="artifact-license">--</strong></div>
+                </div>
+              </div>
+
+              <div class="wizard-page" data-step-page="4">
+                <div class="section-header"><div><span class="step-label">Step 4 of 7</span><h2>Pool and payout</h2><p>Choose a verified preset, a saved custom pool or enter an endpoint directly.</p></div><div class="button-row"><button class="button secondary small" data-screen="pools"><i data-lucide="list-filter"></i><span>Browse all pools</span></button><button class="button secondary small" id="add-job-custom-pool"><i data-lucide="bookmark-plus"></i><span>Save custom pool</span></button></div></div>
+                <div class="pool-choice-list" id="job-pool-choices"><div class="empty-state"><strong>No pool selected</strong><small>Pool presets are loaded from the verified local catalog.</small></div></div>
+                <div class="field-grid three">
+                  <label class="field"><span>Pool endpoint</span><input id="job-pool-host" value="pool.woolypooly.com" /></label>
+                  <label class="field"><span>Port</span><input id="job-pool-port" type="number" value="3147" /></label>
+                  <label class="field"><span>Protocol</span><select id="job-pool-protocol"><option value="stratum+ssl">Stratum TCP + TLS</option><option value="stratum+tcp">Stratum TCP</option><option value="wss">Secure WebSocket</option></select></label>
+                </div>
+                <div class="field-grid three">
+                  <label class="field"><span>Worker name</span><input id="job-worker" value="Altbase-PC" maxlength="32" /></label>
+                  <label class="field"><span>Pool username template</span><input id="job-pool-username-template" value="{wallet}.{worker}" maxlength="320" /><small>Allowed placeholders: {wallet} and {worker}.</small></label>
+                  <label class="field"><span>Pool password</span><input id="job-pool-password" type="password" value="x" autocomplete="off" /><small>Non-default values are encrypted by the operating system and never written to the job file.</small></label>
+                </div>
+              </div>
+
+              <div class="wizard-page" data-step-page="5">
+                <div class="section-header">
+                  <div><span class="step-label">Step 5 of 7</span><h2>Miner configuration</h2><p>Edit the configuration produced by the selected miner adapter.</p></div>
+                  <span class="status-pill verified" id="adapter-schema"><i data-lucide="badge-check"></i> Adapter schema</span>
+                </div>
+
+                <div class="config-toolbar">
+                  <div class="config-mode-tabs segmented" role="tablist" aria-label="Configuration mode">
+                    <button class="active" data-config-mode="basic"><i data-lucide="sliders-horizontal"></i> Basic</button>
+                    <button data-config-mode="advanced"><i data-lucide="settings-2"></i> Advanced</button>
+                    <button data-config-mode="raw"><i data-lucide="braces"></i> Raw</button>
+                  </div>
+                </div>
+
+                <div class="config-pane active" data-config-pane="basic">
+                  <div class="field-grid three">
+                    <label class="field"><span>Configuration profile</span><select id="job-profile"><option value="balanced">Balanced - recommended</option><option value="efficiency">Efficiency</option><option value="maximum">Maximum performance</option><option value="custom">Custom</option></select><small>Changes only adapter-owned defaults.</small></label>
+                    <label class="field"><span>Generated target</span><input value="Direct managed process, no command shell" readonly /><small>Selected automatically for each miner.</small></label>
+                    <label class="field"><span>Module config file</span><input id="job-config-file" value="zano-gpu.job.json" /><small>Stored inside this job directory.</small></label>
+                  </div>
+
+                  <div class="resolved-config">
+                    <div class="section-header"><div><h3>Resolved pool variables</h3><p>Values inherited from the Coin and Pool steps.</p></div><span class="status-pill ready">Synchronized</span></div>
+                    <div><span>Pool URL</span><code>--</code><b data-resolved-detail="pool">Configured endpoint</b></div>
+                    <div><span>Username</span><code>--</code><b data-resolved-detail="username">Resolved at process start</b></div>
+                    <div><span>Password</span><code>--</code><b data-resolved-detail="password">Default or encrypted reference</b></div>
+                    <div><span>Devices</span><code>--</code><b data-resolved-detail="devices">Detected local hardware</b></div>
+                  </div>
+
+                  <div class="field-grid three">
+                    <label class="field"><span>Reconnect attempts</span><input id="job-reconnects" type="number" value="5" min="0" max="100" /></label>
+                    <label class="field"><span>Connection timeout</span><div class="suffix-input"><input id="job-timeout" type="number" value="15" min="3" max="300" /><b>sec</b></div></label>
+                    <label class="field"><span>Statistics interval</span><div class="suffix-input"><input id="job-stats-interval" type="number" value="10" min="1" max="300" /><b>sec</b></div></label>
+                  </div>
+                </div>
+
+                <div class="config-pane" data-config-pane="advanced">
+                  <div class="settings-groups config-groups">
+                    <div class="settings-group"><h3>Local miner API</h3>
+                      <label class="switch-row"><span><strong>Enable statistics API</strong><small id="job-api-note">Bound to localhost; never exposed to the network by default.</small></span><input id="job-api-enabled" type="checkbox" role="switch" checked /></label>
+                      <label class="field inline-field"><span>API bind address</span><input value="127.0.0.1" readonly /></label>
+                      <label class="field inline-field"><span>API port</span><input id="job-api-port" type="number" value="5000" min="1024" max="65535" /></label>
+                    </div>
+                  </div>
+
+                  <div class="info-banner"><i data-lucide="shield-check"></i><span><strong>Unsupported keys are rejected.</strong> Executable paths, shell operators, startup persistence and paths outside the job directory cannot be imported from a catalog config.</span></div>
+                </div>
+
+                <div class="config-pane" data-config-pane="raw">
+                  <div class="section-header"><div><h3>Normalized job configuration</h3><p>Strict JSON validated by the local adapter before it can be saved or started.</p></div><span class="status-pill ready"><i data-lucide="circle-check"></i> Valid</span></div>
+                  <label class="field"><span>Configuration format</span><input value="Altbase Mining Job JSON v1" readonly /></label>
+                  <textarea class="config-editor" id="job-raw-config" spellcheck="false" aria-label="Raw miner configuration">{
+  "schemaVersion": 1,
+  "miner": "rigel",
+  "algorithm": "progpowz",
+  "pools": [{
+    "url": "stratum+ssl://pool.eu.woolypooly.com:3140",
+    "username": "{wallet}.{worker}",
+    "passwordRef": "pool-password"
+  }],
+  "devices": [0],
+  "intensity": "auto",
+  "powerLimit": 75,
+  "temperatureLimit": 78,
+  "api": { "host": "127.0.0.1", "port": 5000 }
+}</textarea>
+                  <div class="config-validation" id="config-validation"><i data-lucide="circle-check"></i><span><strong>Schema ready</strong><small>Use Validate before saving or starting.</small></span><button class="button secondary small" id="validate-job"><i data-lucide="badge-check"></i><span>Validate again</span></button></div>
+                </div>
+
+                <div class="generated-config">
+                  <div class="section-header"><div><h3>Generated process input</h3><p>Exact executable and argument array passed without a command shell.</p></div></div>
+                  <div class="generated-file"><i data-lucide="file-json"></i><span><strong id="generated-job-file">--</strong><small>Module-owned source configuration</small></span><b id="generated-job-status">Pending validation</b></div>
+                  <div class="arg-preview"><span>Executable</span><code id="compiled-executable">Validation required</code></div>
+                  <div class="arg-preview"><span>Arguments</span><code id="compiled-arguments">Validation required</code></div>
+                  <p class="config-note">Secrets are injected from encrypted module storage at process start and are never written into exported config files.</p>
+                </div>
+              </div>
+
+              <div class="wizard-page" data-step-page="6">
+                <div class="section-header"><div><span class="step-label">Step 6 of 7</span><h2>Runtime behavior</h2><p>Control recovery, scheduling and system impact.</p></div></div>
+                <div class="settings-groups">
+                  <div class="settings-group"><h3>Recovery</h3>
+                    <label class="switch-row"><span><strong>Restart after miner crash</strong><small>Maximum 5 restarts within 15 minutes.</small></span><input id="job-restart" type="checkbox" role="switch" checked /></label>
+                    <label class="field inline-field"><span>Restart delay</span><div class="suffix-input"><input id="job-restart-delay" type="number" value="15" min="5" max="300" /><b>sec</b></div></label>
+                  </div>
+                  <div class="settings-group"><h3>Wallet behavior</h3>
+                    <label class="switch-row"><span><strong>Start when wallet opens</strong><small>Off by default. Requires explicit consent per job.</small></span><input id="job-start-wallet" type="checkbox" role="switch" /></label>
+                    <label class="switch-row"><span><strong>Keep mining when wallet closes</strong><small>Disabled: the wallet always stops managed processes on exit.</small></span><input id="job-keep-after-close" type="checkbox" role="switch" disabled /></label>
+                  </div>
+                  <div class="settings-group"><h3>Automatic pause</h3>
+                    <label class="switch-row"><span><strong>Pause on battery power</strong><small>Laptop protection.</small></span><input id="job-pause-battery" type="checkbox" role="switch" checked /></label>
+                    <label class="switch-row"><span><strong>Mine only while idle</strong><small>Start after the configured keyboard/mouse idle time.</small></span><input id="job-idle-only" type="checkbox" role="switch" /></label>
+                    <label class="field inline-field"><span>Idle delay</span><div class="suffix-input"><input id="job-idle-delay" type="number" value="10" min="1" max="120" /><b>min</b></div></label>
+                  </div>
+                  <div class="settings-group"><h3>Logging</h3><p class="config-note">Logs rotate at 128 KB per job and retain only the latest 150 events. Duplicate miner output is discarded and payout addresses are shortened before storage.</p></div>
+                </div>
+              </div>
+
+              <div class="wizard-page" data-step-page="7">
+                <div class="section-header"><div><span class="step-label">Step 7 of 7</span><h2>Review and start</h2><p>Verify the complete job before downloading or starting anything.</p></div></div>
+                <div class="review-grid" id="job-review">
+                  <div><span>Coin</span><strong data-review="coin">--</strong><small data-review-detail="coin">--</small></div>
+                  <div><span>Device</span><strong data-review="device">--</strong><small data-review-detail="device">--</small></div>
+                  <div><span>Miner</span><strong data-review="miner">--</strong><small data-review-detail="miner">--</small></div>
+                  <div><span>Pool</span><strong data-review="pool">--</strong><small data-review-detail="pool">--</small></div>
+                  <div><span>Payout</span><strong data-review="payout">--</strong><small>Public wallet address</small></div>
+                  <div><span>Configuration</span><strong data-review="config">--</strong><small>Validated before start</small></div>
+                </div>
+                <div class="download-plan">
+                  <div><i data-lucide="download"></i><span><strong id="review-download-title">Miner selection required</strong><small id="review-download-detail">Select compatible hardware and miner software.</small></span><b id="review-download-size">--</b></div>
+                  <div><i data-lucide="package-open"></i><span><strong>Miner download policy</strong><small>Miner archives install without a checksum gate. Extraction remains confined to module storage.</small></span><b>Direct</b></div>
+                </div>
+                <label class="check-row"><input id="review-confirm-config" type="checkbox" /><span>I reviewed the coin, payout address, miner publisher, developer fee and pool endpoint.</span></label>
+                <label class="check-row"><input id="review-confirm-risk" type="checkbox" /><span>I understand mining increases power use, heat, fan noise and hardware wear.</span></label>
+                <div class="warning-banner"><i data-lucide="triangle-alert"></i><span>The base wallet package remains separate. This optional miner artifact may receive antivirus detections and has its own independent trust report.</span></div>
+                <div class="button-row end"><button class="button secondary" id="save-job"><i data-lucide="save"></i><span>Save without starting</span></button><button class="button primary" id="download-start" disabled><i data-lucide="download"></i><span>Download and start</span></button></div>
+                <div class="install-progress" id="miner-progress" hidden><div><span>Preparing download...</span><strong>0%</strong></div><progress value="0" max="100"></progress><button class="text-button" id="cancel-miner-download">Cancel</button></div>
+              </div>
+
+              <div class="wizard-footer">
+                <button class="button secondary" id="wizard-prev" aria-label="Previous step"><i data-lucide="arrow-left"></i><span>Previous</span></button>
+                <span id="wizard-position">1 / 7</span>
+                <button class="button primary" id="wizard-next" aria-label="Continue to next step"><span>Continue</span><i data-lucide="arrow-right"></i></button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen" data-view="miners">
+          <div class="page-title title-actions"><div><button class="back-button" data-screen="dashboard"><i data-lucide="arrow-left"></i><span>Mining</span></button><h1>Miner software</h1><p>Installed packages and direct upstream releases</p></div><button class="icon-button" id="refresh-miners" data-tooltip="Check miner updates" aria-label="Check miner updates"><i data-lucide="refresh-cw"></i></button></div>
+          <div class="inline-note" id="miner-update-notice" hidden><i data-lucide="bell-ring"></i><span>No upstream updates detected.</span></div>
+          <section class="panel">
+            <div class="section-header"><div><h2>Installed miners</h2><p id="installed-miner-count">No packages installed</p></div></div>
+            <div class="data-table miner-table" id="installed-miners">
+              <div class="data-head"><span>Miner</span><span>Version</span><span>Platform</span><span>Algorithms</span><span>Trust</span><span>Status</span><span></span></div>
+            </div>
+          </section>
+          <section class="panel catalog-panel">
+            <div class="section-header"><div><h2>Available catalog</h2><p>Only compatible releases for this computer</p></div></div>
+            <div class="pool-filters"><label class="search-field"><i data-lucide="search"></i><input id="miner-search" placeholder="Search miners or algorithms" /></label><select id="miner-hardware-filter"><option value="all">All hardware</option><option value="gpu">GPU</option><option value="cpu">CPU</option></select></div>
+            <div class="catalog-list" id="catalog-miners"><div class="empty-state"><strong>Catalog unavailable</strong><small>Open this module inside Altbase Wallet.</small></div></div>
+          </section>
+        </section>
+
+        <section class="screen" data-view="pools">
+          <div class="page-title title-actions"><div><button class="back-button" data-screen="dashboard"><i data-lucide="arrow-left"></i><span>Mining</span></button><h1 id="pool-page-title">Configured pools</h1><p id="pool-page-subtitle">Complete endpoints with live connection status</p></div><button class="button secondary" id="add-custom-pool"><i data-lucide="plus"></i><span>Custom pool</span></button></div>
+          <section class="panel">
+            <div class="pool-filters"><label class="search-field"><i data-lucide="search"></i><input id="pool-search" placeholder="Search pool, coin, algorithm or host" /></label></div>
+            <div class="data-table pool-table" id="pool-table">
+              <div class="data-head"><span>Pool</span><span>Mode</span><span>Region</span><span>Published fee</span><span>Minimum</span><span>Transport</span><span>Source</span><span>Status</span><span></span></div>
+            </div>
+            <div class="table-footer"><span id="pool-record-count">Configured presets and saved custom pools</span></div>
+          </section>
+        </section>
+
+        <section class="screen" data-view="logs">
+          <div class="page-title title-actions"><div><button class="back-button" data-screen="dashboard"><i data-lucide="arrow-left"></i><span>Mining</span></button><h1>Mining logs</h1><p>Latest 120 events</p></div><div class="button-row"><button class="icon-button" id="open-logs-folder" data-tooltip="Open logs folder" aria-label="Open logs folder"><i data-lucide="folder-open"></i></button><button class="icon-button danger-soft" id="clear-logs" data-tooltip="Clear log" aria-label="Clear log"><i data-lucide="trash-2"></i></button></div></div>
+          <section class="panel log-panel">
+            <div class="log-toolbar"><select id="log-job-select"><option value="">Select a job</option></select></div>
+            <div class="log-stats"><div><span>Uptime</span><strong>--</strong></div><div><span>Accepted</span><strong class="positive">--</strong></div><div><span>Rejected</span><strong class="negative">--</strong></div><div><span>Stale</span><strong>--</strong></div><div><span>Average</span><strong>--</strong></div></div>
+            <pre class="terminal-log" id="mining-log">No managed miner output yet.</pre>
+          </section>
+        </section>
+
+        <section class="screen" data-view="settings">
+          <div class="page-title"><div><button class="back-button" data-screen="dashboard"><i data-lucide="arrow-left"></i><span>Mining</span></button><h1>Mining module</h1><p>Updates, storage, permissions and removal</p></div></div>
+          <div class="settings-layout">
+            <section class="panel settings-card">
+              <div class="section-header"><div><h2>Module status</h2><p>Installed and ready</p></div><span class="status-pill ready"><i data-lucide="circle-check"></i> Active</span></div>
+              <div class="module-info"><div><span>Installed version</span><strong>0.1.6</strong></div><div><span>Catalog version</span><strong>2026.07.16.7</strong></div><div><span>Publisher</span><strong>Altbase</strong></div><div><span>Integrity status</span><strong>Not checked</strong></div></div>
+              <div class="module-update-banner" id="module-update-notice" hidden>
+                <i data-lucide="bell-ring"></i>
+                <span>Checking the signed Altbase module release channel...</span>
+                <button class="button primary small" id="install-module-update" hidden><i data-lucide="download"></i><span>Update</span></button>
+              </div>
+              <div class="button-row"><button class="button secondary" id="refresh-module"><i data-lucide="refresh-cw"></i><span>Check for updates</span></button><button class="button secondary" id="verify-module"><i data-lucide="file-check"></i><span>Verify module files</span></button></div>
+              <div class="install-progress" id="module-update-progress" hidden><div><span>Downloading signed module...</span><strong>0%</strong></div><progress value="0" max="100"></progress></div>
+            </section>
+            <section class="panel settings-card">
+              <h2>Storage</h2><p>Module data is isolated from wallet and seed storage.</p>
+              <label class="field"><span>Module data folder</span><div class="input-action"><input id="module-data-path" value="Altbase/Mining" readonly /><button class="icon-button" id="open-data-folder"><i data-lucide="folder-open"></i></button></div></label>
+              <div class="storage-labels"><span>0.0 MB used</span><span>Module data only</span></div>
+              <div class="button-row"><button class="button secondary" id="clear-mining-cache"><i data-lucide="trash-2"></i><span>Clear cache</span></button><button class="button secondary" id="settings-open-logs"><i data-lucide="scroll-text"></i><span>Open logs folder</span></button></div>
+            </section>
+            <section class="panel settings-card">
+              <h2>Privacy and permissions</h2><p>These permissions are enforced by the wallet host.</p>
+              <div class="permission-state"><i data-lucide="key-round"></i><span><strong>Seed and private keys</strong><small>Always blocked</small></span><b class="positive">No access</b></div>
+              <div class="permission-state"><i data-lucide="wallet-cards"></i><span><strong>Public payout addresses</strong><small>Only selected addresses</small></span><b>Allowed</b></div>
+              <div class="permission-state"><i data-lucide="network"></i><span><strong>Network endpoints</strong><small>Catalog and configured pools</small></span><b>Allowed</b></div>
+              <div class="permission-state"><i data-lucide="square-terminal"></i><span><strong>Miner processes</strong><small>Installed package directories only</small></span><b>Allowed while running</b></div>
+              <div class="permission-state"><i data-lucide="radio-tower"></i><span><strong>Altbase telemetry</strong><small>No module telemetry endpoint is configured</small></span><b class="positive">Off</b></div>
+            </section>
+            <section class="panel danger-zone">
+              <div><h2>Remove Mining module</h2><p>Stop all jobs and remove the module, installed miners, configurations and logs. Wallet balances and transaction history are not affected.</p></div>
+              <button class="button danger" id="remove-module"><i data-lucide="trash-2"></i><span>Remove module</span></button>
+            </section>
+          </div>
+        </section>
+      </main>
+
+    </section>
+  </div>
+
+  <dialog class="module-dialog quick-start-dialog" id="quick-start-dialog">
+    <form id="quick-start-form">
+      <div class="dialog-header">
+        <div><h2 id="quick-start-title">Start mining</h2><p>The wallet supplies the address and recommended technical settings.</p></div>
+        <button class="icon-button" id="close-quick-start" type="button" aria-label="Close quick start"><i data-lucide="x"></i></button>
+      </div>
+
+      <div class="quick-start-content">
+        <div class="minimal-setup-grid">
+          <div class="field quick-choice-field quick-coin-field"><span>Coin</span><select id="quick-coin" hidden></select><div class="quick-coin-grid" id="quick-coin-choices" role="radiogroup" aria-label="Mineable coins"></div></div>
+          <div class="field"><span>Hardware</span><div class="quick-hardware-selector" role="radiogroup" aria-label="Mining hardware"><button type="button" data-quick-hardware="cpu" role="radio" aria-checked="false"><i data-lucide="cpu"></i><span>CPU</span></button><button type="button" data-quick-hardware="gpu" role="radio" aria-checked="false"><i data-lucide="monitor-cog"></i><span>GPU</span></button></div></div>
+          <label class="field"><span>Pool <button class="inline-link" id="quick-add-custom-pool" type="button">Custom</button></span><select id="quick-pool"></select><small id="quick-pool-detail">Selected automatically</small></label>
+          <div class="field quick-choice-field quick-miner-field"><span>Miner</span><select id="quick-miner" hidden></select><div class="quick-miner-grid" id="quick-miner-choices" role="radiogroup" aria-label="Compatible miners"></div><small id="quick-miner-detail">Selected automatically</small></div>
+        </div>
+
+        <label class="range-field quick-cpu-threads" id="quick-cpu-threads-field">
+          <span><b>CPU threads</b><output id="quick-cpu-threads-output">1 / 1</output></span>
+          <input id="quick-cpu-threads" type="range" min="1" max="1" value="1" />
+        </label>
+        <div id="quick-gpu-controls" hidden>
+          <div class="quick-gpu-summary" id="quick-gpu-summary"><i data-lucide="monitor-check"></i><span><strong>GPU</strong><small>Hardware detection pending</small></span></div>
+          <label class="range-field quick-gpu-intensity"><span><b>GPU load</b><output id="quick-gpu-intensity-output">Auto</output></span><input id="quick-gpu-intensity" type="range" min="0" max="100" value="0" /></label>
+        </div>
+
+        <div class="quick-identity-line"><i data-lucide="wallet-cards"></i><span><strong id="quick-payout-state">Loading wallet address</strong><small id="quick-payout-address">--</small></span></div>
+
+        <div class="quick-start-note"><i data-lucide="download"></i><span id="quick-start-note">Waiting for the wallet.</span></div>
+        <div class="install-progress" id="quick-start-progress" hidden><div><span>Preparing mining job...</span><strong>0%</strong></div><progress value="0" max="100"></progress></div>
+      </div>
+      <div class="dialog-actions">
+        <button class="text-button" id="quick-start-advanced" type="button"><i data-lucide="sliders-horizontal"></i><span>Advanced</span></button>
+        <button class="button primary" id="quick-start-run" type="button"><i data-lucide="play"></i><span>Start</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="module-dialog" id="custom-pool-dialog">
+    <form id="custom-pool-form" novalidate>
+      <div class="dialog-header">
+        <div><span class="step-label">Local pool library</span><h2 id="custom-pool-title">Add custom pool</h2><p>Saved locally in the Mining module. Wallet secrets and pool passwords are never stored here.</p></div>
+        <button class="icon-button" id="close-custom-pool" type="button" aria-label="Close custom pool editor"><i data-lucide="x"></i></button>
+      </div>
+      <input id="custom-pool-id" type="hidden" />
+      <div class="field-grid two">
+        <label class="field"><span>Coin</span><select id="custom-pool-coin"></select></label>
+        <label class="field"><span>Algorithm</span><select id="custom-pool-algorithm"></select></label>
+      </div>
+      <div class="field-grid two">
+        <label class="field"><span>Pool name</span><input id="custom-pool-name" maxlength="80" placeholder="My mining pool" required /></label>
+        <label class="field"><span>Region</span><input id="custom-pool-region" maxlength="32" value="custom" placeholder="eu, us, global..." required /></label>
+      </div>
+      <label class="field"><span>Endpoint URL</span><input id="custom-pool-endpoint" maxlength="512" placeholder="stratum+ssl://pool.example.com:443" required /><small>Use stratum+tcp, stratum+ssl or wss. Credentials are rejected inside the URL.</small></label>
+      <label class="field"><span>Username template</span><input id="custom-pool-username" maxlength="320" value="{wallet}.{worker}" required /><small>The wallet replaces {wallet} and {worker} when the miner starts.</small></label>
+      <div class="field-grid two">
+        <label class="field"><span>Payout mode</span><select id="custom-pool-mode"><option value="pplns">PPLNS</option><option value="pps">PPS</option><option value="prop">PROP</option><option value="solo">SOLO</option><option value="other">Other</option></select></label>
+        <label class="field"><span>Minimum payout</span><input id="custom-pool-minimum" maxlength="80" placeholder="Pool policy" /></label>
+      </div>
+      <div class="info-banner"><i data-lucide="badge-info"></i><span><strong>Pool fees are not user settings.</strong> A custom pool controls its real fee server-side, so the wallet never lets a user enter a misleading value.</span></div>
+      <div class="info-banner"><i data-lucide="shield-check"></i><span><strong>Configuration only.</strong> Saving a pool does not connect to it, download software or expose private wallet material.</span></div>
+      <div class="dialog-actions">
+        <button class="button secondary" id="cancel-custom-pool" type="button">Cancel</button>
+        <button class="button primary" id="save-custom-pool" type="button"><i data-lucide="save"></i><span>Save pool</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="module-dialog confirm-dialog" id="module-confirm-dialog" aria-labelledby="module-confirm-title" aria-describedby="module-confirm-message">
+    <form novalidate>
+      <div class="confirm-dialog-icon"><i data-lucide="triangle-alert"></i></div>
+      <h2 id="module-confirm-title">Confirm action</h2>
+      <p id="module-confirm-message"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" id="module-confirm-cancel" type="button">Cancel</button>
+        <button class="button danger" id="module-confirm-accept" type="button"><i data-lucide="trash-2"></i><span>Continue</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

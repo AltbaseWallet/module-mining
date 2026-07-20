@@ -1,0 +1,7 @@
+dist/
+package.manifest.json
+node_modules/
+coverage/
+*.log
+*.tmp
+frontend/dist/

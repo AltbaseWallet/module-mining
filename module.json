@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "mining",
+  "displayName": "Mining",
+  "version": "0.1.6",
+  "releaseEpoch": 2,
+  "kind": "optional-feature",
+  "entry": "dist/src/index.js",
+  "frontend": "dist/frontend/index.html",
+  "walletApi": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "updates": {
+    "provider": "github-release",
+    "repository": "AltbaseWallet/module-mining"
+  },
+  "platforms": ["windows-x64", "linux-x64", "macos-x64", "macos-arm64"],
+  "permissions": {
+    "network": ["signed-catalog", "artifact-downloads", "configured-pools"],
+    "hardwareTelemetry": true,
+    "managedProcesses": true,
+    "publicWalletAddresses": true,
+    "walletSeeds": false,
+    "privateKeys": false,
+    "walletTransactionSigning": false,
+    "administrator": false
+  },
+  "bundledMinerBinaries": false,
+  "automaticMinerDownloads": false
+}
