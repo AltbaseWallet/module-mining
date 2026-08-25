@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 2,
+  "id": "mining",
+  "version": "0.1.6",
+  "releaseEpoch": 2,
+  "generatedAt": "2026-08-25T19:28:58.873Z",
+  "walletApi": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "files": [
+    {
+      "path": "catalog/default-catalog.json",
+      "size": 29289,
+      "sha256": "fa0f51f164538952db35d9eaddde5c9b8155e17957367414e12320db427f2c9f"
+    },
+    {
+      "path": "dist/frontend/assets/CapStash.png",
+      "size": 49537,
+      "sha256": "ced504d8f03f20380c007bb7e4f2c3fa4dc5e51085f82d17876942de5f11ee87"
+    },
+    {
+      "path": "dist/frontend/assets/bch2.png",
+      "size": 12402,
+      "sha256": "141f715e0c2b8673270d2eb146b23b8832495826a75e1cbdbce10daec02800e0"
+    },
+    {
+      "path": "dist/frontend/assets/bitcoin.png",
+      "size": 16925,
+      "sha256": "6242c673bbae4fdb4f46873c9a28d8bdd4f79483bfc61937e20d9986d81cc912"
+    },
+    {
+      "path": "dist/frontend/assets/bitcoinII.png",
+      "size": 21606,
+      "sha256": "e6f75d75b6072c7c2ec828202e27d0eb8c80a70a177d96ffc3356a90774c4bce"
+    },
+    {
+      "path": "dist/frontend/assets/btgs.png",
+      "size": 48047,
+      "sha256": "ba830868eacec0b093a1536646bab4fc1298dab513033d0c4e016ed695347c64"
+    },
+    {
+      "path": "dist/frontend/assets/ckb.svg",
+      "size": 577,
+      "sha256": "09b4155c8ac02b10c559183cc1b2c12e9c0200df990289eeface32a6e5564753"
+    },
+    {
+      "path": "dist/frontend/assets/epiccash.png",
+      "size": 20025,
+      "sha256": "85f41ae2b234b7ef5fcd22083cd31b2649c61acdf7de9dd43261b3d2e9450256"
+    },
+    {
+      "path": "dist/frontend/assets/firo.png",
+      "size": 6865,
+      "sha256": "8a65285f602832c5063c32a1939ec1e879746966d5b437ce9b21aaaa7956e240"
+    },
+    {
+      "path": "dist/frontend/assets/hypercoin.png",
+      "size": 6150,
+      "sha256": "a7201124d6311c86fc7dff00dcf27d37781bae32125ac3edf3bde60e10e60111"
+    },
+    {
+      "path": "dist/frontend/assets/junkcoin.png",
+      "size": 44398,
+      "sha256": "3c05dbba7e9d09f7bceccce9190b2eee5449560bd77977b97733b64a152e5cfc"
+    },
+    {
+      "path": "dist/frontend/assets/kaspa.png",
+      "size": 7114,
+      "sha256": "10937743acf4ee17971dd3f0aee1670e715be754c107082e0dd2c8ef12fcc8dd"
+    },
+    {
+      "path": "dist/frontend/assets/kerrigan.png",
+      "size": 10258,
+      "sha256": "9c046df069e2dc4b613f6451c8e0fd7951e431662b8bf5093a2957e3fe984e9f"
+    },
+    {
+      "path": "dist/frontend/assets/litecoinii.png",
+      "size": 31955,
+      "sha256": "d0cf7460b701d60a9a7ec27d53036fd1375ba6171b4c77150ce5c7ad30e57685"
+    },
+    {
+      "path": "dist/frontend/assets/logo.png",
+      "size": 23854,
+      "sha256": "7cba85da1b8ad480ba7cfc4ab22729c45d28f9fb94a0a07c06b19a4bc4510a08"
+    },
+    {
+      "path": "dist/frontend/assets/mydogecoin.png",
+      "size": 30876,
+      "sha256": "adb451b77378e8c3592d8b9066d6a8593360c053bc39b660f89d51fd9ee6a799"
+    },
+    {
+      "path": "dist/frontend/assets/neoxa.png",
+      "size": 33768,
+      "sha256": "04c54ae8f39e6e502c137d70c2faf79a773750f2f87ee161c3b93a5838d130a3"
+    },
+    {
+      "path": "dist/frontend/assets/pepecoin.png",
+      "size": 23833,
+      "sha256": "ff510222d6d1d4f8a3c71dadc00f19cc6485400f505ced418e9f9cff61c4cf4a"
+    },
+    {
+      "path": "dist/frontend/assets/prl.png",
+      "size": 8642,
+      "sha256": "54198e6562f01d2c0854facde672ba0e174aa2e9d56fe99da2c170629ca0adaa"
+    },
+    {
+      "path": "dist/frontend/assets/qli-client.png",
+      "size": 12100,
+      "sha256": "cb2253fd3735e4d6baeffeb6eb0e3856289a6738f282b64a71eb2ade1d7f30c9"
+    },
+    {
+      "path": "dist/frontend/assets/quai.png",
+      "size": 16900,
+      "sha256": "2138eabefe2f62efbc6ca33ad9d12763868db434dbbedaf3e0c74a53b7d4a41d"
+    },
+    {
+      "path": "dist/frontend/assets/qubic.png",
+      "size": 1164,
+      "sha256": "0943c990df7a812a9638e2cbd233d7b0491d78e67e37e61ac3e05a025ed0b818"
+    },
+    {
+      "path": "dist/frontend/assets/raptoreum.png",
+      "size": 7676,
+      "sha256": "67057be2d80921d71141ee7244c4a05b8c0b3309232013451d224b07005318ea"
+    },
+    {
+      "path": "dist/frontend/assets/rigel.png",
+      "size": 1571,
+      "sha256": "225a917856d247c0ec968ec8d8c57f7bc10d218545f1f9c1cdb641b2ec6770fe"
+    },
+    {
+      "path": "dist/frontend/assets/scash.png",
+      "size": 7508,
+      "sha256": "64e1eb629a47844c8413ed247e74e06fcfe3130b28c20e8e0c7179e39be49801"
+    },
+    {
+      "path": "dist/frontend/assets/srbminer.png",
+      "size": 9384,
+      "sha256": "685a1aeff3087c370b1c5eb7ef23be3c5f682e1a007d9ecad05e17aa53317391"
+    },
+    {
+      "path": "dist/frontend/assets/terracoin.png",
+      "size": 19429,
+      "sha256": "a2dae6355963e917e7193b70f67269d2512a5bd3289a9ba134bad0048b4b19ae"
+    },
+    {
+      "path": "dist/frontend/assets/xmrig.png",
+      "size": 11709,
+      "sha256": "4b43411ad68f016e7d90cd84f459a0c16d3ccc643986bf90d4ee03a56c69f496"
+    },
+    {
+      "path": "dist/frontend/assets/zano.png",
+      "size": 13370,
+      "sha256": "855e0ac9de8adf6d6097b14e4a604a29031d98f28ee821d1b63c4a0aa26514c0"
+    },
+    {
+      "path": "dist/frontend/index.html",
+      "size": 867275,
+      "sha256": "c6eb7bfb1c648d5d68eea4c31e7a501166b7e18d95614037b3cc8faebe3ac475"
+    },
+    {
+      "path": "dist/src/adapters/common.d.ts",
+      "size": 733,
+      "sha256": "5eb8d90229a1fe0ca8358dd3f21f4bc3b33aad0592bf7d5586c7f230fd5201c3"
+    },
+    {
+      "path": "dist/src/adapters/common.js",
+      "size": 1733,
+      "sha256": "0c61695be37ba387011fa044d9e53b3e7207fbb4ba5b32040b7148093e9c5f62"
+    },
+    {
+      "path": "dist/src/adapters/index.d.ts",
+      "size": 483,
+      "sha256": "4dd93410912bdcc8022525b6131feab7ba48adc54f2b2082b26d820669c9db3e"
+    },
+    {
+      "path": "dist/src/adapters/index.js",
+      "size": 696,
+      "sha256": "5f63bf5789b8f876cf3dfd10ec0fc59337853324d1d3cad0fe93d8d64b8dc012"
+    },
+    {
+      "path": "dist/src/adapters/qliClient.d.ts",
+      "size": 102,
+      "sha256": "f9447a461161ea03410a1ca42157862a7251a23a4eef97fa7cf77b17cd263a1a"
+    },
+    {
+      "path": "dist/src/adapters/qliClient.js",
+      "size": 2584,
+      "sha256": "a472783cdf381398dee3cce625c0c5c3a2d7c9c00a3bc5a22be889830abfec60"
+    },
+    {
+      "path": "dist/src/adapters/rigel.d.ts",
+      "size": 98,
+      "sha256": "4ee32446a66684e65cc9e45a2a748ac572c3251e498e03f2e80588bf248f89ce"
+    },
+    {
+      "path": "dist/src/adapters/rigel.js",
+      "size": 4502,
+      "sha256": "8acfdd7ecb9fd4f4c4654c36a43a71a46d5774d0a1e81ea59a95494a6528f57a"
+    },
+    {
+      "path": "dist/src/adapters/srbminer.d.ts",
+      "size": 101,
+      "sha256": "bcb3dea73979bbc3f08bb73cf564e9edd150dcf1882ec4bbb7d5b2ce0d7d5fd7"
+    },
+    {
+      "path": "dist/src/adapters/srbminer.js",
+      "size": 5195,
+      "sha256": "1cf2fa0ae6a7e66cb0af63e1e28483402758f00a2610d297ce47d3eda283612a"
+    },
+    {
+      "path": "dist/src/adapters/xmrig.d.ts",
+      "size": 98,
+      "sha256": "950b4e2a4d0c55fc981b33753153d1927d0f4cc50a7263a89dfca041f3129616"
+    },
+    {
+      "path": "dist/src/adapters/xmrig.js",
+      "size": 5485,
+      "sha256": "d8db64967440056dae633df746ad7df4b6b2a7a75f2ca290e0da787eed7ba770"
+    },
+    {
+      "path": "dist/src/catalog/download.d.ts",
+      "size": 374,
+      "sha256": "79287e67dfb6285381be4d572e5e8f78cc29d1d602aaedc33a48a2c020516d75"
+    },
+    {
+      "path": "dist/src/catalog/download.js",
+      "size": 3991,
+      "sha256": "8eb499fdb41b0a5ffbf5eaef34ba7e6eb421833fbd765e0f090b874c3ce9509f"
+    },
+    {
+      "path": "dist/src/catalog/extract.d.ts",
+      "size": 250,
+      "sha256": "f5dc49a6e0366e8b13c5815e52c4fd73b3d0135e2fcd1c179a16edec51c624ce"
+    },
+    {
+      "path": "dist/src/catalog/extract.js",
+      "size": 10327,
+      "sha256": "f0c1206b61ca48974253e65c04f3b367fe7fdb08243f8756dbe230e10dbfb553"
+    },
+    {
+      "path": "dist/src/catalog/types.d.ts",
+      "size": 2460,
+      "sha256": "1e4f753330d668104843c505a8e2713c7de63aac5158a71378c9076aaf389014"
+    },
+    {
+      "path": "dist/src/catalog/types.js",
+      "size": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/src/catalog/verify.d.ts",
+      "size": 855,
+      "sha256": "9def025f0e60e4d319fa3e196eb527e8f0ed810dd48806434503f21f14ddc6c3"
+    },
+    {
+      "path": "dist/src/catalog/verify.js",
+      "size": 16603,
+      "sha256": "b705d3842facaefbf6971df1c9f0c4c656129d27af3dd82135f8787289083121"
+    },
+    {
+      "path": "dist/src/config/compile.d.ts",
+      "size": 568,
+      "sha256": "964a7245bb51ace0396d442caf7160bc01474f15d16c703a1084c69102bf6485"
+    },
+    {
+      "path": "dist/src/config/compile.js",
+      "size": 6644,
+      "sha256": "028d90d964a996c19dc826657d8a514332d96ea1e8adae21c0bce610c704a51f"
+    },
+    {
+      "path": "dist/src/config/validate.d.ts",
+      "size": 378,
+      "sha256": "dcea5579ff8bb69a4e876e75365842fecc6b8f84e2678d112b966e13e3ed1a6b"
+    },
+    {
+      "path": "dist/src/config/validate.js",
+      "size": 13253,
+      "sha256": "db91c95ac3f6a25f2405d0b4dfc92f1432b4bb95f92dbafbbaedebe5e6e2fbd2"
+    },
+    {
+      "path": "dist/src/index.d.ts",
+      "size": 410,
+      "sha256": "e0359bef19a6a23d78688798d5f63b403d69de3258e772ac399fb1135bee2b7d"
+    },
+    {
+      "path": "dist/src/index.js",
+      "size": 410,
+      "sha256": "e0359bef19a6a23d78688798d5f63b403d69de3258e772ac399fb1135bee2b7d"
+    },
+    {
+      "path": "dist/src/runtime/launcher.d.ts",
+      "size": 554,
+      "sha256": "8a7ba5f3d70dc12ac567233b28cbded5d485fafa3b3dc619f809af15b6f2cf62"
+    },
+    {
+      "path": "dist/src/runtime/launcher.js",
+      "size": 5048,
+      "sha256": "7c24e53c9f3f9d9842ec6074f749664b56d2d212953a9c0f6a401630bce82112"
+    },
+    {
+      "path": "dist/src/security/pathPolicy.d.ts",
+      "size": 289,
+      "sha256": "811ec5c93bca38e0bb7486e658ce27de72593d101d65cd9db4df909510856932"
+    },
+    {
+      "path": "dist/src/security/pathPolicy.js",
+      "size": 1328,
+      "sha256": "1e84c378af9397679738ad22992dce78259a171dd46af21d1fedd3d9244ee9e0"
+    },
+    {
+      "path": "dist/src/storage/jobStore.d.ts",
+      "size": 368,
+      "sha256": "9ec81b419ca46bed8619ffbececbac653fc4db73d9874ecebf98a752063e322a"
+    },
+    {
+      "path": "dist/src/storage/jobStore.js",
+      "size": 1641,
+      "sha256": "906e0ac7bbf5313b71aeab8b5c8d58e4b5f879d44a38989586c32752235ea55c"
+    },
+    {
+      "path": "dist/src/types.d.ts",
+      "size": 3927,
+      "sha256": "067cc25d1da250bf0a48baba6e3d267b003c063d7bbefce1e7e18a00d46557d3"
+    },
+    {
+      "path": "dist/src/types.js",
+      "size": 44,
+      "sha256": "5a7b3eb6b76d5ca1ed583f99ed5f0db757e2c465672d911d62968f8040063110"
+    },
+    {
+      "path": "docs/MINING_MODULE_RESEARCH.md",
+      "size": 55794,
+      "sha256": "8f084dad5f8924c576f18ab7a5fed2198d75da04c0b912f42ea7479ddaa32801"
+    },
+    {
+      "path": "module.json",
+      "size": 846,
+      "sha256": "ae371f8b5ff12da0f4981b4ec6ca8cec286f41eeb74dd78d9b13db479de2c7d9"
+    },
+    {
+      "path": "package.json",
+      "size": 221,
+      "sha256": "90fa8ca13b00ffca460defd72ee0be6902c94b78d8d709253967764058a015cf"
+    }
+  ],
+  "signature": {
+    "algorithm": "ed25519",
+    "keyId": "altbase-mining-406c067310831fba",
+    "value": "ET8tnHEqZR43gUmZfyG+AyNF2sYITwBlBMrA42NIp7OzePQ4evkctfy2VYIgrOJ8tybAMRsvTJkg4ABd5laBCg=="
+  }
+}
