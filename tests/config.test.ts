@@ -265,7 +265,7 @@ test('bundled catalog exposes only locally runnable CPU coins and correct secure
       && miner.releases.some((release) => release.algorithms.includes(algorithm)
         && release.artifacts.some((artifact) => artifact.platform === 'windows-x64'))))
   }))
-  assert.deepEqual(locallyRunnableCpuCoins.map((coin) => coin.id).sort(), ['epic', 'qubic', 'raptoreum', 'scash'])
+  assert.deepEqual(locallyRunnableCpuCoins.map((coin) => coin.id).sort(), ['epic', 'monero', 'qubic', 'raptoreum', 'scash'])
 
   const epic = catalog.pools.find((pool) => pool.id === 'epic-iniaku-asia')
   assert.equal(epic?.feePercent, 2)
@@ -294,6 +294,14 @@ test('bundled catalog exposes only locally runnable CPU coins and correct secure
   assert.equal(qubic?.algorithm, 'qubic-upow')
   assert.deepEqual(qubic?.endpoints, [
     { url: 'wss://wps.qubic.li/ws', tls: true },
+  ])
+
+  const monero = catalog.pools.find((pool) => pool.id === 'monero-moneroocean-global')
+  assert.equal(monero?.coinId, 'monero')
+  assert.equal(monero?.algorithm, 'rx/0')
+  assert.deepEqual(monero?.endpoints, [
+    { url: 'stratum+ssl://gulf.moneroocean.stream:20128', tls: true },
+    { url: 'stratum+tcp://gulf.moneroocean.stream:10128', tls: false },
   ])
 })
 
@@ -355,11 +363,11 @@ test('compiles every declared local coin, algorithm, miner, and platform combina
     }
   }
 
-  assert.equal(combinations.length, 34)
-  assert.equal(combinations.filter((entry) => entry.endsWith(':windows-x64')).length, 16)
-  assert.equal(combinations.filter((entry) => entry.endsWith(':linux-x64')).length, 16)
-  assert.equal(combinations.filter((entry) => entry.endsWith(':macos-x64')).length, 1)
-  assert.equal(combinations.filter((entry) => entry.endsWith(':macos-arm64')).length, 1)
+  assert.equal(combinations.length, 38)
+  assert.equal(combinations.filter((entry) => entry.endsWith(':windows-x64')).length, 17)
+  assert.equal(combinations.filter((entry) => entry.endsWith(':linux-x64')).length, 17)
+  assert.equal(combinations.filter((entry) => entry.endsWith(':macos-x64')).length, 2)
+  assert.equal(combinations.filter((entry) => entry.endsWith(':macos-arm64')).length, 2)
   assert.equal(new Set(combinations).size, combinations.length)
 })
 

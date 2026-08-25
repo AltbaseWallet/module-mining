@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026.07.16.7",
-  "generatedAt": "2026-07-16T00:00:00.000Z",
+  "catalogVersion": "2026.08.18.1",
+  "generatedAt": "2026-08-18T00:00:00.000Z",
   "coins": [
     { "id": "bitcoin", "name": "Bitcoin", "ticker": "BTC", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
     { "id": "bitcoin2", "name": "Bitcoin II", "ticker": "BC2", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
@@ -16,6 +16,7 @@
     { "id": "kaspa", "name": "Kaspa", "ticker": "KAS", "algorithms": ["kheavyhash"], "hardware": ["asic"], "localMinerIds": [] },
     { "id": "kerrigan", "name": "Kerrigan", "ticker": "KER", "algorithms": ["x11", "kawpow", "equihash-200-9", "equihash-192-7"], "algorithmHardware": { "x11": ["asic"], "kawpow": ["gpu"], "equihash-200-9": ["gpu"], "equihash-192-7": ["gpu"] }, "hardware": ["asic", "gpu"], "localMinerIds": ["rigel", "srbminer"] },
     { "id": "litecoinii", "name": "Litecoin II", "ticker": "LC2", "algorithms": ["scrypt"], "hardware": ["asic"], "localMinerIds": [] },
+    { "id": "monero", "name": "Monero", "ticker": "XMR", "algorithms": ["rx/0"], "algorithmHardware": { "rx/0": ["cpu"] }, "hardware": ["cpu"], "localMinerIds": ["xmrig"] },
     { "id": "mydogecoin", "name": "MyDogecoin", "ticker": "MYDOGE", "algorithms": ["scrypt"], "hardware": ["asic"], "localMinerIds": [] },
     { "id": "neoxa", "name": "Neoxa", "ticker": "NEOX", "algorithms": ["kawpow"], "hardware": ["gpu"], "localMinerIds": ["rigel", "srbminer"] },
     { "id": "pearl", "name": "Pearl", "ticker": "PRL", "algorithms": ["pearlhash"], "hardware": ["gpu"], "localMinerIds": ["srbminer"] },
@@ -165,6 +166,21 @@
         { "url": "stratum+tcp://epic.iniaku.my.id:3333", "tls": false }
       ],
       "sourceUrl": "https://epic.iniaku.my.id/"
+    },
+    {
+      "id": "monero-moneroocean-global",
+      "coinId": "monero",
+      "algorithm": "rx/0",
+      "displayName": "MoneroOcean",
+      "mode": "pplns",
+      "region": "global",
+      "feePercent": null,
+      "usernameTemplate": "{wallet}",
+      "endpoints": [
+        { "url": "stratum+ssl://gulf.moneroocean.stream:20128", "tls": true },
+        { "url": "stratum+tcp://gulf.moneroocean.stream:10128", "tls": false }
+      ],
+      "sourceUrl": "https://moneroocean.stream/"
     },
     {
       "id": "zano-woolypooly-global",
