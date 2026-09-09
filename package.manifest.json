@@ -3,7 +3,7 @@
   "id": "mining",
   "version": "0.1.6",
   "releaseEpoch": 2,
-  "generatedAt": "2026-08-25T19:28:58.873Z",
+  "generatedAt": "2026-09-08T11:36:58.321Z",
   "walletApi": {
     "min": "1.0.0",
     "maxExclusive": "2.0.0"
@@ -348,6 +348,6 @@
   "signature": {
     "algorithm": "ed25519",
     "keyId": "altbase-mining-406c067310831fba",
-    "value": "ET8tnHEqZR43gUmZfyG+AyNF2sYITwBlBMrA42NIp7OzePQ4evkctfy2VYIgrOJ8tybAMRsvTJkg4ABd5laBCg=="
+    "value": "811HfRGBfj4L9MjLA394GIbs5xwHtBb6tgCbBFaAXnBdtIPGQPufgEciUiH+5CPIlDmPf1gpXXO+RsoNy92lBQ=="
   }
 }
