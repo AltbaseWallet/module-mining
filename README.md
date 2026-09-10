@@ -48,19 +48,19 @@ views over the same normalized config.
 
 The Mining module has its own signed GitHub release channel and can advance
 independently while the host wallet remains on the same release. Version
-`0.1.6` is the first public stable release of the module and is compatible
-with Altbase Wallet `0.1.6`.
+`0.1.9` adds Nonsense CPU solo mining and remains compatible with the existing
+Altbase Wallet module API (including Wallet `0.1.8`).
 
 ## Release contract
 
 - Repository: `AltbaseWallet/module-mining`
-- Stable tag for this release: `v0.1.6`
-- Automatic-update archive: `altbase-mining-module-0.1.6.tar.gz`
-- Windows x64: `altbase-mining-module-0.1.6-windows-x64.tar.gz`
-- Linux x64: `altbase-mining-module-0.1.6-linux-x64.tar.gz`
-- macOS Intel: `altbase-mining-module-0.1.6-macos-x64.tar.gz`
-- macOS Apple Silicon: `altbase-mining-module-0.1.6-macos-arm64.tar.gz`
-- Signed manifest: `altbase-mining-module-0.1.6.manifest.json`
+- Stable tag for this release: `v0.1.9`
+- Automatic-update archive: `altbase-mining-module-0.1.9.tar.gz`
+- Windows x64: `altbase-mining-module-0.1.9-windows-x64.tar.gz`
+- Linux x64: `altbase-mining-module-0.1.9-linux-x64.tar.gz`
+- macOS Intel: `altbase-mining-module-0.1.9-macos-x64.tar.gz`
+- macOS Apple Silicon: `altbase-mining-module-0.1.9-macos-arm64.tar.gz`
+- Signed manifest: `altbase-mining-module-0.1.9.manifest.json`
 - Signature: Ed25519 with the Altbase Mining release key embedded in the wallet
 - Package format: signed OS-neutral module code published under explicit
   platform names; miner executables are selected and downloaded separately for
@@ -80,6 +80,7 @@ source repository and release asset.
 | Rigel | Yes | Yes | No upstream package | No upstream package |
 | SRBMiner-Multi | Yes | Yes | No upstream package | No upstream package |
 | QLI Client | Yes | Yes | No upstream package | No upstream package |
+| Nonsense CPU | Yes | Yes | No upstream package | No upstream package |
 
 The module selects an artifact using the host platform reported by Electron.
 Miner and coin choices without a matching artifact are hidden before a job can
@@ -110,3 +111,28 @@ archive, and four platform-labelled archives to `release/mining-module/`.
 The frontend vendors Lucide `0.468.0` locally under `frontend/vendor` so an
 installed module never executes UI code from a CDN. The upstream ISC license is
 stored beside the vendored source.
+
+## Nonsense (NNN) in 0.1.9
+
+Open NNN in the wallet, choose Mining, install/update this optional module, and
+press Start. The existing installer downloads the official `nonsenseminer`
+ZIP for Windows x64 or Linux x64 from `nonsense-project/nonsense`. The miner
+is not bundled into the wallet or the module archive. Existing installed
+miners are reused, and all other coin/miner entries remain available.
+
+Choose **Altbase NNN Solo** for the configured remote node or **Local NNN node**
+for an already synchronized node on `127.0.0.1:39110`. The payout is supplied by
+the selected wallet. No SSH credentials, wallet seed or private key are needed.
+The remote gateway permits mining RPC methods and keeps the node's general
+RPC endpoint local. Operators can inspect `tools/nonsense-rpc-gateway/`.
+
+The official miner currently supports one CPU worker and NonsenseHashV2 /
+FishHashPlus. It has no GPU backend, macOS package or HTTP statistics API.
+The adapter selects the light dataset and normalizes its hashrate output for
+existing wallet hosts. The native log's `Submitting block` line is not an
+acceptance acknowledgement; acceptance counters are shown as unavailable.
+Use the node or explorer to verify submitted blocks and matured rewards.
+
+A regular signed module manifest is provided for existing wallet compatibility.
+Users do not create or install signing certificates. Individual miner packages
+continue using the standard upstream download and local integrity-record flow.

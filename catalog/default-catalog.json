@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026.08.18.1",
-  "generatedAt": "2026-08-18T00:00:00.000Z",
+  "catalogVersion": "2026.09.11.1",
+  "generatedAt": "2026-09-10T23:00:00.000Z",
   "coins": [
     { "id": "bitcoin", "name": "Bitcoin", "ticker": "BTC", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
     { "id": "bitcoin2", "name": "Bitcoin II", "ticker": "BC2", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
@@ -26,7 +26,21 @@
     { "id": "raptoreum", "name": "Raptoreum", "ticker": "RTM", "algorithms": ["gr"], "hardware": ["cpu"], "localMinerIds": ["srbminer", "xmrig"] },
     { "id": "scash", "name": "Scash", "ticker": "SCASH", "algorithms": ["randomscash"], "hardware": ["cpu"], "localMinerIds": ["srbminer"] },
     { "id": "terracoin", "name": "Terracoin", "ticker": "TRC", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "zano", "name": "Zano", "ticker": "ZANO", "algorithms": ["progpowz"], "hardware": ["gpu"], "localMinerIds": ["rigel", "srbminer"] }
+    { "id": "zano", "name": "Zano", "ticker": "ZANO", "algorithms": ["progpowz"], "hardware": ["gpu"], "localMinerIds": ["rigel", "srbminer"] },
+    {
+      "id": "nonsense",
+      "name": "Nonsense",
+      "ticker": "NNN",
+      "algorithms": [
+        "nonsensehash-fishhashplus-1.0.0"
+      ],
+      "hardware": [
+        "cpu"
+      ],
+      "localMinerIds": [
+        "nonsenseminer"
+      ]
+    }
   ],
   "miners": [
     {
@@ -149,6 +163,59 @@
           { "platform": "macos-arm64", "url": "https://github.com/xmrig/xmrig/releases/download/v6.26.0/xmrig-6.26.0-macos-arm64.tar.gz", "sha256": "6ae4eb4216e99a201ae9a3d2c3a7c275207c5165cfc25da1f3d735d6c4829c18", "size": 3358280, "archive": "tar.gz" }
         ]
       }]
+    },
+    {
+      "id": "nonsenseminer",
+      "displayName": "Nonsense CPU Solo",
+      "publisher": "Nonsense Project",
+      "hardware": [
+        "cpu"
+      ],
+      "secureLocalApi": false,
+      "sourceUrl": "https://github.com/nonsense-project/nonsense",
+      "updates": {
+        "provider": "github-release",
+        "repository": "nonsense-project/nonsense",
+        "assets": {
+          "linux-x64": {
+            "nameTemplate": "nonsenseminer-v{version}-linux-amd64.zip",
+            "archive": "zip"
+          },
+          "windows-x64": {
+            "nameTemplate": "nonsenseminer-v{version}-windows-amd64.zip",
+            "archive": "zip"
+          }
+        }
+      },
+      "releases": [
+        {
+          "version": "2.3.0",
+          "adapterVersion": "1.0.0",
+          "channel": "stable",
+          "publishedAt": "2026-09-10T20:09:00.000Z",
+          "license": "ISC",
+          "developerFeePercent": 0,
+          "algorithms": [
+            "nonsensehash-fishhashplus-1.0.0"
+          ],
+          "artifacts": [
+            {
+              "platform": "linux-x64",
+              "url": "https://github.com/nonsense-project/nonsense/releases/download/v2.3.0/nonsenseminer-v2.3.0-linux-amd64.zip",
+              "sha256": "c207fcf0e0fc746ec4b88bb225142afc7ba3345d685eb9cf5c005c7402595301",
+              "size": 5822669,
+              "archive": "zip"
+            },
+            {
+              "platform": "windows-x64",
+              "url": "https://github.com/nonsense-project/nonsense/releases/download/v2.3.0/nonsenseminer-v2.3.0-windows-amd64.zip",
+              "sha256": "d552b51e05b5416a19ddef9c566952e3bbd2dc7d547fc2dfdd67f4d6670da786",
+              "size": 5552393,
+              "archive": "zip"
+            }
+          ]
+        }
+      ]
     }
   ],
   "pools": [
@@ -716,6 +783,42 @@
         { "url": "wss://wps.qubic.li/ws", "tls": true }
       ],
       "sourceUrl": "https://github.com/qubic-li/client#registerless-training"
+    },
+    {
+      "id": "altbase-nonsense-solo",
+      "coinId": "nonsense",
+      "algorithm": "nonsensehash-fishhashplus-1.0.0",
+      "displayName": "Altbase NNN Solo",
+      "mode": "solo",
+      "region": "global",
+      "feePercent": 0,
+      "minimumPayout": "Block reward after maturity",
+      "usernameTemplate": "{wallet}",
+      "sourceUrl": "https://nonsense.rodeo/",
+      "endpoints": [
+        {
+          "url": "grpc://145.63.129.88:39112",
+          "tls": false
+        }
+      ]
+    },
+    {
+      "id": "nonsense-local-node",
+      "coinId": "nonsense",
+      "algorithm": "nonsensehash-fishhashplus-1.0.0",
+      "displayName": "Local NNN node",
+      "mode": "solo",
+      "region": "local",
+      "feePercent": 0,
+      "minimumPayout": "Block reward after maturity",
+      "usernameTemplate": "{wallet}",
+      "sourceUrl": "https://nonsense.rodeo/",
+      "endpoints": [
+        {
+          "url": "grpc://127.0.0.1:39110",
+          "tls": false
+        }
+      ]
     }
   ],
   "poolDirectory": {

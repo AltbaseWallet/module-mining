@@ -1,3 +1,4 @@
+import { nonsenseOutput } from './nonsenseOutput.js'
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
 import { lstat, mkdir, realpath, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -51,6 +52,11 @@ export const launchMiningProcess = async (
     windowsHide: true,
     stdio: ['pipe', 'pipe', 'pipe'],
   })
+
+  if (processSpec.stdoutFormat === 'nonsense') {
+    const normalized = child.stdout.pipe(nonsenseOutput())
+    Object.defineProperty(child, 'stdout', { value: normalized })
+  }
 
   const waitForExit = () => new Promise<void>((resolve) => {
     if (child.exitCode !== null || child.signalCode !== null) return resolve()

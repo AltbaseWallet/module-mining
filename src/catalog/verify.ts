@@ -9,7 +9,7 @@ const ID_PATTERN = /^[a-z0-9][a-z0-9._-]{0,95}$/
 const VERSION_PATTERN = /^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/
 const ALGORITHM_PATTERN = /^[a-z0-9][a-z0-9._/-]{0,63}$/
 const HARDWARE = new Set<MiningHardware>(['cpu', 'gpu', 'amd', 'nvidia', 'intel', 'asic'])
-const POOL_PROTOCOLS = new Set(['stratum+tcp:', 'stratum+ssl:', 'wss:'])
+const POOL_PROTOCOLS = new Set(['stratum+tcp:', 'stratum+ssl:', 'wss:', 'grpc:'])
 const GITHUB_REPOSITORY_PATTERN = /^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/
 const ASSET_TEMPLATE_PATTERN = /^[A-Za-z0-9._{}+-]{1,180}$/
 

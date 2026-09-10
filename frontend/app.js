@@ -102,6 +102,7 @@
     litecoinii: 'litecoinii.png',
     mydogecoin: 'mydogecoin.png',
     neoxa: 'neoxa.png',
+    nonsense: 'nonsense.png',
     pearl: 'prl.png',
     pepecoin: 'pepecoin.png',
     quai: 'quai.png',
@@ -913,6 +914,12 @@
 
   const updateApiControls = () => {
     const selected = selectedMiner()
+    const cpuInput = q('#cpu-threads')
+    if (cpuInput) {
+      const nnn = selected?.miner.id === 'nonsenseminer'
+      cpuInput.max = String(nnn ? 1 : Math.max(1, Number(state.hardware?.cpu?.logicalThreads || 1)))
+      if (nnn) cpuInput.value = '1'
+    }
     const supported = selected?.miner.secureLocalApi === true
     const enabled = q('#job-api-enabled')
     const port = q('#job-api-port')
@@ -923,7 +930,7 @@
       enabled.checked = false
       enabled.disabled = true
       port.disabled = true
-      if (note) note.textContent = selected ? `${selected.miner.displayName} cannot restrict its API to localhost, so the API is disabled.` : 'Select a miner to configure its local API.'
+      if (note) note.textContent = selected ? selected.miner.id === 'nonsenseminer' ? 'Nonsense reports its speed through the miner log; no HTTP statistics API is needed.' : `${selected.miner.displayName} cannot restrict its API to localhost, so the API is disabled.` : 'Select a miner to configure its local API.'
       return
     }
     enabled.disabled = false
@@ -976,7 +983,7 @@
       const active = pool.id === current || (!current && index === 0)
       const endpoint = pool.endpoints.find((item) => item.tls) || pool.endpoints[0]
       const failed = Boolean(state.poolFailures[pool.id])
-      return `<div class="pool-choice ${active ? 'selected' : ''} ${failed ? 'connection-failed' : ''}"><input type="radio" name="pool" value="${escapeHtml(pool.id)}" ${active ? 'checked' : ''}/><span><strong>${escapeHtml(pool.displayName)}</strong><small>${escapeHtml(pool.region.toUpperCase())} - ${escapeHtml(pool.mode.toUpperCase())} - ${endpoint.tls ? 'TLS' : 'TCP'}</small></span><span><b>${escapeHtml(poolFeeLabel(pool))}</b><small>published fee</small></span><span><b>${pool.custom ? 'Custom' : 'Preset'}</b><small>${pool.custom ? 'saved locally' : 'configured endpoint'}</small></span><span class="status-pill ${failed ? 'warning' : 'ready'}">${failed ? 'Connection failed' : 'Available'}</span><button type="button" class="button secondary small choice-use-button" data-use-job-pool="${escapeHtml(pool.id)}">${failed ? 'Retry' : 'Use'}</button></div>`
+      return `<div class="pool-choice ${active ? 'selected' : ''} ${failed ? 'connection-failed' : ''}"><input type="radio" name="pool" value="${escapeHtml(pool.id)}" ${active ? 'checked' : ''}/><span><strong>${escapeHtml(pool.displayName)}</strong><small>${escapeHtml(pool.region.toUpperCase())} - ${escapeHtml(pool.mode.toUpperCase())} - ${endpoint.url.startsWith('grpc:') ? 'Node RPC' : endpoint.tls ? 'TLS' : 'TCP'}</small></span><span><b>${escapeHtml(poolFeeLabel(pool))}</b><small>published fee</small></span><span><b>${pool.custom ? 'Custom' : 'Preset'}</b><small>${pool.custom ? 'saved locally' : 'configured endpoint'}</small></span><span class="status-pill ${failed ? 'warning' : 'ready'}">${failed ? 'Connection failed' : 'Available'}</span><button type="button" class="button secondary small choice-use-button" data-use-job-pool="${escapeHtml(pool.id)}">${failed ? 'Retry' : 'Use'}</button></div>`
     }).join('')
     qa('input[name="pool"]', container).forEach((input) => input.addEventListener('change', () => {
       qa('.pool-choice', container).forEach((row) => row.classList.toggle('selected', row.contains(input)))
@@ -1064,7 +1071,7 @@
     if (!minerSupportsMode(selected.miner, state.hardwareMode)) throw new Error(`${selected.miner.displayName} does not support ${modeDisplay(state.hardwareMode)} mode`)
     const selectedDevices = isCpu ? ['cpu:0'] : qa('#hardware-device-list input[data-device-id]:checked').map((input) => input.dataset.deviceId)
     if (selectedDevices.length === 0) throw new Error(`Select at least one detected ${modeDisplay(state.hardwareMode)} device`)
-    const options = selected.miner.id === 'qli-client'
+    const options = ['nonsenseminer', 'qli-client'].includes(selected.miner.id)
       ? {}
       : selected.miner.id === 'xmrig'
       ? { '--no-color': true, '--print-time': numberValue('#job-stats-interval', 10), '--log-file': `logs/${id}.log` }
@@ -1398,7 +1405,7 @@
     if (metrics[4]) { q('strong', metrics[4]).textContent = '--'; q('small', metrics[4]).textContent = 'Pool estimate unavailable' }
     qa('.share-chart span').forEach((bar) => { bar.style.height = '0%' })
     const visibleJobs = state.jobs.filter((job) => {
-      const managed = ['running', 'paused', 'restarting'].includes(job.runtimeState)
+      const managed = ['running', 'connecting', 'paused', 'restarting'].includes(job.runtimeState)
       return state.jobFilter === 'all' || (state.jobFilter === 'running' ? managed : !managed)
     })
     if (visibleJobs.length === 0) {
@@ -1411,13 +1418,13 @@
     }
     for (const job of visibleJobs) {
       const running = job.runtimeState === 'running'
-      const managed = running || job.runtimeState === 'paused' || job.runtimeState === 'restarting'
+      const managed = running || job.runtimeState === 'connecting' || job.runtimeState === 'paused' || job.runtimeState === 'restarting'
       const poolName = job.pools?.[0]?.name || 'Pool not configured'
       const runtimeSummary = running && job.runtimeMetrics?.hashrateHps
         ? `${job.runtimeState} - ${formatHashrate(job.runtimeMetrics.hashrateHps, job.runtimeMetrics.hashrateUnit)}`
         : job.runtimeState
       const coin = state.catalog?.coins.find((entry) => entry.id === job.coinId)
-      const logicalThreads = Math.max(1, Number(state.hardware?.cpu?.logicalThreads || 1))
+      const logicalThreads = job.miner?.id === 'nonsenseminer' ? 1 : Math.max(1, Number(state.hardware?.cpu?.logicalThreads || 1))
       const cpuThreads = Math.max(1, Math.min(logicalThreads, Number(job.devices?.cpuThreads || 1)))
       const gpuIntensity = job.devices?.intensity === 'auto'
         ? 0
@@ -1460,7 +1467,7 @@
     const input = event.target.closest('[data-job-resource]')
     const row = input?.closest('[data-job-id]')
     const job = state.jobs.find((entry) => entry.id === row?.dataset.jobId)
-    if (!input || !row || !job || ['running', 'paused', 'restarting'].includes(job.runtimeState)) return
+    if (!input || !row || !job || ['running', 'connecting', 'paused', 'restarting'].includes(job.runtimeState)) return
     const amount = Math.max(Number(input.min), Math.min(Number(input.max), Number(input.value)))
     const { runtimeState, runtimeMetrics, ...storedJob } = job
     void runtimeMetrics
@@ -1845,14 +1852,14 @@
       button.setAttribute('aria-checked', String(available && mode === state.quickHardwareMode))
     })
 
-    const logicalThreads = Math.max(1, Number(state.hardware?.cpu?.logicalThreads || 1))
+    const logicalThreads = coin.id === 'nonsense' ? 1 : Math.max(1, Number(state.hardware?.cpu?.logicalThreads || 1))
     const quickThreads = q('#quick-cpu-threads')
     if (quickThreads) {
       quickThreads.max = String(logicalThreads)
       const current = Math.max(1, Math.min(logicalThreads, Number(quickThreads.value || 1)))
       quickThreads.value = String(current)
       if (q('#quick-cpu-threads-output')) q('#quick-cpu-threads-output').textContent = `${current} / ${logicalThreads}`
-      if (q('#quick-cpu-description')) q('#quick-cpu-description').textContent = `${state.hardware?.cpu?.model || 'Detected CPU'}; one thread is selected by default.`
+      if (q('#quick-cpu-description')) q('#quick-cpu-description').textContent = coin.id === 'nonsense' ? 'The official Nonsense miner supports one CPU mining worker.' : `${state.hardware?.cpu?.model || 'Detected CPU'}; one thread is selected by default.`
       q('#cpu-threads').value = String(current)
     }
     if (q('#quick-cpu-threads-field')) q('#quick-cpu-threads-field').hidden = state.quickHardwareMode !== 'cpu'
@@ -2117,7 +2124,7 @@
       const actions = pool.custom
         ? `<button class="icon-button" data-tooltip="Edit custom pool" aria-label="Edit custom pool" data-edit-pool="${escapeHtml(pool.id)}"><i data-lucide="pencil"></i></button><button class="icon-button danger-soft" data-tooltip="Delete custom pool" aria-label="Delete custom pool" data-remove-pool="${escapeHtml(pool.id)}"><i data-lucide="trash-2"></i></button><button class="button secondary small" data-use-pool="${escapeHtml(pool.id)}">${failed ? 'Retry' : 'Use'}</button>`
         : `<button class="button secondary small" data-use-pool="${escapeHtml(pool.id)}">${failed ? 'Retry' : 'Use'}</button>`
-      table?.insertAdjacentHTML('beforeend', `<div class="data-row ready-pool-row ${pool.custom ? 'custom-ready-pool' : 'verified-ready-pool'} ${failed ? 'connection-failed' : ''}" data-pool-name="${escapeHtml(search)}"><span class="name-cell"><span><strong>${escapeHtml(pool.displayName)}</strong><small>${escapeHtml(hostName)}</small></span></span><span>${escapeHtml(pool.mode.toUpperCase())}</span><span>${escapeHtml(pool.region.toUpperCase())}</span><span>${escapeHtml(poolFeeLabel(pool))}</span><span>${escapeHtml(pool.minimumPayout || 'Pool policy')}</span><span>${endpoint.tls ? 'TLS' : 'TCP'}</span><span>${pool.custom ? 'Your pool' : 'Configured preset'}</span><span><em class="status-pill ${failed ? 'warning' : 'ready'}">${failed ? 'Connection failed' : pool.custom ? 'Saved' : 'Ready'}</em></span><span class="row-buttons">${actions}</span></div>`)
+      table?.insertAdjacentHTML('beforeend', `<div class="data-row ready-pool-row ${pool.custom ? 'custom-ready-pool' : 'verified-ready-pool'} ${failed ? 'connection-failed' : ''}" data-pool-name="${escapeHtml(search)}"><span class="name-cell"><span><strong>${escapeHtml(pool.displayName)}</strong><small>${escapeHtml(hostName)}</small></span></span><span>${escapeHtml(pool.mode.toUpperCase())}</span><span>${escapeHtml(pool.region.toUpperCase())}</span><span>${escapeHtml(poolFeeLabel(pool))}</span><span>${escapeHtml(pool.minimumPayout || 'Pool policy')}</span><span>${endpoint.url.startsWith('grpc:') ? 'Node RPC' : endpoint.tls ? 'TLS' : 'TCP'}</span><span>${pool.custom ? 'Your pool' : 'Configured preset'}</span><span><em class="status-pill ${failed ? 'warning' : 'ready'}">${failed ? 'Connection failed' : pool.custom ? 'Saved' : 'Ready'}</em></span><span class="row-buttons">${actions}</span></div>`)
     }
     if (customPools.length > 0) {
       appendGroup('Your pools', 'Saved on this computer and always shown first', 'custom-pool-group')
@@ -2308,10 +2315,11 @@
     const job = state.jobs.find((entry) => entry.id === value('#log-job-select')) || state.jobs[0]
     const values = qa('.log-stats strong')
     const metrics = job?.runtimeMetrics
+    const reportsShares = job?.miner?.id !== 'nonsenseminer'
     if (values[0]) values[0].textContent = metrics?.startedAt ? formatUptime(metrics.startedAt) : '--'
-    if (values[1]) values[1].textContent = Number.isFinite(metrics?.acceptedShares) ? String(metrics.acceptedShares) : '--'
-    if (values[2]) values[2].textContent = Number.isFinite(metrics?.rejectedShares) ? String(metrics.rejectedShares) : '--'
-    if (values[3]) values[3].textContent = Number.isFinite(metrics?.staleShares) ? String(metrics.staleShares) : '--'
+    if (values[1]) values[1].textContent = reportsShares && Number.isFinite(metrics?.acceptedShares) ? String(metrics.acceptedShares) : '--'
+    if (values[2]) values[2].textContent = reportsShares && Number.isFinite(metrics?.rejectedShares) ? String(metrics.rejectedShares) : '--'
+    if (values[3]) values[3].textContent = reportsShares && Number.isFinite(metrics?.staleShares) ? String(metrics.staleShares) : '--'
     if (values[4]) values[4].textContent = metrics?.hashrateHps ? formatHashrate(metrics.hashrateHps, metrics.hashrateUnit) : '--'
   }
 

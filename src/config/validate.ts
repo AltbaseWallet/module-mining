@@ -23,7 +23,7 @@ const WORKER_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$/
 const CONFIG_FILE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,47}\.job\.json$/
 const SECRET_REF_PATTERN = /^[a-z0-9][a-z0-9._-]{0,95}$/
 const OPTION_KEY_PATTERN = /^(?:--[a-z0-9][a-z0-9-]{0,62}|[A-Z][A-Z0-9_]{0,63})$/
-const ALLOWED_POOL_PROTOCOLS = new Set(['stratum+tcp:', 'stratum+ssl:', 'wss:'])
+const ALLOWED_POOL_PROTOCOLS = new Set(['stratum+tcp:', 'stratum+ssl:', 'wss:', 'grpc:'])
 const PATH_CAPABLE_POOL_PROTOCOLS = new Set(['wss:'])
 const ALLOWED_PROFILES = new Set(['efficiency', 'balanced', 'maximum', 'custom'])
 

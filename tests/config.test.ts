@@ -336,9 +336,9 @@ test('compiles every declared local coin, algorithm, miner, and platform combina
             job.algorithm = algorithm
             job.payoutAddress = coin.id === 'qubic'
               ? 'NQXJXPZEAXOPRDEBGLJBFARYBAABTEBAHZBNIKQWDEYZOADDXOSDNUTEZEBO'
-              : 'AltbasePublicPayoutAddress123456789'
+              : coin.id === 'nonsense' ? 'nonsense:' + 'q'.repeat(61) : 'AltbasePublicPayoutAddress123456789'
             job.miner = { id: miner.id, version: release.version, adapterVersion: release.adapterVersion }
-            job.moduleConfigFile = `${job.id}.job.json`
+            job.moduleConfigFile = `${job.id.slice(0, 48)}.job.json`
             job.pools = [{
               id: pool?.id || `${coin.id}-test-pool`,
               name: pool?.displayName || 'Compilation test pool',
@@ -363,9 +363,9 @@ test('compiles every declared local coin, algorithm, miner, and platform combina
     }
   }
 
-  assert.equal(combinations.length, 38)
-  assert.equal(combinations.filter((entry) => entry.endsWith(':windows-x64')).length, 17)
-  assert.equal(combinations.filter((entry) => entry.endsWith(':linux-x64')).length, 17)
+  assert.equal(combinations.length, 40)
+  assert.equal(combinations.filter((entry) => entry.endsWith(':windows-x64')).length, 18)
+  assert.equal(combinations.filter((entry) => entry.endsWith(':linux-x64')).length, 18)
   assert.equal(combinations.filter((entry) => entry.endsWith(':macos-x64')).length, 2)
   assert.equal(combinations.filter((entry) => entry.endsWith(':macos-arm64')).length, 2)
   assert.equal(new Set(combinations).size, combinations.length)

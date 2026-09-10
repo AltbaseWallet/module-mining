@@ -1,10 +1,11 @@
+import { nonsenseAdapter } from './nonsense.js'
 import type { MinerAdapter } from '../types.js'
 import { qliClientAdapter } from './qliClient.js'
 import { rigelAdapter } from './rigel.js'
 import { srbminerAdapter } from './srbminer.js'
 import { xmrigAdapter } from './xmrig.js'
 
-const adapters: readonly MinerAdapter[] = [qliClientAdapter, rigelAdapter, srbminerAdapter, xmrigAdapter]
+const adapters: readonly MinerAdapter[] = [nonsenseAdapter, qliClientAdapter, rigelAdapter, srbminerAdapter, xmrigAdapter]
 const byId = new Map(adapters.map((adapter) => [adapter.id, adapter]))
 
 export const miningAdapterRegistry = {
@@ -17,4 +18,4 @@ export const miningAdapterRegistry = {
   },
 }
 
-export { qliClientAdapter, rigelAdapter, srbminerAdapter, xmrigAdapter }
+export { nonsenseAdapter, qliClientAdapter, rigelAdapter, srbminerAdapter, xmrigAdapter }
