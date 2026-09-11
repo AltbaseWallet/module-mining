@@ -48,19 +48,20 @@ views over the same normalized config.
 
 The Mining module has its own signed GitHub release channel and can advance
 independently while the host wallet remains on the same release. Version
-`0.1.9` adds Nonsense CPU solo mining and remains compatible with the existing
-Altbase Wallet module API (including Wallet `0.1.8`).
+`0.1.10` adds configurable Nonsense CPU worker counts and remains
+compatible with the existing Altbase Wallet module API (including Wallet
+`0.1.8`).
 
 ## Release contract
 
 - Repository: `AltbaseWallet/module-mining`
-- Stable tag for this release: `v0.1.9`
-- Automatic-update archive: `altbase-mining-module-0.1.9.tar.gz`
-- Windows x64: `altbase-mining-module-0.1.9-windows-x64.tar.gz`
-- Linux x64: `altbase-mining-module-0.1.9-linux-x64.tar.gz`
-- macOS Intel: `altbase-mining-module-0.1.9-macos-x64.tar.gz`
-- macOS Apple Silicon: `altbase-mining-module-0.1.9-macos-arm64.tar.gz`
-- Signed manifest: `altbase-mining-module-0.1.9.manifest.json`
+- Stable tag for this release: `v0.1.10`
+- Automatic-update archive: `altbase-mining-module-0.1.10.tar.gz`
+- Windows x64: `altbase-mining-module-0.1.10-windows-x64.tar.gz`
+- Linux x64: `altbase-mining-module-0.1.10-linux-x64.tar.gz`
+- macOS Intel: `altbase-mining-module-0.1.10-macos-x64.tar.gz`
+- macOS Apple Silicon: `altbase-mining-module-0.1.10-macos-arm64.tar.gz`
+- Signed manifest: `altbase-mining-module-0.1.10.manifest.json`
 - Signature: Ed25519 with the Altbase Mining release key embedded in the wallet
 - Package format: signed OS-neutral module code published under explicit
   platform names; miner executables are selected and downloaded separately for
@@ -112,7 +113,7 @@ The frontend vendors Lucide `0.468.0` locally under `frontend/vendor` so an
 installed module never executes UI code from a CDN. The upstream ISC license is
 stored beside the vendored source.
 
-## Nonsense (NNN) in 0.1.9
+## Nonsense (NNN) CPU workers
 
 Open NNN in the wallet, choose Mining, install/update this optional module, and
 press Start. The existing installer downloads the official `nonsenseminer`
@@ -126,8 +127,16 @@ the selected wallet. No SSH credentials, wallet seed or private key are needed.
 The remote gateway permits mining RPC methods and keeps the node's general
 RPC endpoint local. Operators can inspect `tools/nonsense-rpc-gateway/`.
 
-The official miner currently supports one CPU worker and NonsenseHashV2 /
-FishHashPlus. It has no GPU backend, macOS package or HTTP statistics API.
+The official miner uses one CPU worker per process and NonsenseHashV2 /
+FishHashPlus. The CPU slider selects how many official miner processes run
+as one managed job, up to the detected logical CPU count. All workers use
+the same selected payout address and RPC endpoint. Their current hashrates
+are added together; stale samples expire. Stop ends every worker. If a worker
+fails, the group is stopped so the normal host can restart the whole job.
+Stop a running job before changing its CPU count. More workers consume
+additional CPU and memory; one worker remains the default.
+
+The official miner has no GPU backend, macOS package or HTTP statistics API.
 The adapter selects the light dataset and normalizes its hashrate output for
 existing wallet hosts. The native log's `Submitting block` line is not an
 acceptance acknowledgement; acceptance counters are shown as unavailable.

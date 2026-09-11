@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.10 — configurable Nonsense CPU workers
+
+- Remove the NNN CPU slider's fixed maximum of one. Quick Start, the expert
+  editor and saved jobs now use the detected logical CPU count.
+- Run one unmodified official Nonsense 2.3.0 miner process per selected CPU
+  thread, with one Go execution thread per process. The miner still downloads
+  from its official GitHub release; no miner executable is bundled.
+- Aggregate hashrates across workers, exclude stale readings and label each
+  worker's output in the existing job log.
+- Stop every worker together. Clean up partial startup and failed workers;
+  the existing wallet host manages the group as one mining job.
+- Preserve one-worker jobs and all other coin/miner definitions. Wallet 0.1.8
+  remains compatible and does not require a wallet update.
+
 ## 0.1.9 — Nonsense CPU solo mining
 
 - Add a separate Nonsense adapter and coin entry to the existing optional

@@ -17,7 +17,7 @@ export const nonsenseAdapter: MinerAdapter = {
     const spec = nonsenseAdapter.platforms[platform]
     if (!spec) throw new Error(`Nonsense CPU miner is not available for ${platform}`)
     if (job.coinId !== 'nonsense' || !['mainnet', 'nonsense-mainnet'].includes(job.network)) throw new Error('Nonsense mainnet is required')
-    if (job.devices.mode !== 'cpu' || job.devices.cpuThreads !== 1) throw new Error('The official Nonsense CPU miner uses one mining worker')
+    if (job.devices.mode !== 'cpu' || !Number.isSafeInteger(job.devices.cpuThreads) || job.devices.cpuThreads! < 1) throw new Error('Choose a positive number of Nonsense CPU workers')
     if (job.api.enabled) throw new Error('Nonsense CPU miner has no statistics HTTP API')
     if (job.pools.length !== 1) throw new Error('Choose one direct node RPC endpoint')
     const pool = job.pools[0]!
@@ -37,7 +37,7 @@ export const nonsenseAdapter: MinerAdapter = {
       adapterVersion: nonsenseAdapter.adapterVersion,
       generatedFiles: [{ relativePath: jobFilePath(job.id, job.moduleConfigFile), content: JSON.stringify(job, null, 2) + '\n', containsSecrets: false }],
       process: { executableRelativePath, cwdRelativePath: `miners/nonsenseminer/${job.miner.version}`, args, env,
-        shell: false, secretBindings: [], stdoutFormat: 'nonsense' },
+        shell: false, secretBindings: [], stdoutFormat: 'nonsense', nonsenseWorkers: job.devices.cpuThreads },
       redactedPreview: { executableRelativePath, args: [...args], env: { ...env } },
     }
   },

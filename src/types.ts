@@ -99,6 +99,7 @@ export type ProcessPathBinding = {
 
 export type ProcessLaunchSpec = {
   stdoutFormat?: 'nonsense'
+  nonsenseWorkers?: number
   executableRelativePath: string
   cwdRelativePath: string
   outputLogRelativePath?: string

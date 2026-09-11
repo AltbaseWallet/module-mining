@@ -26,7 +26,7 @@ test('NNN uses official platform executables, selected RPC and public wallet pay
 test('NNN rejects unsupported hardware/platform and unsafe node options', () => {
  for (const mutate of [
   (j: MiningJobConfig) => { j.devices.mode = 'gpu' },
-  (j: MiningJobConfig) => { j.devices.cpuThreads = 2 },
+  (j: MiningJobConfig) => { j.devices.cpuThreads = 0 },
   (j: MiningJobConfig) => { j.network = 'testnet' },
   (j: MiningJobConfig) => { j.api.enabled = true },
   (j: MiningJobConfig) => { j.pools[0]!.url = 'grpc://user:password@node:39110' },
@@ -60,4 +60,12 @@ test('initialization and zero hashrate never announce successful hashing', async
  stream.end('Nonsensed is not synced. Skipping current block template\nCurrent hash rate is 0.00 Khash/s\n')
  await new Promise<void>(r => stream.on('end', r))
  assert.equal(text.includes('Mining started'), false)
+})
+
+test('NNN selects multiple official CPU processes without an unsupported threads flag', () => {
+ const j = job(); j.devices.cpuThreads = 4
+ const compiled = compileMiningJob(j, nonsenseAdapter, 'linux-x64')
+ assert.equal(compiled.process.nonsenseWorkers, 4)
+ assert.deepEqual(compiled.process.env, { GOMAXPROCS: '1' })
+ assert.equal(compiled.process.args.includes('--threads'), false)
 })

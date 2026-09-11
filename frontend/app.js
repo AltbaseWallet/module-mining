@@ -916,9 +916,7 @@
     const selected = selectedMiner()
     const cpuInput = q('#cpu-threads')
     if (cpuInput) {
-      const nnn = selected?.miner.id === 'nonsenseminer'
-      cpuInput.max = String(nnn ? 1 : Math.max(1, Number(state.hardware?.cpu?.logicalThreads || 1)))
-      if (nnn) cpuInput.value = '1'
+      cpuInput.max = String(Math.max(1, Number(state.hardware?.cpu?.logicalThreads || 1)))
     }
     const supported = selected?.miner.secureLocalApi === true
     const enabled = q('#job-api-enabled')
@@ -1424,7 +1422,7 @@
         ? `${job.runtimeState} - ${formatHashrate(job.runtimeMetrics.hashrateHps, job.runtimeMetrics.hashrateUnit)}`
         : job.runtimeState
       const coin = state.catalog?.coins.find((entry) => entry.id === job.coinId)
-      const logicalThreads = job.miner?.id === 'nonsenseminer' ? 1 : Math.max(1, Number(state.hardware?.cpu?.logicalThreads || 1))
+      const logicalThreads = Math.max(1, Number(state.hardware?.cpu?.logicalThreads || 1))
       const cpuThreads = Math.max(1, Math.min(logicalThreads, Number(job.devices?.cpuThreads || 1)))
       const gpuIntensity = job.devices?.intensity === 'auto'
         ? 0
@@ -1852,14 +1850,14 @@
       button.setAttribute('aria-checked', String(available && mode === state.quickHardwareMode))
     })
 
-    const logicalThreads = coin.id === 'nonsense' ? 1 : Math.max(1, Number(state.hardware?.cpu?.logicalThreads || 1))
+    const logicalThreads = Math.max(1, Number(state.hardware?.cpu?.logicalThreads || 1))
     const quickThreads = q('#quick-cpu-threads')
     if (quickThreads) {
       quickThreads.max = String(logicalThreads)
       const current = Math.max(1, Math.min(logicalThreads, Number(quickThreads.value || 1)))
       quickThreads.value = String(current)
       if (q('#quick-cpu-threads-output')) q('#quick-cpu-threads-output').textContent = `${current} / ${logicalThreads}`
-      if (q('#quick-cpu-description')) q('#quick-cpu-description').textContent = coin.id === 'nonsense' ? 'The official Nonsense miner supports one CPU mining worker.' : `${state.hardware?.cpu?.model || 'Detected CPU'}; one thread is selected by default.`
+      if (q('#quick-cpu-description')) q('#quick-cpu-description').textContent = coin.id === 'nonsense' ? 'Choose how many CPU threads to use. One official miner worker runs per selected thread.' : `${state.hardware?.cpu?.model || 'Detected CPU'}; one thread is selected by default.`
       q('#cpu-threads').value = String(current)
     }
     if (q('#quick-cpu-threads-field')) q('#quick-cpu-threads-field').hidden = state.quickHardwareMode !== 'cpu'

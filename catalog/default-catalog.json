@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026.09.11.1",
-  "generatedAt": "2026-09-10T23:00:00.000Z",
+  "catalogVersion": "2026.09.11.2",
+  "generatedAt": "2026-09-11T00:20:02.861Z",
   "coins": [
     { "id": "bitcoin", "name": "Bitcoin", "ticker": "BTC", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
     { "id": "bitcoin2", "name": "Bitcoin II", "ticker": "BC2", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
