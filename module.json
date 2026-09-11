@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "mining",
   "displayName": "Mining",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "releaseEpoch": 2,
   "kind": "optional-feature",
-  "entry": "dist/src/index.js",
+  "entry": "dist/src/runtime-bundle.js",
   "frontend": "dist/frontend/index.html",
   "walletApi": {
     "min": "1.0.0",

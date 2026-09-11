@@ -1,10 +1,10 @@
 {
   "name": "@altbase/module-mining",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test dist/tests/*.test.js"
+    "build": "tsc -p tsconfig.json && node scripts/build-runtime.cjs",
+    "test": "npm run build && node --test dist/tests/*.test.js tests/runtime-update.test.cjs"
   }
 }

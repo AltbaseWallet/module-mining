@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.12 — Reload all runtime code after a module update
+
+- Fix the stale one-worker restriction after updating a running wallet from Mining 0.1.9.
+- Package the runtime as one ESM entry with only Node built-in imports. The existing wallet's versioned entry URL now refreshes adapters, validation and process supervision together.
+- Keep the signed installer and wallet API unchanged. No wallet binary update is required.
+- Add a regression test that reproduces cached transitive imports, upgrades without restarting Node and validates three CPU workers on Linux and Windows.
+- Exercise three fixture processes and complete group Stop through the packaged runtime.
+
+The prior 0.1.10/0.1.11 checks covered fresh-runtime mining and package installation,
+but missed multi-worker compilation immediately after an in-process upgrade.
+This release adds that missing check. Mining notifications and CPU controls remain
+as in 0.1.11. See [verification](docs/VERIFICATION-0.1.12.md).
+
 ## 0.1.11 — Mining update notifications
 
 - Show available module updates on the Mining dashboard and in coin Quick Start.

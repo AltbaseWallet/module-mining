@@ -48,20 +48,20 @@ views over the same normalized config.
 
 The Mining module has its own signed GitHub release channel and can advance
 independently while the host wallet remains on the same release. Version
-`0.1.11` fixes Mining update notifications and remains
+`0.1.12` fixes stale adapters after an in-process module update and remains
 compatible with the existing Altbase Wallet module API (including Wallet
 `0.1.8`).
 
 ## Release contract
 
 - Repository: `AltbaseWallet/module-mining`
-- Stable tag for this release: `v0.1.11`
-- Automatic-update archive: `altbase-mining-module-0.1.11.tar.gz`
-- Windows x64: `altbase-mining-module-0.1.11-windows-x64.tar.gz`
-- Linux x64: `altbase-mining-module-0.1.11-linux-x64.tar.gz`
-- macOS Intel: `altbase-mining-module-0.1.11-macos-x64.tar.gz`
-- macOS Apple Silicon: `altbase-mining-module-0.1.11-macos-arm64.tar.gz`
-- Signed manifest: `altbase-mining-module-0.1.11.manifest.json`
+- Stable tag for this release: `v0.1.12`
+- Automatic-update archive: `altbase-mining-module-0.1.12.tar.gz`
+- Windows x64: `altbase-mining-module-0.1.12-windows-x64.tar.gz`
+- Linux x64: `altbase-mining-module-0.1.12-linux-x64.tar.gz`
+- macOS Intel: `altbase-mining-module-0.1.12-macos-x64.tar.gz`
+- macOS Apple Silicon: `altbase-mining-module-0.1.12-macos-arm64.tar.gz`
+- Signed manifest: `altbase-mining-module-0.1.12.manifest.json`
 - Signature: Ed25519 with the Altbase Mining release key embedded in the wallet
 - Package format: signed OS-neutral module code published under explicit
   platform names; miner executables are selected and downloaded separately for

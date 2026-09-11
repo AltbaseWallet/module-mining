@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "id": "mining",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "releaseEpoch": 2,
-  "generatedAt": "2026-09-11T00:42:54.980Z",
+  "generatedAt": "2026-09-11T02:42:40.742Z",
   "walletApi": {
     "min": "1.0.0",
     "maxExclusive": "2.0.0"
@@ -305,6 +305,11 @@
       "sha256": "e0359bef19a6a23d78688798d5f63b403d69de3258e772ac399fb1135bee2b7d"
     },
     {
+      "path": "dist/src/runtime-bundle.js",
+      "size": 77954,
+      "sha256": "fa3a3be0ad9f71ebd15ff35680842279c8098b47053192ecbd07eb6641c8ae4c"
+    },
+    {
       "path": "dist/src/runtime/launcher.d.ts",
       "size": 776,
       "sha256": "efdcc0739d32de67c73883399f44a3f450ed4bd3a3627f91bd6a8ba820ad3bb9"
@@ -380,24 +385,29 @@
       "sha256": "3790bd633ac5d5930a31f739ce2ca976caf0284306b5d98235efb873290842a3"
     },
     {
+      "path": "docs/VERIFICATION-0.1.12.md",
+      "size": 3271,
+      "sha256": "51d6e801b41bf8a34563758d7ae128711ae854128a52f4776c84674ebd46117c"
+    },
+    {
       "path": "docs/VERIFICATION-0.1.9.md",
       "size": 3674,
       "sha256": "5cd9fb06e75b0eb98ae8a76141909143765d45d4238a55ea952d6598e6622f58"
     },
     {
       "path": "module.json",
-      "size": 847,
-      "sha256": "4d60f4abdbb53c8d567eaeec864d7313f030ab8612f0bfaac4030647bf6c9e9a"
+      "size": 856,
+      "sha256": "1029952b0cbb13df4b0d2d60e1b5cb94e70c4af80f05deee241a43f99d2777c3"
     },
     {
       "path": "package.json",
-      "size": 222,
-      "sha256": "0955eace9c7ca4a3dcf279d730679afb08c48f405f0ce24d3eeadb8d5daa9877"
+      "size": 286,
+      "sha256": "dc00425c839e27e52d2b0ad953c50ddd5173f7621241c4a909ec2d97b98ecf88"
     }
   ],
   "signature": {
     "algorithm": "ed25519",
     "keyId": "altbase-mining-406c067310831fba",
-    "value": "UMx2llak7HhlBZXfy41hLSWO+MrRqZvrz3FyHTggjPnACHXOQTVTCTFRGb9rZBnlTaDnDLPwgElioyKy+58QAQ=="
+    "value": "NYy+WROi6exQsEHcHkMPNGgrxNIQuU9It84+tjnws/thKw2HlEJgCs/LNEQnPR82DMet8tt1+k5YUvRDP9F2Ag=="
   }
 }
