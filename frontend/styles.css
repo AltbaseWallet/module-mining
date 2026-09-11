@@ -2695,6 +2695,15 @@ progress::-webkit-progress-value {
   color: #fde68a;
 }
 
+.module-update-summary {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.module-update-banner {
+  flex-wrap: wrap;
+}
+
 .hardware-list,
 .miner-choice-list,
 .pool-choice-list,

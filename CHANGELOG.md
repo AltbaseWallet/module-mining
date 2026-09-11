@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.11 — Mining update notifications
+
+- Show available module updates on the Mining dashboard and in coin Quick Start.
+- Open module update settings directly from the notification.
+- Refresh update availability while Mining stays open and after returning to a hidden view.
+- Retry failed checks after five minutes without reusing the host's cached error; coalesce overlapping requests.
+- Report HTTP and host errors instead of incorrectly announcing that the module is up to date.
+- Make dashboard Refresh request a fresh module update check.
+- Preserve the existing signed installer, Nonsense CPU worker controls, other miners and coin catalog.
+- Add browser regression coverage for notifications, explicit installation, failures and update timing.
+
+Only the optional Mining module changes. Wallet binaries and the mining gateway are unchanged.
+For an existing 0.1.9/0.1.10 installation, use Mining > Advanced mining tools > Module > Check for updates.
+See [verification and limits](docs/VERIFICATION-0.1.11.md).
+
 ## 0.1.10 — configurable Nonsense CPU workers
 
 - Remove the NNN CPU slider's fixed maximum of one. Quick Start, the expert

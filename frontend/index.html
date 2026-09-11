@@ -11,6 +11,10 @@
   <div class="wallet-shell">
     <section class="wallet-workspace">
       <main class="wallet-main">
+        <div class="module-update-banner module-update-summary" data-module-update-summary role="status" hidden>
+          <i data-lucide="bell-ring"></i><span></span>
+          <button class="button primary small" type="button" data-review-module-update>Open updates</button>
+        </div>
         <section class="screen" data-view="install">
           <div class="page-title">
             <div>
@@ -407,6 +411,10 @@
       </div>
 
       <div class="quick-start-content">
+        <div class="module-update-banner" data-module-update-summary role="status" hidden>
+          <i data-lucide="bell-ring"></i><span></span>
+          <button class="button primary small" type="button" data-review-module-update>Open updates</button>
+        </div>
         <div class="minimal-setup-grid">
           <div class="field quick-choice-field quick-coin-field"><span>Coin</span><select id="quick-coin" hidden></select><div class="quick-coin-grid" id="quick-coin-choices" role="radiogroup" aria-label="Mineable coins"></div></div>
           <div class="field"><span>Hardware</span><div class="quick-hardware-selector" role="radiogroup" aria-label="Mining hardware"><button type="button" data-quick-hardware="cpu" role="radio" aria-checked="false"><i data-lucide="cpu"></i><span>CPU</span></button><button type="button" data-quick-hardware="gpu" role="radio" aria-checked="false"><i data-lucide="monitor-cog"></i><span>GPU</span></button></div></div>

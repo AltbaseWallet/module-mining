@@ -477,6 +477,8 @@
     notifyParent('screen', { screen: target })
     if (target === 'logs') void refreshLogs()
     if (target === 'dashboard') void refreshMiniConsole()
+    renderModuleUpdate()
+    void refreshModuleUpdateIfDue()
   }
 
   qa('[data-screen]').forEach((button) => button.addEventListener('click', () => setScreen(button.dataset.screen)))
@@ -2284,16 +2286,27 @@
     if (installLabel) installLabel.textContent = latestAvailable ? `Install latest ${installVersion}` : 'Install module'
     const notice = q('#module-update-notice')
     const updateButton = q('#install-module-update')
+    qa('[data-module-update-summary]').forEach((summary) => {
+      summary.hidden = !state.status?.installed || (!latestAvailable && !update?.error)
+        || (summary.classList.contains('module-update-summary') && q('[data-view="settings"]')?.classList.contains('active'))
+      summary.classList.toggle('warning', true)
+      q('span', summary).textContent = latestAvailable
+        ? `Mining module ${installVersion} is available (installed: ${state.status?.installedVersion || update?.currentVersion}).`
+        : `Mining update check failed: ${update?.error || 'No result'}. Update availability is unknown.`
+      q('button', summary).textContent = latestAvailable ? `Review update ${installVersion}` : 'Open updates'
+    })
     if (!notice) return
-    notice.hidden = !update && !bundledAvailable
-    notice.classList.toggle('warning', latestAvailable)
+    notice.hidden = false
+    notice.classList.toggle('warning', latestAvailable || Boolean(update?.error))
     const label = q('span', notice)
     if (label) {
       label.textContent = latestAvailable
         ? `Mining module ${installVersion} is available. It is signed by Altbase and compatible with wallet API ${state.status?.walletApiVersion || '1.x'}.`
         : update?.error
           ? `The release channel could not be checked: ${update.error}. The currently verified module remains active.`
-          : `Mining module ${update?.currentVersion || state.status?.installedVersion || state.status?.bundledVersion || ''} is up to date.`
+          : !update
+            ? 'Checking for Mining module updates...'
+            : `Mining module ${update?.currentVersion || state.status?.installedVersion || state.status?.bundledVersion || ''} is up to date.`
     }
     if (updateButton) {
       updateButton.hidden = !latestAvailable
@@ -2402,12 +2415,43 @@
     renderMiners()
   }
 
+  let moduleUpdateRequest = null
+  let moduleUpdateTimer = null
+  let lastModuleUpdateAttempt = 0
   async function refreshModuleUpdate(force = false) {
-    state.moduleUpdate = await request('checkModuleUpdates', { force })
-    renderModuleUpdate()
-    renderSettings()
-    return state.moduleUpdate
+    if (moduleUpdateRequest) return moduleUpdateRequest
+    lastModuleUpdateAttempt = Date.now()
+    moduleUpdateRequest = (async () => {
+      try {
+        state.moduleUpdate = await request('checkModuleUpdates', { force })
+      } catch (error) {
+        state.moduleUpdate = { error: error instanceof Error ? error.message : String(error) }
+      }
+      renderSettings()
+      return state.moduleUpdate
+    })()
+    try { return await moduleUpdateRequest } finally {
+      moduleUpdateRequest = null
+      lastModuleUpdateAttempt = Date.now()
+      clearTimeout(moduleUpdateTimer)
+      moduleUpdateTimer = setTimeout(() => void refreshModuleUpdateIfDue(), state.moduleUpdate?.error ? 5 * 60_000 : 15 * 60_000)
+    }
   }
+
+  async function refreshModuleUpdateIfDue() {
+    if (!host || !hostReady || !state.status || document.hidden) return
+    const retry = Boolean(state.moduleUpdate?.error)
+    const interval = retry ? 5 * 60_000 : 15 * 60_000
+    if (Date.now() - lastModuleUpdateAttempt >= interval) await refreshModuleUpdate(retry)
+  }
+
+  document.addEventListener('visibilitychange', () => void refreshModuleUpdateIfDue())
+  window.addEventListener('focus', () => void refreshModuleUpdateIfDue())
+  qa('[data-review-module-update]').forEach((button) => button.addEventListener('click', () => {
+    const quickStart = q('#quick-start-dialog')
+    if (quickStart?.open) quickStart.close()
+    setScreen('settings')
+  }))
 
   async function refreshData() {
     state.status = await request('status')
@@ -2465,7 +2509,7 @@
       showToast(`Module ${manifest.version}: ${manifest.files.length} files in package manifest`)
     } catch (error) { showError(error) }
   })
-  q('#refresh-dashboard')?.addEventListener('click', () => void refreshData().catch(showError))
+  q('#refresh-dashboard')?.addEventListener('click', () => void Promise.all([refreshData(), refreshModuleUpdate(true)]).catch(showError))
   q('#quick-start-dashboard')?.addEventListener('click', () => {
     const preferredCoinId = state.context.selectedCoinId || state.quickCoinId || value('#job-coin')
     const coinId = quickPoolsForCoin(preferredCoinId).length > 0
@@ -2501,6 +2545,7 @@
     button.disabled = true
     void Promise.all([refreshData(), refreshModuleUpdate(true)])
       .then(() => {
+        if (state.moduleUpdate?.error) throw new Error(`Mining update check failed: ${state.moduleUpdate.error}`)
         const availableVersion = state.moduleUpdate?.updateAvailable
           ? state.moduleUpdate.latestVersion
           : state.status?.updateAvailable
