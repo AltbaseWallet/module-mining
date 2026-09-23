@@ -1,32 +1,379 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026.09.11.2",
-  "generatedAt": "2026-09-11T00:20:02.861Z",
+  "catalogVersion": "2026.09.23.1",
+  "generatedAt": "2026-09-23T20:16:00.000Z",
   "coins": [
-    { "id": "bitcoin", "name": "Bitcoin", "ticker": "BTC", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "bitcoin2", "name": "Bitcoin II", "ticker": "BC2", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "bitcoincashii", "name": "Bitcoin Cash II", "ticker": "BCH2", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "btgs", "name": "BTGS Coin", "ticker": "BTGS", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "capstash", "name": "CapStash", "ticker": "CAPS", "algorithms": ["whirlpoolx"], "hardware": ["gpu"], "localMinerIds": [] },
-    { "id": "ckb", "name": "Nervos CKB", "ticker": "CKB", "algorithms": ["eaglesong"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "epic", "name": "Epic Cash", "ticker": "EPIC", "algorithms": ["rx/0", "progpow", "cuckatoo31"], "algorithmHardware": { "rx/0": ["cpu"], "progpow": ["gpu"], "cuckatoo31": ["gpu"] }, "hardware": ["cpu", "gpu"], "localMinerIds": ["srbminer"] },
-    { "id": "firo", "name": "Firo", "ticker": "FIRO", "algorithms": ["firopow"], "hardware": ["gpu"], "localMinerIds": ["srbminer"] },
-    { "id": "hypercoin", "name": "Hypercoin", "ticker": "HRC", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "junkcoin", "name": "Junkcoin", "ticker": "JKC", "algorithms": ["scrypt"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "kaspa", "name": "Kaspa", "ticker": "KAS", "algorithms": ["kheavyhash"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "kerrigan", "name": "Kerrigan", "ticker": "KER", "algorithms": ["x11", "kawpow", "equihash-200-9", "equihash-192-7"], "algorithmHardware": { "x11": ["asic"], "kawpow": ["gpu"], "equihash-200-9": ["gpu"], "equihash-192-7": ["gpu"] }, "hardware": ["asic", "gpu"], "localMinerIds": ["rigel", "srbminer"] },
-    { "id": "litecoinii", "name": "Litecoin II", "ticker": "LC2", "algorithms": ["scrypt"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "monero", "name": "Monero", "ticker": "XMR", "algorithms": ["rx/0"], "algorithmHardware": { "rx/0": ["cpu"] }, "hardware": ["cpu"], "localMinerIds": ["xmrig"] },
-    { "id": "mydogecoin", "name": "MyDogecoin", "ticker": "MYDOGE", "algorithms": ["scrypt"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "neoxa", "name": "Neoxa", "ticker": "NEOX", "algorithms": ["kawpow"], "hardware": ["gpu"], "localMinerIds": ["rigel", "srbminer"] },
-    { "id": "pearl", "name": "Pearl", "ticker": "PRL", "algorithms": ["pearlhash"], "hardware": ["gpu"], "localMinerIds": ["srbminer"] },
-    { "id": "pepecoin", "name": "Pepecoin", "ticker": "PEPE", "algorithms": ["scrypt"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "quai", "name": "Quai", "ticker": "QUAI", "algorithms": ["kawpow", "sha256d", "scrypt"], "algorithmHardware": { "kawpow": ["gpu"], "sha256d": ["asic"], "scrypt": ["asic"] }, "hardware": ["gpu", "asic"], "localMinerIds": ["rigel", "srbminer"] },
-    { "id": "qubic", "name": "Qubic", "ticker": "QUBIC", "algorithms": ["qubic-upow"], "algorithmHardware": { "qubic-upow": ["cpu"] }, "hardware": ["cpu"], "localMinerIds": ["qli-client"] },
-    { "id": "raptoreum", "name": "Raptoreum", "ticker": "RTM", "algorithms": ["gr"], "hardware": ["cpu"], "localMinerIds": ["srbminer", "xmrig"] },
-    { "id": "scash", "name": "Scash", "ticker": "SCASH", "algorithms": ["randomscash"], "hardware": ["cpu"], "localMinerIds": ["srbminer"] },
-    { "id": "terracoin", "name": "Terracoin", "ticker": "TRC", "algorithms": ["sha256d"], "hardware": ["asic"], "localMinerIds": [] },
-    { "id": "zano", "name": "Zano", "ticker": "ZANO", "algorithms": ["progpowz"], "hardware": ["gpu"], "localMinerIds": ["rigel", "srbminer"] },
+    {
+      "id": "bitcoin",
+      "name": "Bitcoin",
+      "ticker": "BTC",
+      "algorithms": [
+        "sha256d"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "bitcoin2",
+      "name": "Bitcoin II",
+      "ticker": "BC2",
+      "algorithms": [
+        "sha256d"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "bitcoincashii",
+      "name": "Bitcoin Cash II",
+      "ticker": "BCH2",
+      "algorithms": [
+        "sha256d"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "btgs",
+      "name": "BTGS Coin",
+      "ticker": "BTGS",
+      "algorithms": [
+        "sha256d"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "capstash",
+      "name": "CapStash",
+      "ticker": "CAPS",
+      "algorithms": [
+        "whirlpoolx"
+      ],
+      "hardware": [
+        "gpu"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "ckb",
+      "name": "Nervos CKB",
+      "ticker": "CKB",
+      "algorithms": [
+        "eaglesong"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "epic",
+      "name": "Epic Cash",
+      "ticker": "EPIC",
+      "algorithms": [
+        "rx/0",
+        "progpow",
+        "cuckatoo31"
+      ],
+      "algorithmHardware": {
+        "rx/0": [
+          "cpu"
+        ],
+        "progpow": [
+          "gpu"
+        ],
+        "cuckatoo31": [
+          "gpu"
+        ]
+      },
+      "hardware": [
+        "cpu",
+        "gpu"
+      ],
+      "localMinerIds": [
+        "srbminer"
+      ]
+    },
+    {
+      "id": "firo",
+      "name": "Firo",
+      "ticker": "FIRO",
+      "algorithms": [
+        "firopow"
+      ],
+      "hardware": [
+        "gpu"
+      ],
+      "localMinerIds": [
+        "srbminer"
+      ]
+    },
+    {
+      "id": "hypercoin",
+      "name": "Hypercoin",
+      "ticker": "HRC",
+      "algorithms": [
+        "sha256d"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "junkcoin",
+      "name": "Junkcoin",
+      "ticker": "JKC",
+      "algorithms": [
+        "scrypt"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "kaspa",
+      "name": "Kaspa",
+      "ticker": "KAS",
+      "algorithms": [
+        "kheavyhash"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "kerrigan",
+      "name": "Kerrigan",
+      "ticker": "KER",
+      "algorithms": [
+        "x11",
+        "kawpow",
+        "equihash-200-9",
+        "equihash-192-7"
+      ],
+      "algorithmHardware": {
+        "x11": [
+          "asic"
+        ],
+        "kawpow": [
+          "gpu"
+        ],
+        "equihash-200-9": [
+          "gpu"
+        ],
+        "equihash-192-7": [
+          "gpu"
+        ]
+      },
+      "hardware": [
+        "asic",
+        "gpu"
+      ],
+      "localMinerIds": [
+        "rigel",
+        "srbminer"
+      ]
+    },
+    {
+      "id": "litecoinii",
+      "name": "Litecoin II",
+      "ticker": "LC2",
+      "algorithms": [
+        "scrypt"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "monero",
+      "name": "Monero",
+      "ticker": "XMR",
+      "algorithms": [
+        "rx/0"
+      ],
+      "algorithmHardware": {
+        "rx/0": [
+          "cpu"
+        ]
+      },
+      "hardware": [
+        "cpu"
+      ],
+      "localMinerIds": [
+        "xmrig"
+      ]
+    },
+    {
+      "id": "mydogecoin",
+      "name": "MyDogecoin",
+      "ticker": "MYDOGE",
+      "algorithms": [
+        "scrypt"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "neoxa",
+      "name": "Neoxa",
+      "ticker": "NEOX",
+      "algorithms": [
+        "kawpow"
+      ],
+      "hardware": [
+        "gpu"
+      ],
+      "localMinerIds": [
+        "rigel",
+        "srbminer"
+      ]
+    },
+    {
+      "id": "pearl",
+      "name": "Pearl",
+      "ticker": "PRL",
+      "algorithms": [
+        "pearlhash"
+      ],
+      "hardware": [
+        "gpu"
+      ],
+      "localMinerIds": [
+        "srbminer"
+      ]
+    },
+    {
+      "id": "pepecoin",
+      "name": "Pepecoin",
+      "ticker": "PEPE",
+      "algorithms": [
+        "scrypt"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "quai",
+      "name": "Quai",
+      "ticker": "QUAI",
+      "algorithms": [
+        "kawpow",
+        "sha256d",
+        "scrypt"
+      ],
+      "algorithmHardware": {
+        "kawpow": [
+          "gpu"
+        ],
+        "sha256d": [
+          "asic"
+        ],
+        "scrypt": [
+          "asic"
+        ]
+      },
+      "hardware": [
+        "gpu",
+        "asic"
+      ],
+      "localMinerIds": [
+        "rigel",
+        "srbminer"
+      ]
+    },
+    {
+      "id": "qubic",
+      "name": "Qubic",
+      "ticker": "QUBIC",
+      "algorithms": [
+        "qubic-upow"
+      ],
+      "algorithmHardware": {
+        "qubic-upow": [
+          "cpu"
+        ]
+      },
+      "hardware": [
+        "cpu"
+      ],
+      "localMinerIds": [
+        "qli-client"
+      ]
+    },
+    {
+      "id": "raptoreum",
+      "name": "Raptoreum",
+      "ticker": "RTM",
+      "algorithms": [
+        "gr"
+      ],
+      "hardware": [
+        "cpu"
+      ],
+      "localMinerIds": [
+        "srbminer",
+        "xmrig"
+      ]
+    },
+    {
+      "id": "scash",
+      "name": "Scash",
+      "ticker": "SCASH",
+      "algorithms": [
+        "randomscash"
+      ],
+      "hardware": [
+        "cpu"
+      ],
+      "localMinerIds": [
+        "srbminer"
+      ]
+    },
+    {
+      "id": "terracoin",
+      "name": "Terracoin",
+      "ticker": "TRC",
+      "algorithms": [
+        "sha256d"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "zano",
+      "name": "Zano",
+      "ticker": "ZANO",
+      "algorithms": [
+        "progpowz"
+      ],
+      "hardware": [
+        "gpu"
+      ],
+      "localMinerIds": [
+        "rigel",
+        "srbminer"
+      ]
+    },
     {
       "id": "nonsense",
       "name": "Nonsense",
@@ -40,6 +387,94 @@
       "localMinerIds": [
         "nonsenseminer"
       ]
+    },
+    {
+      "id": "bitcoincash",
+      "name": "Bitcoin Cash",
+      "ticker": "BCH",
+      "algorithms": [
+        "sha256d"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "zcash",
+      "name": "Zcash",
+      "ticker": "ZEC",
+      "algorithms": [
+        "equihash"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "peercoin",
+      "name": "Peercoin",
+      "ticker": "PPC",
+      "algorithms": [
+        "sha256d"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "digibyte",
+      "name": "DigiByte",
+      "ticker": "DGB",
+      "algorithms": [
+        "sha256d"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "mwc",
+      "name": "MimbleWimbleCoin",
+      "ticker": "MWC",
+      "algorithms": [
+        "cuckatoo31"
+      ],
+      "hardware": [
+        "asic"
+      ],
+      "localMinerIds": []
+    },
+    {
+      "id": "xelis",
+      "name": "Xelis",
+      "ticker": "XEL",
+      "algorithms": [
+        "xel/v3"
+      ],
+      "hardware": [
+        "gpu"
+      ],
+      "localMinerIds": [
+        "rigel"
+      ]
+    },
+    {
+      "id": "nexa",
+      "name": "Nexa",
+      "ticker": "NEXA",
+      "algorithms": [
+        "nexapow"
+      ],
+      "hardware": [
+        "gpu"
+      ],
+      "localMinerIds": [
+        "rigel"
+      ]
     }
   ],
   "miners": [
@@ -47,7 +482,9 @@
       "id": "qli-client",
       "displayName": "QLI Client",
       "publisher": "qubic-li",
-      "hardware": ["cpu"],
+      "hardware": [
+        "cpu"
+      ],
       "secureLocalApi": false,
       "sourceUrl": "https://github.com/qubic-li/client",
       "updates": {
@@ -55,114 +492,250 @@
         "repository": "qubic-li/client",
         "readmePath": "README.md",
         "assets": {
-          "windows-x64": { "nameTemplate": "qli-Client-{version}-Windows-x64.zip", "archive": "zip" },
-          "linux-x64": { "nameTemplate": "qli-Client-{version}-Linux-x64.tar.gz", "archive": "tar.gz" }
+          "windows-x64": {
+            "nameTemplate": "qli-Client-{version}-Windows-x64.zip",
+            "archive": "zip"
+          },
+          "linux-x64": {
+            "nameTemplate": "qli-Client-{version}-Linux-x64.tar.gz",
+            "archive": "tar.gz"
+          }
         }
       },
-      "releases": [{
-        "version": "3.6.1",
-        "adapterVersion": "1.0.0",
-        "channel": "stable",
-        "publishedAt": "2026-06-19T11:46:42.000Z",
-        "license": "closed-source",
-        "developerFeePercent": 0,
-        "algorithms": ["qubic-upow"],
-        "artifacts": [
-          { "platform": "windows-x64", "url": "https://dl.qubic.li/downloads/qli-Client-3.6.1-Windows-x64.zip", "sha256": "32d55f2047e384bdf0d345230143c93c8aae152b6917aa24c0d5c081b679cbbb", "size": 35607587, "archive": "zip" },
-          { "platform": "linux-x64", "url": "https://dl.qubic.li/downloads/qli-Client-3.6.1-Linux-x64.tar.gz", "sha256": "7e0cb8955421545feb51189fbe1ecc4ba20a1a3aaa4f0cf4f59031c0dc8a2fc6", "size": 19597090, "archive": "tar.gz" }
-        ]
-      }]
+      "releases": [
+        {
+          "version": "3.6.1",
+          "adapterVersion": "1.0.0",
+          "channel": "stable",
+          "publishedAt": "2026-06-19T11:46:42.000Z",
+          "license": "closed-source",
+          "developerFeePercent": 0,
+          "algorithms": [
+            "qubic-upow"
+          ],
+          "artifacts": [
+            {
+              "platform": "windows-x64",
+              "url": "https://dl.qubic.li/downloads/qli-Client-3.6.1-Windows-x64.zip",
+              "sha256": "32d55f2047e384bdf0d345230143c93c8aae152b6917aa24c0d5c081b679cbbb",
+              "size": 35607587,
+              "archive": "zip"
+            },
+            {
+              "platform": "linux-x64",
+              "url": "https://dl.qubic.li/downloads/qli-Client-3.6.1-Linux-x64.tar.gz",
+              "sha256": "7e0cb8955421545feb51189fbe1ecc4ba20a1a3aaa4f0cf4f59031c0dc8a2fc6",
+              "size": 19597090,
+              "archive": "tar.gz"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "rigel",
       "displayName": "Rigel",
       "publisher": "rigelminer",
-      "hardware": ["gpu", "nvidia"],
+      "hardware": [
+        "gpu",
+        "nvidia"
+      ],
       "secureLocalApi": true,
       "sourceUrl": "https://github.com/rigelminer/rigel",
       "updates": {
         "provider": "github-release",
         "repository": "rigelminer/rigel",
         "assets": {
-          "windows-x64": { "nameTemplate": "rigel-{version}-win.zip", "archive": "zip" },
-          "linux-x64": { "nameTemplate": "rigel-{version}-linux.tar.gz", "archive": "tar.gz" }
+          "windows-x64": {
+            "nameTemplate": "rigel-{version}-win.zip",
+            "archive": "zip"
+          },
+          "linux-x64": {
+            "nameTemplate": "rigel-{version}-linux.tar.gz",
+            "archive": "tar.gz"
+          }
         }
       },
-      "releases": [{
-        "version": "1.23.2",
-        "adapterVersion": "1.0.0",
-        "channel": "stable",
-        "publishedAt": "2026-04-06T17:49:30.000Z",
-        "license": "closed-source",
-        "developerFeePercent": 1,
-        "algorithms": ["kawpow", "progpowz"],
-        "artifacts": [
-          { "platform": "windows-x64", "url": "https://github.com/rigelminer/rigel/releases/download/1.23.2/rigel-1.23.2-win.zip", "sha256": "0a35d37504e2595f2cd9bb25ae69eae39625be6f0ebbdbaf7427d4c381a7fd79", "size": 55741236, "archive": "zip" },
-          { "platform": "linux-x64", "url": "https://github.com/rigelminer/rigel/releases/download/1.23.2/rigel-1.23.2-linux.tar.gz", "sha256": "eae492ffb64aeb4ab4ba7e66631567984a31d5adb1ef547bda6601aee1793f0d", "size": 59944685, "archive": "tar.gz" }
-        ]
-      }]
+      "releases": [
+        {
+          "version": "1.23.2",
+          "adapterVersion": "1.0.0",
+          "channel": "stable",
+          "publishedAt": "2026-04-06T17:49:30.000Z",
+          "license": "closed-source",
+          "developerFeePercent": 1,
+          "algorithms": [
+            "kawpow",
+            "progpowz",
+            "nexapow",
+            "xel/v3"
+          ],
+          "artifacts": [
+            {
+              "platform": "windows-x64",
+              "url": "https://github.com/rigelminer/rigel/releases/download/1.23.2/rigel-1.23.2-win.zip",
+              "sha256": "0a35d37504e2595f2cd9bb25ae69eae39625be6f0ebbdbaf7427d4c381a7fd79",
+              "size": 55741236,
+              "archive": "zip"
+            },
+            {
+              "platform": "linux-x64",
+              "url": "https://github.com/rigelminer/rigel/releases/download/1.23.2/rigel-1.23.2-linux.tar.gz",
+              "sha256": "eae492ffb64aeb4ab4ba7e66631567984a31d5adb1ef547bda6601aee1793f0d",
+              "size": 59944685,
+              "archive": "tar.gz"
+            }
+          ],
+          "developerFeeByAlgorithm": {
+            "nexapow": 2,
+            "xel/v3": 2
+          }
+        }
+      ]
     },
     {
       "id": "srbminer",
       "displayName": "SRBMiner-MULTI",
       "publisher": "doktor83",
-      "hardware": ["cpu", "gpu", "amd", "nvidia", "intel"],
+      "hardware": [
+        "cpu",
+        "gpu",
+        "amd",
+        "nvidia",
+        "intel"
+      ],
       "secureLocalApi": false,
       "sourceUrl": "https://github.com/doktor83/SRBMiner-Multi",
       "updates": {
         "provider": "github-release",
         "repository": "doktor83/SRBMiner-Multi",
         "assets": {
-          "windows-x64": { "nameTemplate": "SRBMiner-Multi-{version-dashes}-win64.zip", "archive": "zip" },
-          "linux-x64": { "nameTemplate": "SRBMiner-Multi-{version-dashes}-Linux.tar.gz", "archive": "tar.gz" }
+          "windows-x64": {
+            "nameTemplate": "SRBMiner-Multi-{version-dashes}-win64.zip",
+            "archive": "zip"
+          },
+          "linux-x64": {
+            "nameTemplate": "SRBMiner-Multi-{version-dashes}-Linux.tar.gz",
+            "archive": "tar.gz"
+          }
         }
       },
-      "releases": [{
-        "version": "3.4.6",
-        "adapterVersion": "1.0.0",
-        "channel": "stable",
-        "publishedAt": "2026-07-11T14:28:47.000Z",
-        "license": "closed-source",
-        "developerFeePercent": 0.85,
-        "algorithms": ["firopow", "gr", "kawpow", "pearlhash", "progpow", "progpowz", "randomscash", "rx/0"],
-        "artifacts": [
-          { "platform": "windows-x64", "url": "https://github.com/doktor83/SRBMiner-Multi/releases/download/3.4.6/SRBMiner-Multi-3-4-6-win64.zip", "sha256": "b409b0a3b4e7945e5c4bfd022c344213f89e1aff609149da410d99171867b878", "size": 29555041, "archive": "zip" },
-          { "platform": "linux-x64", "url": "https://github.com/doktor83/SRBMiner-Multi/releases/download/3.4.6/SRBMiner-Multi-3-4-6-Linux.tar.gz", "sha256": "1a94444b943827040cc6047f1aad2f8f97d9bc38c229ee70f8c124a350133532", "size": 23263007, "archive": "tar.gz" }
-        ]
-      }]
+      "releases": [
+        {
+          "version": "3.4.6",
+          "adapterVersion": "1.0.0",
+          "channel": "stable",
+          "publishedAt": "2026-07-11T14:28:47.000Z",
+          "license": "closed-source",
+          "developerFeePercent": 0.85,
+          "algorithms": [
+            "firopow",
+            "gr",
+            "kawpow",
+            "pearlhash",
+            "progpow",
+            "progpowz",
+            "randomscash",
+            "rx/0"
+          ],
+          "artifacts": [
+            {
+              "platform": "windows-x64",
+              "url": "https://github.com/doktor83/SRBMiner-Multi/releases/download/3.4.6/SRBMiner-Multi-3-4-6-win64.zip",
+              "sha256": "b409b0a3b4e7945e5c4bfd022c344213f89e1aff609149da410d99171867b878",
+              "size": 29555041,
+              "archive": "zip"
+            },
+            {
+              "platform": "linux-x64",
+              "url": "https://github.com/doktor83/SRBMiner-Multi/releases/download/3.4.6/SRBMiner-Multi-3-4-6-Linux.tar.gz",
+              "sha256": "1a94444b943827040cc6047f1aad2f8f97d9bc38c229ee70f8c124a350133532",
+              "size": 23263007,
+              "archive": "tar.gz"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "xmrig",
       "displayName": "XMRig",
       "publisher": "xmrig",
-      "hardware": ["cpu"],
+      "hardware": [
+        "cpu"
+      ],
       "secureLocalApi": true,
       "sourceUrl": "https://github.com/xmrig/xmrig",
       "updates": {
         "provider": "github-release",
         "repository": "xmrig/xmrig",
         "assets": {
-          "windows-x64": { "nameTemplate": "xmrig-{version}-windows-x64.zip", "archive": "zip" },
-          "linux-x64": { "nameTemplate": "xmrig-{version}-linux-static-x64.tar.gz", "archive": "tar.gz" },
-          "macos-x64": { "nameTemplate": "xmrig-{version}-macos-x64.tar.gz", "archive": "tar.gz" },
-          "macos-arm64": { "nameTemplate": "xmrig-{version}-macos-arm64.tar.gz", "archive": "tar.gz" }
+          "windows-x64": {
+            "nameTemplate": "xmrig-{version}-windows-x64.zip",
+            "archive": "zip"
+          },
+          "linux-x64": {
+            "nameTemplate": "xmrig-{version}-linux-static-x64.tar.gz",
+            "archive": "tar.gz"
+          },
+          "macos-x64": {
+            "nameTemplate": "xmrig-{version}-macos-x64.tar.gz",
+            "archive": "tar.gz"
+          },
+          "macos-arm64": {
+            "nameTemplate": "xmrig-{version}-macos-arm64.tar.gz",
+            "archive": "tar.gz"
+          }
         }
       },
-      "releases": [{
-        "version": "6.26.0",
-        "adapterVersion": "1.0.0",
-        "channel": "stable",
-        "publishedAt": "2026-03-28T13:34:12.000Z",
-        "license": "GPL-3.0",
-        "developerFeePercent": 1,
-        "algorithms": ["gr", "kawpow", "rx/0", "rx/arq", "rx/keva", "rx/wow"],
-        "artifacts": [
-          { "platform": "windows-x64", "url": "https://github.com/xmrig/xmrig/releases/download/v6.26.0/xmrig-6.26.0-windows-x64.zip", "sha256": "bba8097cb37d9b458a1cb1137876b27cde6740d17fe4ccbc086ba07d87d9e147", "size": 2720812, "archive": "zip" },
-          { "platform": "linux-x64", "url": "https://github.com/xmrig/xmrig/releases/download/v6.26.0/xmrig-6.26.0-linux-static-x64.tar.gz", "sha256": "fc6f8ae5f64e4f17481f7e3be29a1c56949f216a998414188003eae1db20c9e5", "size": 3528264, "archive": "tar.gz" },
-          { "platform": "macos-x64", "url": "https://github.com/xmrig/xmrig/releases/download/v6.26.0/xmrig-6.26.0-macos-x64.tar.gz", "sha256": "1da924b358c0089e361540c4a9e6f8b09538b29efeafa2379590e0f6db358ff4", "size": 3354424, "archive": "tar.gz" },
-          { "platform": "macos-arm64", "url": "https://github.com/xmrig/xmrig/releases/download/v6.26.0/xmrig-6.26.0-macos-arm64.tar.gz", "sha256": "6ae4eb4216e99a201ae9a3d2c3a7c275207c5165cfc25da1f3d735d6c4829c18", "size": 3358280, "archive": "tar.gz" }
-        ]
-      }]
+      "releases": [
+        {
+          "version": "6.26.0",
+          "adapterVersion": "1.0.0",
+          "channel": "stable",
+          "publishedAt": "2026-03-28T13:34:12.000Z",
+          "license": "GPL-3.0",
+          "developerFeePercent": 1,
+          "algorithms": [
+            "gr",
+            "kawpow",
+            "rx/0",
+            "rx/arq",
+            "rx/keva",
+            "rx/wow"
+          ],
+          "artifacts": [
+            {
+              "platform": "windows-x64",
+              "url": "https://github.com/xmrig/xmrig/releases/download/v6.26.0/xmrig-6.26.0-windows-x64.zip",
+              "sha256": "bba8097cb37d9b458a1cb1137876b27cde6740d17fe4ccbc086ba07d87d9e147",
+              "size": 2720812,
+              "archive": "zip"
+            },
+            {
+              "platform": "linux-x64",
+              "url": "https://github.com/xmrig/xmrig/releases/download/v6.26.0/xmrig-6.26.0-linux-static-x64.tar.gz",
+              "sha256": "fc6f8ae5f64e4f17481f7e3be29a1c56949f216a998414188003eae1db20c9e5",
+              "size": 3528264,
+              "archive": "tar.gz"
+            },
+            {
+              "platform": "macos-x64",
+              "url": "https://github.com/xmrig/xmrig/releases/download/v6.26.0/xmrig-6.26.0-macos-x64.tar.gz",
+              "sha256": "1da924b358c0089e361540c4a9e6f8b09538b29efeafa2379590e0f6db358ff4",
+              "size": 3354424,
+              "archive": "tar.gz"
+            },
+            {
+              "platform": "macos-arm64",
+              "url": "https://github.com/xmrig/xmrig/releases/download/v6.26.0/xmrig-6.26.0-macos-arm64.tar.gz",
+              "sha256": "6ae4eb4216e99a201ae9a3d2c3a7c275207c5165cfc25da1f3d735d6c4829c18",
+              "size": 3358280,
+              "archive": "tar.gz"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "nonsenseminer",
@@ -220,6 +793,1248 @@
   ],
   "pools": [
     {
+      "id": "grandpool-bitcoin-pool-fr-paris",
+      "coinId": "bitcoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "fr-paris",
+      "feePercent": 0,
+      "minimumPayout": "0.0001",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:4071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:4070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin",
+      "recommended": true
+    },
+    {
+      "id": "grandpool-bitcoincash-pool-fr-paris",
+      "coinId": "bitcoincash",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "fr-paris",
+      "feePercent": 0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:2028",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:2027",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin-cash",
+      "recommended": true
+    },
+    {
+      "id": "grandpool-zcash-pool-fr-paris",
+      "coinId": "zcash",
+      "algorithm": "equihash",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "fr-paris",
+      "feePercent": 0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:2051",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:2050",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/zcash",
+      "recommended": true
+    },
+    {
+      "id": "grandpool-peercoin-pool-fr-paris",
+      "coinId": "peercoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "fr-paris",
+      "feePercent": 0,
+      "minimumPayout": "5",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:2071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:2070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/peercoin",
+      "recommended": true
+    },
+    {
+      "id": "grandpool-digibyte-pool-fr-paris",
+      "coinId": "digibyte",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "fr-paris",
+      "feePercent": 0,
+      "minimumPayout": "200",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:2061",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:2060",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/digibyte-sha",
+      "recommended": true
+    },
+    {
+      "id": "grandpool-mwc-pool-fr-paris",
+      "coinId": "mwc",
+      "algorithm": "cuckatoo31",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "fr-paris",
+      "feePercent": 0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:6071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:6070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/mimblewimble",
+      "recommended": true
+    },
+    {
+      "id": "grandpool-pearl-pool-fr-paris",
+      "coinId": "pearl",
+      "algorithm": "pearlhash",
+      "displayName": "GrandPool",
+      "mode": "prop",
+      "region": "fr-paris",
+      "feePercent": 0,
+      "minimumPayout": "1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:8071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:8070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/pearl",
+      "recommended": true
+    },
+    {
+      "id": "grandpool-xelis-pool-fr-paris",
+      "coinId": "xelis",
+      "algorithm": "xel/v3",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "fr-paris",
+      "feePercent": 0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:2026",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:2025",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/xelis",
+      "recommended": true
+    },
+    {
+      "id": "grandpool-nexa-pool-fr-paris",
+      "coinId": "nexa",
+      "algorithm": "nexapow",
+      "displayName": "GrandPool",
+      "mode": "prop",
+      "region": "fr-paris",
+      "feePercent": 0,
+      "minimumPayout": "20000",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:2030",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:2029",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/nexa",
+      "recommended": true
+    },
+    {
+      "id": "grandpool-bitcoin-pool-kz-almaty",
+      "coinId": "bitcoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "kz-almaty",
+      "feePercent": 0,
+      "minimumPayout": "0.0001",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:4071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:4070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-bitcoincash-pool-kz-almaty",
+      "coinId": "bitcoincash",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "kz-almaty",
+      "feePercent": 0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:2028",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:2027",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin-cash",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-zcash-pool-kz-almaty",
+      "coinId": "zcash",
+      "algorithm": "equihash",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "kz-almaty",
+      "feePercent": 0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:2051",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:2050",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/zcash",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-peercoin-pool-kz-almaty",
+      "coinId": "peercoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "kz-almaty",
+      "feePercent": 0,
+      "minimumPayout": "5",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:2071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:2070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/peercoin",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-digibyte-pool-kz-almaty",
+      "coinId": "digibyte",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "kz-almaty",
+      "feePercent": 0,
+      "minimumPayout": "200",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:2061",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:2060",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/digibyte-sha",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-mwc-pool-kz-almaty",
+      "coinId": "mwc",
+      "algorithm": "cuckatoo31",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "kz-almaty",
+      "feePercent": 0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:6071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:6070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/mimblewimble",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-pearl-pool-kz-almaty",
+      "coinId": "pearl",
+      "algorithm": "pearlhash",
+      "displayName": "GrandPool",
+      "mode": "prop",
+      "region": "kz-almaty",
+      "feePercent": 0,
+      "minimumPayout": "1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:8071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:8070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/pearl",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-xelis-pool-kz-almaty",
+      "coinId": "xelis",
+      "algorithm": "xel/v3",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "kz-almaty",
+      "feePercent": 0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:2026",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:2025",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/xelis",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-nexa-pool-kz-almaty",
+      "coinId": "nexa",
+      "algorithm": "nexapow",
+      "displayName": "GrandPool",
+      "mode": "prop",
+      "region": "kz-almaty",
+      "feePercent": 0,
+      "minimumPayout": "20000",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:2030",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:2029",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/nexa",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-bitcoin-pool-us-nyc",
+      "coinId": "bitcoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "us-nyc",
+      "feePercent": 0,
+      "minimumPayout": "0.0001",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:4071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:4070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-bitcoincash-pool-us-nyc",
+      "coinId": "bitcoincash",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "us-nyc",
+      "feePercent": 0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:2028",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:2027",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin-cash",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-zcash-pool-us-nyc",
+      "coinId": "zcash",
+      "algorithm": "equihash",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "us-nyc",
+      "feePercent": 0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:2051",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:2050",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/zcash",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-peercoin-pool-us-nyc",
+      "coinId": "peercoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "us-nyc",
+      "feePercent": 0,
+      "minimumPayout": "5",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:2071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:2070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/peercoin",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-digibyte-pool-us-nyc",
+      "coinId": "digibyte",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "us-nyc",
+      "feePercent": 0,
+      "minimumPayout": "200",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:2061",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:2060",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/digibyte-sha",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-mwc-pool-us-nyc",
+      "coinId": "mwc",
+      "algorithm": "cuckatoo31",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "us-nyc",
+      "feePercent": 0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:6071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:6070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/mimblewimble",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-pearl-pool-us-nyc",
+      "coinId": "pearl",
+      "algorithm": "pearlhash",
+      "displayName": "GrandPool",
+      "mode": "prop",
+      "region": "us-nyc",
+      "feePercent": 0,
+      "minimumPayout": "1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:8071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:8070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/pearl",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-xelis-pool-us-nyc",
+      "coinId": "xelis",
+      "algorithm": "xel/v3",
+      "displayName": "GrandPool",
+      "mode": "pplns",
+      "region": "us-nyc",
+      "feePercent": 0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:2026",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:2025",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/xelis",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-nexa-pool-us-nyc",
+      "coinId": "nexa",
+      "algorithm": "nexapow",
+      "displayName": "GrandPool",
+      "mode": "prop",
+      "region": "us-nyc",
+      "feePercent": 0,
+      "minimumPayout": "20000",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:2030",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:2029",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/nexa",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-bitcoin-solo-fr-paris",
+      "coinId": "bitcoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "fr-paris",
+      "feePercent": 1.0,
+      "minimumPayout": "0.0001",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:5071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:5070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-bitcoincash-solo-fr-paris",
+      "coinId": "bitcoincash",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "fr-paris",
+      "feePercent": 1.0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:3028",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:3027",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin-cash",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-zcash-solo-fr-paris",
+      "coinId": "zcash",
+      "algorithm": "equihash",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "fr-paris",
+      "feePercent": 1.0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:3051",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:3050",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/zcash",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-peercoin-solo-fr-paris",
+      "coinId": "peercoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "fr-paris",
+      "feePercent": 1.0,
+      "minimumPayout": "5",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:3071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:3070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/peercoin",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-digibyte-solo-fr-paris",
+      "coinId": "digibyte",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "fr-paris",
+      "feePercent": 1.0,
+      "minimumPayout": "200",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:3061",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:3060",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/digibyte-sha",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-mwc-solo-fr-paris",
+      "coinId": "mwc",
+      "algorithm": "cuckatoo31",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "fr-paris",
+      "feePercent": 1.0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:7071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:7070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/mimblewimble",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-pearl-solo-fr-paris",
+      "coinId": "pearl",
+      "algorithm": "pearlhash",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "fr-paris",
+      "feePercent": 1.0,
+      "minimumPayout": "1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:9071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:9070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/pearl",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-xelis-solo-fr-paris",
+      "coinId": "xelis",
+      "algorithm": "xel/v3",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "fr-paris",
+      "feePercent": 1.0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:3026",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:3025",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/xelis",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-nexa-solo-fr-paris",
+      "coinId": "nexa",
+      "algorithm": "nexapow",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "fr-paris",
+      "feePercent": 1.0,
+      "minimumPayout": "20000",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://fr.grandpool.io:3030",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://fr.grandpool.io:3029",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/nexa",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-bitcoin-solo-kz-almaty",
+      "coinId": "bitcoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "kz-almaty",
+      "feePercent": 1.0,
+      "minimumPayout": "0.0001",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:5071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:5070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-bitcoincash-solo-kz-almaty",
+      "coinId": "bitcoincash",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "kz-almaty",
+      "feePercent": 1.0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:3028",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:3027",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin-cash",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-zcash-solo-kz-almaty",
+      "coinId": "zcash",
+      "algorithm": "equihash",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "kz-almaty",
+      "feePercent": 1.0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:3051",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:3050",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/zcash",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-peercoin-solo-kz-almaty",
+      "coinId": "peercoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "kz-almaty",
+      "feePercent": 1.0,
+      "minimumPayout": "5",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:3071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:3070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/peercoin",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-digibyte-solo-kz-almaty",
+      "coinId": "digibyte",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "kz-almaty",
+      "feePercent": 1.0,
+      "minimumPayout": "200",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:3061",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:3060",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/digibyte-sha",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-mwc-solo-kz-almaty",
+      "coinId": "mwc",
+      "algorithm": "cuckatoo31",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "kz-almaty",
+      "feePercent": 1.0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:7071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:7070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/mimblewimble",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-pearl-solo-kz-almaty",
+      "coinId": "pearl",
+      "algorithm": "pearlhash",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "kz-almaty",
+      "feePercent": 1.0,
+      "minimumPayout": "1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:9071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:9070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/pearl",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-xelis-solo-kz-almaty",
+      "coinId": "xelis",
+      "algorithm": "xel/v3",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "kz-almaty",
+      "feePercent": 1.0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:3026",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:3025",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/xelis",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-nexa-solo-kz-almaty",
+      "coinId": "nexa",
+      "algorithm": "nexapow",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "kz-almaty",
+      "feePercent": 1.0,
+      "minimumPayout": "20000",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://kz.grandpool.io:3030",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://kz.grandpool.io:3029",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/nexa",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-bitcoin-solo-us-nyc",
+      "coinId": "bitcoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "us-nyc",
+      "feePercent": 1.0,
+      "minimumPayout": "0.0001",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:5071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:5070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-bitcoincash-solo-us-nyc",
+      "coinId": "bitcoincash",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "us-nyc",
+      "feePercent": 1.0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:3028",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:3027",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/bitcoin-cash",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-zcash-solo-us-nyc",
+      "coinId": "zcash",
+      "algorithm": "equihash",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "us-nyc",
+      "feePercent": 1.0,
+      "minimumPayout": "0.01",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:3051",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:3050",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/zcash",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-peercoin-solo-us-nyc",
+      "coinId": "peercoin",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "us-nyc",
+      "feePercent": 1.0,
+      "minimumPayout": "5",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:3071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:3070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/peercoin",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-digibyte-solo-us-nyc",
+      "coinId": "digibyte",
+      "algorithm": "sha256d",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "us-nyc",
+      "feePercent": 1.0,
+      "minimumPayout": "200",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:3061",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:3060",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/digibyte-sha",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-mwc-solo-us-nyc",
+      "coinId": "mwc",
+      "algorithm": "cuckatoo31",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "us-nyc",
+      "feePercent": 1.0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:7071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:7070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/mimblewimble",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-pearl-solo-us-nyc",
+      "coinId": "pearl",
+      "algorithm": "pearlhash",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "us-nyc",
+      "feePercent": 1.0,
+      "minimumPayout": "1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:9071",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:9070",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/pearl",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-xelis-solo-us-nyc",
+      "coinId": "xelis",
+      "algorithm": "xel/v3",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "us-nyc",
+      "feePercent": 1.0,
+      "minimumPayout": "0.1",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:3026",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:3025",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/xelis",
+      "recommended": false
+    },
+    {
+      "id": "grandpool-nexa-solo-us-nyc",
+      "coinId": "nexa",
+      "algorithm": "nexapow",
+      "displayName": "GrandPool Solo",
+      "mode": "solo",
+      "region": "us-nyc",
+      "feePercent": 1.0,
+      "minimumPayout": "20000",
+      "usernameTemplate": "{wallet}.{worker}",
+      "endpoints": [
+        {
+          "url": "stratum+ssl://us.grandpool.io:3030",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.grandpool.io:3029",
+          "tls": false
+        }
+      ],
+      "sourceUrl": "https://grandpool.io/nexa",
+      "recommended": false
+    },
+    {
       "id": "epic-iniaku-asia",
       "coinId": "epic",
       "algorithm": "rx/0",
@@ -229,8 +2044,14 @@
       "feePercent": 2,
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://epic.iniaku.my.id:3334", "tls": true },
-        { "url": "stratum+tcp://epic.iniaku.my.id:3333", "tls": false }
+        {
+          "url": "stratum+ssl://epic.iniaku.my.id:3334",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://epic.iniaku.my.id:3333",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://epic.iniaku.my.id/"
     },
@@ -244,8 +2065,14 @@
       "feePercent": null,
       "usernameTemplate": "{wallet}",
       "endpoints": [
-        { "url": "stratum+ssl://gulf.moneroocean.stream:20128", "tls": true },
-        { "url": "stratum+tcp://gulf.moneroocean.stream:10128", "tls": false }
+        {
+          "url": "stratum+ssl://gulf.moneroocean.stream:20128",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://gulf.moneroocean.stream:10128",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://moneroocean.stream/"
     },
@@ -260,8 +2087,14 @@
       "minimumPayout": "0.25 ZANO",
       "usernameTemplate": "{wallet}",
       "endpoints": [
-        { "url": "stratum+tcp://pool.woolypooly.com:3146", "tls": false },
-        { "url": "stratum+ssl://pool.woolypooly.com:3147", "tls": true }
+        {
+          "url": "stratum+tcp://pool.woolypooly.com:3146",
+          "tls": false
+        },
+        {
+          "url": "stratum+ssl://pool.woolypooly.com:3147",
+          "tls": true
+        }
       ],
       "sourceUrl": "https://woolypooly.com/en/blog/how-to-mine-zano-mining-guide"
     },
@@ -276,7 +2109,12 @@
       "minimumPayout": "0.2 ZANO",
       "usernameTemplate": "{wallet}",
       "requiresPoolAccount": true,
-      "endpoints": [{ "url": "stratum+tcp://eu.zano.k1pool.com:8866", "tls": false }],
+      "endpoints": [
+        {
+          "url": "stratum+tcp://eu.zano.k1pool.com:8866",
+          "tls": false
+        }
+      ],
       "sourceUrl": "https://k1pool.com/pool/zano/how-to-start"
     },
     {
@@ -290,8 +2128,14 @@
       "minimumPayout": "0.25 ZANO",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+tcp://us2.alphapool.tech:5336", "tls": false },
-        { "url": "stratum+tcp://us2.alphapool.tech:5337", "tls": false }
+        {
+          "url": "stratum+tcp://us2.alphapool.tech:5336",
+          "tls": false
+        },
+        {
+          "url": "stratum+tcp://us2.alphapool.tech:5337",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://zano.alphapool.tech/"
     },
@@ -306,8 +2150,14 @@
       "minimumPayout": "0.25 ZANO",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+tcp://us1.alphapool.tech:5336", "tls": false },
-        { "url": "stratum+tcp://us1.alphapool.tech:5337", "tls": false }
+        {
+          "url": "stratum+tcp://us1.alphapool.tech:5336",
+          "tls": false
+        },
+        {
+          "url": "stratum+tcp://us1.alphapool.tech:5337",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://zano.alphapool.tech/"
     },
@@ -322,8 +2172,14 @@
       "minimumPayout": "0.25 ZANO",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+tcp://eu1.alphapool.tech:5336", "tls": false },
-        { "url": "stratum+tcp://eu1.alphapool.tech:5337", "tls": false }
+        {
+          "url": "stratum+tcp://eu1.alphapool.tech:5336",
+          "tls": false
+        },
+        {
+          "url": "stratum+tcp://eu1.alphapool.tech:5337",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://zano.alphapool.tech/"
     },
@@ -336,7 +2192,12 @@
       "region": "global",
       "feePercent": 0.75,
       "usernameTemplate": "solo:{wallet}.{worker}",
-      "endpoints": [{ "url": "stratum+tcp://us2.alphapool.tech:5338", "tls": false }],
+      "endpoints": [
+        {
+          "url": "stratum+tcp://us2.alphapool.tech:5338",
+          "tls": false
+        }
+      ],
       "sourceUrl": "https://zano.alphapool.tech/"
     },
     {
@@ -348,7 +2209,12 @@
       "region": "us",
       "feePercent": 0.75,
       "usernameTemplate": "solo:{wallet}.{worker}",
-      "endpoints": [{ "url": "stratum+tcp://us1.alphapool.tech:5338", "tls": false }],
+      "endpoints": [
+        {
+          "url": "stratum+tcp://us1.alphapool.tech:5338",
+          "tls": false
+        }
+      ],
       "sourceUrl": "https://zano.alphapool.tech/"
     },
     {
@@ -360,7 +2226,12 @@
       "region": "eu",
       "feePercent": 0.75,
       "usernameTemplate": "solo:{wallet}.{worker}",
-      "endpoints": [{ "url": "stratum+tcp://eu1.alphapool.tech:5338", "tls": false }],
+      "endpoints": [
+        {
+          "url": "stratum+tcp://eu1.alphapool.tech:5338",
+          "tls": false
+        }
+      ],
       "sourceUrl": "https://zano.alphapool.tech/"
     },
     {
@@ -373,8 +2244,14 @@
       "feePercent": 1.5,
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://eu.flockpool.com:5555", "tls": true },
-        { "url": "stratum+tcp://eu.flockpool.com:4444", "tls": false }
+        {
+          "url": "stratum+ssl://eu.flockpool.com:5555",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://eu.flockpool.com:4444",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://flockpool.com/start-mining"
     },
@@ -388,7 +2265,12 @@
       "feePercent": 0.9,
       "minimumPayout": "100 RTM",
       "usernameTemplate": "{wallet}.{worker}",
-      "endpoints": [{ "url": "stratum+tcp://pool.woolypooly.com:3110", "tls": false }],
+      "endpoints": [
+        {
+          "url": "stratum+tcp://pool.woolypooly.com:3110",
+          "tls": false
+        }
+      ],
       "sourceUrl": "https://woolypooly.com/en/coin/rtm"
     },
     {
@@ -400,7 +2282,12 @@
       "region": "global",
       "feePercent": 0.9,
       "usernameTemplate": "{wallet}.{worker}",
-      "endpoints": [{ "url": "stratum+tcp://pool.woolypooly.com:3104", "tls": false }],
+      "endpoints": [
+        {
+          "url": "stratum+tcp://pool.woolypooly.com:3104",
+          "tls": false
+        }
+      ],
       "sourceUrl": "https://woolypooly.com/en/best-mining-software/srbminer"
     },
     {
@@ -413,8 +2300,14 @@
       "feePercent": 0.1,
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://satoshicash.cedric-crispin.com:4475", "tls": true },
-        { "url": "stratum+tcp://satoshicash.cedric-crispin.com:4474", "tls": false }
+        {
+          "url": "stratum+ssl://satoshicash.cedric-crispin.com:4475",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://satoshicash.cedric-crispin.com:4474",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://satoshicash.cedric-crispin.com/start-mining/"
     },
@@ -429,8 +2322,14 @@
       "minimumPayout": "0.1 FIRO",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://eu.rplant.xyz:17045", "tls": true },
-        { "url": "stratum+tcp://eu.rplant.xyz:7045", "tls": false }
+        {
+          "url": "stratum+ssl://eu.rplant.xyz:17045",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://eu.rplant.xyz:7045",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/firo/0"
     },
@@ -445,8 +2344,14 @@
       "minimumPayout": "0.1 FIRO",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://na.rplant.xyz:17045", "tls": true },
-        { "url": "stratum+tcp://na.rplant.xyz:7045", "tls": false }
+        {
+          "url": "stratum+ssl://na.rplant.xyz:17045",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://na.rplant.xyz:7045",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/firo/0"
     },
@@ -461,8 +2366,14 @@
       "minimumPayout": "0.1 FIRO",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://asia.rplant.xyz:17045", "tls": true },
-        { "url": "stratum+tcp://asia.rplant.xyz:7045", "tls": false }
+        {
+          "url": "stratum+ssl://asia.rplant.xyz:17045",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://asia.rplant.xyz:7045",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/firo/0"
     },
@@ -477,8 +2388,14 @@
       "minimumPayout": "0.1 KRGN",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://eu.rplant.xyz:17041", "tls": true },
-        { "url": "stratum+tcp://eu.rplant.xyz:7041", "tls": false }
+        {
+          "url": "stratum+ssl://eu.rplant.xyz:17041",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://eu.rplant.xyz:7041",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/kerrigan-kawpow/0"
     },
@@ -493,8 +2410,14 @@
       "minimumPayout": "0.1 KRGN",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://na.rplant.xyz:17041", "tls": true },
-        { "url": "stratum+tcp://na.rplant.xyz:7041", "tls": false }
+        {
+          "url": "stratum+ssl://na.rplant.xyz:17041",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://na.rplant.xyz:7041",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/kerrigan-kawpow/0"
     },
@@ -509,8 +2432,14 @@
       "minimumPayout": "0.1 KRGN",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://asia.rplant.xyz:17041", "tls": true },
-        { "url": "stratum+tcp://asia.rplant.xyz:7041", "tls": false }
+        {
+          "url": "stratum+ssl://asia.rplant.xyz:17041",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://asia.rplant.xyz:7041",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/kerrigan-kawpow/0"
     },
@@ -525,8 +2454,14 @@
       "minimumPayout": "1 NEOX",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://eu.rplant.xyz:17069", "tls": true },
-        { "url": "stratum+tcp://eu.rplant.xyz:7069", "tls": false }
+        {
+          "url": "stratum+ssl://eu.rplant.xyz:17069",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://eu.rplant.xyz:7069",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/neoxa/0"
     },
@@ -541,8 +2476,14 @@
       "minimumPayout": "1 NEOX",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://na.rplant.xyz:17069", "tls": true },
-        { "url": "stratum+tcp://na.rplant.xyz:7069", "tls": false }
+        {
+          "url": "stratum+ssl://na.rplant.xyz:17069",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://na.rplant.xyz:7069",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/neoxa/0"
     },
@@ -557,8 +2498,14 @@
       "minimumPayout": "1 NEOX",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://asia.rplant.xyz:17069", "tls": true },
-        { "url": "stratum+tcp://asia.rplant.xyz:7069", "tls": false }
+        {
+          "url": "stratum+ssl://asia.rplant.xyz:17069",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://asia.rplant.xyz:7069",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/neoxa/0"
     },
@@ -573,8 +2520,14 @@
       "minimumPayout": "10 PRL",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://eu.rplant.xyz:17168", "tls": true },
-        { "url": "stratum+tcp://eu.rplant.xyz:7168", "tls": false }
+        {
+          "url": "stratum+ssl://eu.rplant.xyz:17168",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://eu.rplant.xyz:7168",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/pearl/0"
     },
@@ -589,8 +2542,14 @@
       "minimumPayout": "10 PRL",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://na.rplant.xyz:17168", "tls": true },
-        { "url": "stratum+tcp://na.rplant.xyz:7168", "tls": false }
+        {
+          "url": "stratum+ssl://na.rplant.xyz:17168",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://na.rplant.xyz:7168",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/pearl/0"
     },
@@ -605,8 +2564,14 @@
       "minimumPayout": "10 PRL",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://asia.rplant.xyz:17168", "tls": true },
-        { "url": "stratum+tcp://asia.rplant.xyz:7168", "tls": false }
+        {
+          "url": "stratum+ssl://asia.rplant.xyz:17168",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://asia.rplant.xyz:7168",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/pearl/0"
     },
@@ -621,7 +2586,10 @@
       "minimumPayout": "10 RTM",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+tcp://eu.rplant.xyz:7056", "tls": false }
+        {
+          "url": "stratum+tcp://eu.rplant.xyz:7056",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/raptoreum/0"
     },
@@ -636,8 +2604,14 @@
       "minimumPayout": "10 RTM",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://na.rplant.xyz:17056", "tls": true },
-        { "url": "stratum+tcp://na.rplant.xyz:7056", "tls": false }
+        {
+          "url": "stratum+ssl://na.rplant.xyz:17056",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://na.rplant.xyz:7056",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/raptoreum/0"
     },
@@ -652,8 +2626,14 @@
       "minimumPayout": "10 RTM",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://asia.rplant.xyz:17056", "tls": true },
-        { "url": "stratum+tcp://asia.rplant.xyz:7056", "tls": false }
+        {
+          "url": "stratum+ssl://asia.rplant.xyz:17056",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://asia.rplant.xyz:7056",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/raptoreum/0"
     },
@@ -668,8 +2648,14 @@
       "minimumPayout": "5 SCASH",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://eu.rplant.xyz:17019", "tls": true },
-        { "url": "stratum+tcp://eu.rplant.xyz:7019", "tls": false }
+        {
+          "url": "stratum+ssl://eu.rplant.xyz:17019",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://eu.rplant.xyz:7019",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/satoshicash/0"
     },
@@ -684,8 +2670,14 @@
       "minimumPayout": "5 SCASH",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://na.rplant.xyz:17019", "tls": true },
-        { "url": "stratum+tcp://na.rplant.xyz:7019", "tls": false }
+        {
+          "url": "stratum+ssl://na.rplant.xyz:17019",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://na.rplant.xyz:7019",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/satoshicash/0"
     },
@@ -700,8 +2692,14 @@
       "minimumPayout": "5 SCASH",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://asia.rplant.xyz:17019", "tls": true },
-        { "url": "stratum+tcp://asia.rplant.xyz:7019", "tls": false }
+        {
+          "url": "stratum+ssl://asia.rplant.xyz:17019",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://asia.rplant.xyz:7019",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://pool.rplant.xyz/workers/satoshicash/0"
     },
@@ -716,8 +2714,14 @@
       "minimumPayout": "200 QUAI",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://eu.quaikawpow.k1pool.com:3345", "tls": true },
-        { "url": "stratum+tcp://eu.quaikawpow.k1pool.com:3344", "tls": false }
+        {
+          "url": "stratum+ssl://eu.quaikawpow.k1pool.com:3345",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://eu.quaikawpow.k1pool.com:3344",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://k1pool.com/pool/quaikawpow"
     },
@@ -732,8 +2736,14 @@
       "minimumPayout": "200 QUAI",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://us.quaikawpow.k1pool.com:3345", "tls": true },
-        { "url": "stratum+tcp://us.quaikawpow.k1pool.com:3344", "tls": false }
+        {
+          "url": "stratum+ssl://us.quaikawpow.k1pool.com:3345",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://us.quaikawpow.k1pool.com:3344",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://k1pool.com/pool/quaikawpow"
     },
@@ -748,8 +2758,14 @@
       "minimumPayout": "200 QUAI",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://cn.quaikawpow.k1pool.com:3345", "tls": true },
-        { "url": "stratum+tcp://cn.quaikawpow.k1pool.com:3344", "tls": false }
+        {
+          "url": "stratum+ssl://cn.quaikawpow.k1pool.com:3345",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://cn.quaikawpow.k1pool.com:3344",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://k1pool.com/pool/quaikawpow"
     },
@@ -764,8 +2780,14 @@
       "minimumPayout": "200 QUAI",
       "usernameTemplate": "{wallet}.{worker}",
       "endpoints": [
-        { "url": "stratum+ssl://ru.quaikawpow.k1pool.org:3345", "tls": true },
-        { "url": "stratum+tcp://ru.quaikawpow.k1pool.org:3344", "tls": false }
+        {
+          "url": "stratum+ssl://ru.quaikawpow.k1pool.org:3345",
+          "tls": true
+        },
+        {
+          "url": "stratum+tcp://ru.quaikawpow.k1pool.org:3344",
+          "tls": false
+        }
       ],
       "sourceUrl": "https://k1pool.com/pool/quaikawpow"
     },
@@ -780,7 +2802,10 @@
       "minimumPayout": "Pool policy",
       "usernameTemplate": "{wallet}",
       "endpoints": [
-        { "url": "wss://wps.qubic.li/ws", "tls": true }
+        {
+          "url": "wss://wps.qubic.li/ws",
+          "tls": true
+        }
       ],
       "sourceUrl": "https://github.com/qubic-li/client#registerless-training"
     },

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "mining",
   "displayName": "Mining",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "releaseEpoch": 2,
   "kind": "optional-feature",
   "entry": "dist/src/runtime-bundle.js",
@@ -15,9 +15,18 @@
     "provider": "github-release",
     "repository": "AltbaseWallet/module-mining"
   },
-  "platforms": ["windows-x64", "linux-x64", "macos-x64", "macos-arm64"],
+  "platforms": [
+    "windows-x64",
+    "linux-x64",
+    "macos-x64",
+    "macos-arm64"
+  ],
   "permissions": {
-    "network": ["signed-catalog", "artifact-downloads", "configured-pools"],
+    "network": [
+      "signed-catalog",
+      "artifact-downloads",
+      "configured-pools"
+    ],
     "hardwareTelemetry": true,
     "managedProcesses": true,
     "publicWalletAddresses": true,

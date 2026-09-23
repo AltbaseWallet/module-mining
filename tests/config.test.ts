@@ -363,9 +363,9 @@ test('compiles every declared local coin, algorithm, miner, and platform combina
     }
   }
 
-  assert.equal(combinations.length, 40)
-  assert.equal(combinations.filter((entry) => entry.endsWith(':windows-x64')).length, 18)
-  assert.equal(combinations.filter((entry) => entry.endsWith(':linux-x64')).length, 18)
+  assert.equal(combinations.length, 44)
+  assert.equal(combinations.filter((entry) => entry.endsWith(':windows-x64')).length, 20)
+  assert.equal(combinations.filter((entry) => entry.endsWith(':linux-x64')).length, 20)
   assert.equal(combinations.filter((entry) => entry.endsWith(':macos-x64')).length, 2)
   assert.equal(combinations.filter((entry) => entry.endsWith(':macos-arm64')).length, 2)
   assert.equal(new Set(combinations).size, combinations.length)
@@ -467,4 +467,34 @@ test('verifies an Ed25519-signed catalog and rejects a modified payload', () => 
 
   envelope.payload.miners[0]!.displayName = 'Modified'
   assert.throws(() => verifySignedCatalog(envelope, publicKey, 'test-key-1', now), /signature verification failed/)
+})
+
+test('GrandPool inventory covers all nine chains with explicit pool/solo fees', async () => {
+  const catalog=JSON.parse(await readFile(new URL('../../catalog/default-catalog.json',import.meta.url),'utf8')) as MiningCatalog
+  const coins=['bitcoin','bitcoincash','zcash','peercoin','digibyte','mwc','pearl','xelis','nexa']
+  for(const coin of coins){
+    const pools=catalog.pools.filter(pool=>pool.coinId===coin&&pool.displayName.includes('GrandPool'))
+    assert.equal(pools.length,6,coin)
+    assert.equal(pools.filter(pool=>pool.recommended).length,1,coin)
+    assert.equal(pools.find(pool=>pool.recommended)?.feePercent,0)
+    for(const pool of pools){
+      assert.equal(pool.endpoints.length,2)
+      assert.equal(pool.endpoints.filter(endpoint=>endpoint.tls).length,1)
+      for(const endpoint of pool.endpoints)assert.ok(new URL(endpoint.url).hostname.endsWith('.grandpool.io'))
+      assert.equal(pool.feePercent,pool.displayName.toLowerCase().includes('solo')?1:0)
+    }
+  }
+})
+test('Rigel renders XelisHash v3 and Nexa commands on Linux and Windows', () => {
+  for(const [coin,algorithm,argument] of [['xelis','xel/v3','xelishashv3'],['nexa','nexapow','nexapow']]){
+    const job=makeJob();job.coinId=coin!;job.algorithm=algorithm!
+    job.pools[0]!.url=`stratum+ssl://fr.grandpool.io:${coin==='xelis'?2026:2030}`
+    for(const platform of ['linux-x64','windows-x64'] as const){
+      const compiled=compileMiningJob(job,rigelAdapter,platform)
+      assert.ok(compiled.process.args.includes(argument!))
+      assert.ok(compiled.process.args.includes(job.pools[0]!.url))
+    }
+    job.miner.version='1.22.0'
+    assert.throws(()=>compileMiningJob(job,rigelAdapter,'linux-x64'),/1.23.2/)
+  }
 })

@@ -87,6 +87,14 @@
   const qa = (selector, root = document) => [...root.querySelectorAll(selector)]
   const value = (selector, fallback = '') => String(q(selector)?.value ?? fallback)
   const coinIconFiles = {
+    bitcoincash: 'bitcoincash.svg',
+    digibyte: 'digibyte.svg',
+    peercoin: 'peercoin.svg',
+    zcash: 'zcash.svg',
+    mwc: 'mwc.svg',
+    xelis: 'xelis.svg',
+    nexa: 'nexa.svg',
+
     bitcoin: 'bitcoin.png',
     bitcoin2: 'bitcoinII.png',
     bitcoincashii: 'bch2.png',
@@ -628,6 +636,7 @@
     ? `${(bytes / 1024 / 1024).toFixed(bytes >= 10 * 1024 * 1024 ? 0 : 1)} MB`
     : 'one download'
   const allPools = () => [...(state.customPools || []), ...(state.catalog?.pools || [])]
+    .sort((left, right) => Number(right.recommended === true) - Number(left.recommended === true))
   const researchPoolCount = (coinId) => (state.catalog?.poolDirectory?.entries || [])
     .filter((entry) => entry.coinId === coinId).length
   const coinMiningAvailability = (coin) => {
@@ -834,6 +843,8 @@
     syncRawConfig()
   }
 
+  const developerFeeFor = (release, algorithm) => release.developerFeeByAlgorithm?.[algorithm] ?? release.developerFeePercent
+
   const renderMinerChoices = () => {
     const coin = selectedCoin()
     const algorithm = value('#job-algorithm')
@@ -855,7 +866,7 @@
       const release = effectiveReleases(miner)[0]
       const active = miner.id === current || (!current && index === 0)
       const installed = minerIsInstalled(miner.id, release.version)
-      return `<div class="miner-choice ${active ? 'selected' : ''}" data-select-job-miner="${escapeHtml(miner.id)}" role="radio" aria-checked="${active}" tabindex="0"><input type="radio" name="miner" value="${escapeHtml(miner.id)}" ${active ? 'checked' : ''}/>${minerIconMarkup(miner)}<span><strong>${escapeHtml(miner.displayName)}</strong><small>${escapeHtml(miner.publisher)} - ${escapeHtml(miner.hardware.join('/'))}</small><span class="tag-row"><em>${escapeHtml(algorithm)}</em><em>${escapeHtml(release.developerFeePercent)}% dev fee</em></span></span><span class="miner-version">${escapeHtml(release.version)}</span><em class="status-pill ${installed ? 'ready' : 'muted'}"><i data-lucide="${installed ? 'circle-check' : 'download'}"></i>${installed ? ' Installed' : ' Downloads on start'}</em></div>`
+      return `<div class="miner-choice ${active ? 'selected' : ''}" data-select-job-miner="${escapeHtml(miner.id)}" role="radio" aria-checked="${active}" tabindex="0"><input type="radio" name="miner" value="${escapeHtml(miner.id)}" ${active ? 'checked' : ''}/>${minerIconMarkup(miner)}<span><strong>${escapeHtml(miner.displayName)}</strong><small>${escapeHtml(miner.publisher)} - ${escapeHtml(miner.hardware.join('/'))}</small><span class="tag-row"><em>${escapeHtml(algorithm)}</em><em>${escapeHtml(developerFeeFor(release, algorithm))}% dev fee</em></span></span><span class="miner-version">${escapeHtml(release.version)}</span><em class="status-pill ${installed ? 'ready' : 'muted'}"><i data-lucide="${installed ? 'circle-check' : 'download'}"></i>${installed ? ' Installed' : ' Downloads on start'}</em></div>`
     }).join('')
     qa('input[name="miner"]', container).forEach((input) => input.addEventListener('change', () => {
       qa('.miner-choice', container).forEach((row) => {
@@ -908,7 +919,7 @@
     if (q('#artifact-sha')) q('#artifact-sha').textContent = artifact?.sha256
       ? `Publisher reference: ${artifact.sha256.slice(0, 16)}...${artifact.sha256.slice(-16)}`
       : 'Publisher checksum not required'
-    if (q('#artifact-license')) q('#artifact-license').textContent = selected ? `${selected.release.license} - ${selected.release.developerFeePercent}% developer fee` : '--'
+    if (q('#artifact-license')) q('#artifact-license').textContent = selected ? `${selected.release.license} - ${developerFeeFor(selected.release, value('#job-algorithm'))}% developer fee` : '--'
     if (q('#adapter-schema')) q('#adapter-schema').innerHTML = `<i data-lucide="badge-check"></i> ${escapeHtml(selected ? `${selected.miner.displayName} adapter ${selected.release.adapterVersion}` : 'Adapter schema')}`
     updateApiControls()
     refreshIcons()
@@ -1253,7 +1264,7 @@
     set('[data-review="device"]', devices)
     set('[data-review-detail="device"]', job.devices.mode === 'cpu' ? `${job.devices.cpuThreads} threads` : `${job.devices.ids.length} selected GPU${job.devices.ids.length === 1 ? '' : 's'} - ${job.devices.temperatureLimitCelsius} C limit`)
     set('[data-review="miner"]', selected ? `${selected.miner.displayName} ${selected.release.version}` : '--')
-    set('[data-review-detail="miner"]', selected ? `${selected.release.license} - ${selected.release.developerFeePercent}% developer fee` : '--')
+    set('[data-review-detail="miner"]', selected ? `${selected.release.license} - ${developerFeeFor(selected.release, value('#job-algorithm'))}% developer fee` : '--')
     set('[data-review="pool"]', pool?.displayName || job.pools[0]?.name || 'Custom pool')
     set('[data-review-detail="pool"]', job.pools[0]?.url || '--')
     set('[data-review="payout"]', job.payoutAddress.length > 18 ? `${job.payoutAddress.slice(0, 9)}...${job.payoutAddress.slice(-7)}` : job.payoutAddress)
@@ -1891,7 +1902,7 @@
         const installed = minerIsInstalled(miner.id, release.version)
         const artifact = release.artifacts.find((entry) => entry.platform === state.status?.platform)
         const selected = miner.id === state.quickMinerId
-        return `<button type="button" class="quick-miner-option ${selected ? 'selected' : ''}" data-quick-miner="${escapeHtml(miner.id)}" role="radio" aria-checked="${selected}">${minerIconMarkup(miner)}<span><strong>${escapeHtml(miner.displayName)} ${escapeHtml(release.version)}</strong><small>${installed ? 'Installed and ready' : `Downloads once - ${formatDownloadSize(artifact?.size)}`} - ${escapeHtml(release.developerFeePercent)}% dev fee</small></span><em class="status-pill ${installed ? 'ready' : 'muted'}"><i data-lucide="${installed ? 'circle-check' : 'download'}"></i>${installed ? ' Ready' : ' Download'}</em></button>`
+        return `<button type="button" class="quick-miner-option ${selected ? 'selected' : ''}" data-quick-miner="${escapeHtml(miner.id)}" role="radio" aria-checked="${selected}">${minerIconMarkup(miner)}<span><strong>${escapeHtml(miner.displayName)} ${escapeHtml(release.version)}</strong><small>${installed ? 'Installed and ready' : `Downloads once - ${formatDownloadSize(artifact?.size)}`} - ${escapeHtml(developerFeeFor(release, pool?.algorithm))}% dev fee</small></span><em class="status-pill ${installed ? 'ready' : 'muted'}"><i data-lucide="${installed ? 'circle-check' : 'download'}"></i>${installed ? ' Ready' : ' Download'}</em></button>`
       }).join('')
       qa('[data-quick-miner]', minerChoices).forEach((button) => button.addEventListener('click', () => {
         state.quickMinerId = button.dataset.quickMiner
@@ -1978,7 +1989,32 @@
     }
   }
 
+  const openExternalPool = async (pool) => {
+    const dialog = q('#external-pool-dialog')
+    const coin = state.catalog?.coins.find((entry) => entry.id === pool.coinId)
+    dialog.dataset.poolId = pool.id
+    q('#external-pool-title').textContent = `${coin?.name || pool.coinId} — ${pool.displayName}`
+    q('#external-pool-note').textContent = `Configure your external ${coin?.hardware?.includes('asic') ? 'ASIC' : 'miner'} with these settings. Algorithm: ${pool.algorithm}. Pool fee: ${poolFeeLabel(pool)}.`
+    q('#external-pool-tls').value = pool.endpoints.find((entry) => entry.tls)?.url || 'Not available'
+    q('#external-pool-tcp').value = pool.endpoints.find((entry) => !entry.tls)?.url || 'Not available'
+    q('#external-pool-user').value = ''
+    q('#external-pool-status').textContent = 'Loading payout address from wallet...'
+    dialog.showModal()
+    try {
+      const identity = await request('getMiningIdentity', { coinId: pool.coinId, algorithm: pool.algorithm })
+      if (dialog.dataset.poolId !== pool.id || !dialog.open) return
+      if (identity?.coinId !== pool.coinId || identity.algorithm !== pool.algorithm || identity.kind !== 'payout-address'
+        || String(identity.value || '').length < 8 || /\s/.test(identity.value)) throw new Error('Wallet payout address is unavailable')
+      q('#external-pool-user').value = pool.usernameTemplate.replaceAll('{wallet}', identity.value).replaceAll('{worker}', 'worker1')
+      q('#external-pool-status').textContent = 'Use this public payout address on your device. You can change the worker1 suffix.'
+    } catch (error) {
+      if (dialog.dataset.poolId === pool.id) q('#external-pool-status').textContent = error.message || String(error)
+    }
+  }
+  q('#close-external-pool')?.addEventListener('click', () => q('#external-pool-dialog')?.close())
+
   const openQuickStart = async (pool, options = {}) => {
+    if (localModesForPool(pool).length === 0) return openExternalPool(pool)
     state.quickCoinId = pool.coinId
     state.quickPoolId = pool.id
     state.quickMinerId = options.preferredMinerId || null
@@ -2002,8 +2038,9 @@
   }
 
   const openQuickStartForCoin = async (coinId) => {
-    const pool = quickPoolsForCoin(coinId)[0]
-    if (!pool) throw new Error('This coin has no configured pool and compatible local miner')
+    const pool = quickPoolsForCoin(coinId)[0] || allPools().find((entry) => entry.coinId === coinId && entry.endpoints?.length)
+    if (!pool) { setScreen('pools'); renderPools(); return }
+    if (localModesForPool(pool).length === 0) { setScreen('pools'); renderPools() }
     await openQuickStart(pool)
   }
 
@@ -2110,7 +2147,8 @@
     const scopeCoinId = state.context.entryMode === 'coin' ? state.context.selectedCoinId : null
     const scoped = (entries) => scopeCoinId ? entries.filter((entry) => entry.coinId === scopeCoinId) : entries
     const customPools = scoped(state.customPools || [])
-    const verifiedPools = scoped(state.catalog?.pools || [])
+    const verifiedPools = scoped(state.catalog?.pools || []).slice()
+      .sort((left, right) => Number(right.recommended === true) - Number(left.recommended === true))
     const configuredPools = [...customPools, ...verifiedPools]
     const appendGroup = (title, detail, kind) => {
       table?.insertAdjacentHTML('beforeend', `<div class="pool-group-row ${escapeHtml(kind)}"><span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(detail)}</small></span></div>`)

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.13 — GrandPool defaults and new mining coins
+
+- Add GrandPool presets for BTC, BCH, DGB, PPC, ZEC, MWC, PRL, XEL and NEXA: regular and solo endpoints in France, Kazakhstan and the United States.
+- Prefer the GrandPool France regular pool for new jobs while preserving saved job endpoints.
+- Add Rigel 1.23.2 support for XelisHash v3 and NexaPow on supported NVIDIA Windows/Linux systems; show its 2% developer fee.
+- Display external ASIC configuration with the active wallet payout address, TLS/TCP endpoints and worker username. ASIC coin entry no longer opens the installation screen or substitutes another coin.
+- Keep Nonsense solo mining and configurable official CPU worker processes.
+- Verify all nine GrandPool defaults in an isolated Electron GUI and test all nine France TLS endpoints without submitting shares.
+
+See [verification and platform limits](docs/VERIFICATION-0.1.13.md).
+
 ## 0.1.12 — Reload all runtime code after a module update
 
 - Fix the stale one-worker restriction after updating a running wallet from Mining 0.1.9.

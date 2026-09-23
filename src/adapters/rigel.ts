@@ -17,7 +17,7 @@ export const rigelAdapter: MinerAdapter = {
   id: 'rigel',
   adapterVersion: '1.0.0',
   displayName: 'Rigel',
-  algorithms: ['autolykos2', 'etchash', 'ethash', 'fishhash', 'kawpow', 'progpowz'],
+  algorithms: ['autolykos2', 'etchash', 'ethash', 'fishhash', 'kawpow', 'progpowz', 'nexapow', 'xel/v3'],
   platforms: {
     'windows-x64': { executable: 'rigel.exe' },
     'linux-x64': { executable: 'rigel' },
@@ -30,7 +30,14 @@ export const rigelAdapter: MinerAdapter = {
     if (job.devices.mode !== 'gpu') throw new Error('Rigel requires GPU mode')
     if (job.devices.ids.some((id) => !/^\d+$/.test(id))) throw new Error('Rigel device identifiers must be numeric GPU indices')
 
-    const args: string[] = ['--algorithm', job.algorithm]
+    if (!rigelAdapter.algorithms.includes(job.algorithm)) throw new Error('Unsupported Rigel algorithm')
+    if (['xel/v3', 'nexapow'].includes(job.algorithm)) {
+      const [major = -1, minor = -1, patch = -1] = job.miner.version.split('.').map(Number)
+      if (!(major > 1 || (major === 1 && (minor > 23 || (minor === 23 && patch >= 2))))) {
+        throw new Error('Xelis and Nexa require Rigel 1.23.2 or newer')
+      }
+    }
+    const args: string[] = ['--algorithm', job.algorithm === 'xel/v3' ? 'xelishashv3' : job.algorithm]
     const env: Record<string, string> = {}
     const secretBindings: SecretBinding[] = []
     const pools = [...job.pools].sort((left, right) => left.priority - right.priority)

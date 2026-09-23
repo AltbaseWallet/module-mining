@@ -131,6 +131,12 @@ export const validateCatalogShape = (
         throw new Error(`Invalid developer fee for ${miner.id}`)
       }
       assertAlgorithms(release.algorithms, `Algorithms for ${miner.id}`)
+      if (release.developerFeeByAlgorithm !== undefined) {
+        if (!release.developerFeeByAlgorithm || typeof release.developerFeeByAlgorithm !== 'object' || Array.isArray(release.developerFeeByAlgorithm)) throw new Error(`Invalid algorithm fees for ${miner.id}`)
+        for (const [algorithm, fee] of Object.entries(release.developerFeeByAlgorithm)) {
+          if (!release.algorithms.includes(algorithm) || !Number.isFinite(fee) || fee < 0 || fee > 100) throw new Error(`Invalid algorithm fee for ${miner.id}/${algorithm}`)
+        }
+      }
       if (!Array.isArray(release.artifacts) || release.artifacts.length === 0) throw new Error(`Release artifacts are missing for ${miner.id}`)
       const platforms = new Set<string>()
       for (const artifact of release.artifacts) {
@@ -189,6 +195,7 @@ export const validateCatalogShape = (
     }
     if (pool.minimumPayout !== undefined) assertText(pool.minimumPayout, `Minimum payout for ${pool.id}`, 80)
     if (pool.usernameTemplate !== undefined) assertUsernameTemplate(pool.usernameTemplate, `Username template for ${pool.id}`)
+    if (pool.recommended !== undefined && typeof pool.recommended !== 'boolean') throw new Error(`Invalid recommendation for ${pool.id}`)
     if (pool.requiresPoolAccount !== undefined && typeof pool.requiresPoolAccount !== 'boolean') throw new Error(`Invalid account requirement for ${pool.id}`)
     if (pool.sourceUrl !== undefined) assertHttpsUrl(pool.sourceUrl, `Pool source URL for ${pool.id}`)
     if (!Array.isArray(pool.endpoints) || pool.endpoints.length === 0 || pool.endpoints.length > 16) throw new Error(`Pool endpoints are missing for ${pool.id}`)

@@ -403,6 +403,18 @@
     </section>
   </div>
 
+  <dialog class="module-dialog" id="external-pool-dialog">
+    <form method="dialog">
+    <div class="dialog-header"><div><h2 id="external-pool-title">External miner</h2><p id="external-pool-note"></p></div></div>
+    <label class="field"><span>Pool URL (TLS)</span><input id="external-pool-tls" readonly /></label>
+    <label class="field"><span>Pool URL (TCP, for devices without TLS)</span><input id="external-pool-tcp" readonly /></label>
+    <label class="field"><span>Worker username</span><input id="external-pool-user" readonly /></label>
+    <label class="field"><span>Pool password</span><input value="x" readonly /></label>
+    <p id="external-pool-status" role="status"></p>
+    <div class="dialog-actions"><button class="button secondary" id="close-external-pool" type="button">Close</button></div>
+    </form>
+  </dialog>
+
   <dialog class="module-dialog quick-start-dialog" id="quick-start-dialog">
     <form id="quick-start-form">
       <div class="dialog-header">

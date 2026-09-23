@@ -18,6 +18,7 @@ export type MinerCatalogRelease = {
   sourceUrl?: string
   license: string
   developerFeePercent: number
+  developerFeeByAlgorithm?: Record<string, number>
   algorithms: string[]
   artifacts: MinerArtifact[]
 }
@@ -61,6 +62,7 @@ export type PoolCatalogEntry = {
   feePercent: number | null
   minimumPayout?: string
   usernameTemplate?: string
+  recommended?: boolean
   requiresPoolAccount?: boolean
   sourceUrl?: string
   endpoints: Array<{
