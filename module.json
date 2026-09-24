@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "mining",
   "displayName": "Mining",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "releaseEpoch": 2,
   "kind": "optional-feature",
   "entry": "dist/src/runtime-bundle.js",

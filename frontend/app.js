@@ -1279,14 +1279,27 @@
         : 'Direct')
   }
 
+  const downloadProgress = (received, total) => {
+    const bytes = Number.isFinite(received) && received > 0 ? received : 0
+    const knownTotal = Number.isFinite(total) && total > 0
+    const percent = knownTotal ? Math.max(0, Math.min(100, Math.round((bytes / total) * 100))) : null
+    const receivedSize = bytes < 1024 ? `${Math.floor(bytes)} B`
+      : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : formatDownloadSize(bytes)
+    return { percent, label: knownTotal ? `${percent}%` : bytes > 0 ? `${receivedSize} received` : 'Connecting...' }
+  }
+
   const setProgress = (selector, text, received, total) => {
     const container = q(selector)
     if (!container) return
     container.hidden = false
-    const percent = total > 0 ? Math.max(0, Math.min(100, Math.round((received / total) * 100))) : 0
+    const { percent, label } = downloadProgress(received, total)
     if (q('span', container)) q('span', container).textContent = text
-    if (q('strong', container)) q('strong', container).textContent = `${percent}%`
-    if (q('progress', container)) q('progress', container).value = percent
+    if (q('strong', container)) q('strong', container).textContent = label
+    const bar = q('progress', container)
+    if (bar) {
+      if (percent === null) bar.removeAttribute('value')
+      else bar.value = percent
+    }
   }
 
   const clearProgress = (selector) => {
@@ -1329,7 +1342,7 @@
     const job = await saveCurrentJob({ silent: true })
     const installed = state.installedMiners.some((entry) => entry.id === job.miner.id && entry.version === job.miner.version && entry.state === 'verified')
     if (!installed) {
-      setProgress(progressSelector, `Downloading ${job.miner.id} ${job.miner.version}...`, 0, 1)
+      setProgress(progressSelector, `Downloading ${job.miner.id} ${job.miner.version}...`, 0, 0)
       const update = updateForMiner(job.miner.id)
       const method = update?.updateAvailable === true && update.latestVersion === job.miner.version
         ? 'installMinerUpdate'
@@ -2764,11 +2777,11 @@
       setProgress('#miner-progress', `${event.resumed ? 'Continuing' : 'Downloading'} ${event.minerId} ${event.version}...`, event.received, event.total)
       if (q('#quick-start-dialog')?.open) {
         setProgress('#quick-start-progress', `${event.resumed ? 'Continuing' : 'Downloading'} ${event.minerId} ${event.version}...`, event.received, event.total)
-        const percent = event.total > 0 ? Math.max(0, Math.min(100, Math.round((event.received / event.total) * 100))) : 0
+        const { percent, label: progressLabel } = downloadProgress(event.received, event.total)
         const button = q('#quick-start-run')
         const label = q('span', button)
         const icon = q('i', button)
-        if (label) label.textContent = `Downloading ${percent}%`
+        if (label) label.textContent = percent === null ? progressLabel : `Downloading ${percent}%`
         if (icon) icon.setAttribute('data-lucide', 'loader-circle')
         refreshIcons()
       }

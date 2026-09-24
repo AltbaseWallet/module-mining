@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "id": "mining",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "releaseEpoch": 2,
-  "generatedAt": "2026-09-23T22:56:09.803Z",
+  "generatedAt": "2026-09-24T19:11:07.079Z",
   "walletApi": {
     "min": "1.0.0",
     "maxExclusive": "2.0.0"
@@ -196,8 +196,8 @@
     },
     {
       "path": "dist/frontend/index.html",
-      "size": 874598,
-      "sha256": "4ae82dcbd53ce63c86ce363fb39226897d4b994753be582bc9d6915f02aeff9c"
+      "size": 875202,
+      "sha256": "c660be64b2f918014ad9094f2d8c73b0aa67dc3bfb124aa69da1a1f23911df62"
     },
     {
       "path": "dist/src/adapters/common.d.ts",
@@ -430,6 +430,11 @@
       "sha256": "82017fdeeaf163ae0ecb1666772ac0aee2a86a2dcb2b889a56fd6a749cde971f"
     },
     {
+      "path": "docs/VERIFICATION-0.1.14.md",
+      "size": 1850,
+      "sha256": "4a226e971370df28fe3f8c04faedfa76a2e5fee55575d18a7fdd0eb64e0f9e10"
+    },
+    {
       "path": "docs/VERIFICATION-0.1.9.md",
       "size": 3674,
       "sha256": "5cd9fb06e75b0eb98ae8a76141909143765d45d4238a55ea952d6598e6622f58"
@@ -437,17 +442,17 @@
     {
       "path": "module.json",
       "size": 900,
-      "sha256": "190c26f035f7c0727486c177d81eb3e9f3120d070525b27218626ff807b558c2"
+      "sha256": "cf1fd5a5f331ff73dccd9407e6595d0dd6185612f139f2a8460071665450ad26"
     },
     {
       "path": "package.json",
       "size": 286,
-      "sha256": "eecd81e1c8317e991afe8ca8d90b41e020d961570b199f033a719d81579e8946"
+      "sha256": "7242cc5f1464546d4ca2e58c0346579a691e5b40e8e458e2ad125542fa39e515"
     }
   ],
   "signature": {
     "algorithm": "ed25519",
     "keyId": "altbase-mining-406c067310831fba",
-    "value": "N514PT7qfcZY3hsgyDmDpQAzz/f7IlqVRut0z0DTK2bnpCBefI9gV0SBR6Ia02dRqh6EdTWU/BoZeXR7ewm9DA=="
+    "value": "ZhRuLf3gNBNiJJoxQwDPy+OsvnWmzqnfSl7KHubbSrZj0S8QFwR94xddzEe45ZaYqMR1zF9OK4rXg2uKkPGGBA=="
   }
 }

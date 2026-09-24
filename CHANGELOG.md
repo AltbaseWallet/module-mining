@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.14 — Accurate progress for downloads without a known size
+
+- Fix downloads such as QLI Client 3.8.10 appearing stuck at 0% when the publisher omits Content-Length.
+- Show received bytes and an indeterminate progress bar until the total size is known; keep percentages for known-size downloads.
+- Apply the same progress display to Quick Start, its action button, miner downloads and module downloads.
+- Show the connection phase before the first bytes arrive, and reset progress correctly between downloads.
+- Add browser regression checks for missing sizes, byte counts, resumed downloads and completion.
+- Preserve wallet API compatibility, miner binaries, pool settings and saved jobs. No wallet binary update is required.
+
 ## 0.1.13 — GrandPool defaults and new mining coins
 
 - Add GrandPool presets for BTC, BCH, DGB, PPC, ZEC, MWC, PRL, XEL and NEXA: regular and solo endpoints in France, Kazakhstan and the United States.

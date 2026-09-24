@@ -63,6 +63,38 @@ test('Mining update notifications and retries', async t => {
     return { page, state, checks: () => state.calls.filter(call => call.method === 'checkModuleUpdates') }
   }
   try {
+    await t.test('unknown download size shows bytes and indeterminate progress, then returns to percentages', async () => {
+      const { page, state } = await open(current, true)
+      await page.locator('#quick-start-dialog[open]').waitFor()
+      const progress = async (received, total, resumed = false) => {
+        await page.evaluate(payload => window.postMessage({ source: 'altbase-wallet', type: 'event', payload }, '*'), {
+          type: 'miner-download-progress', minerId: 'qli-client', version: '3.8.10', received, total, resumed,
+        })
+      }
+      await progress(0, 0)
+      await page.waitForFunction(() => document.querySelector('#quick-start-progress strong').textContent === 'Connecting...')
+      assert.equal(await page.locator('#miner-progress progress').getAttribute('value'), null)
+      assert.equal(await page.locator('#quick-start-progress progress').getAttribute('value'), null)
+      assert.equal(await page.locator('#quick-start-run span').innerText(), 'Connecting...')
+      await progress(1345, 0)
+      await page.waitForFunction(() => document.querySelector('#quick-start-progress strong').textContent === '1.3 KB received')
+      await progress(2.5 * 1024 * 1024, 0)
+      await page.waitForFunction(() => document.querySelector('#quick-start-run span').textContent === '2.5 MB received')
+      assert.equal(await page.locator('#miner-progress strong').innerText(), '2.5 MB received')
+      assert.equal(await page.locator('#quick-start-progress progress').getAttribute('value'), null)
+      await progress(5 * 1024 * 1024, 10 * 1024 * 1024, true)
+      await page.waitForFunction(() => document.querySelector('#quick-start-progress strong').textContent === '50%')
+      assert.equal(await page.locator('#quick-start-run span').innerText(), 'Downloading 50%')
+      assert.equal(await page.locator('#miner-progress progress').evaluate(p => p.value), 50)
+      assert.match(await page.locator('#miner-progress span').innerText(), /^Continuing /)
+      await progress(10 * 1024 * 1024, 10 * 1024 * 1024)
+      await page.waitForFunction(() => document.querySelector('#quick-start-progress strong').textContent === '100%')
+      await progress(0, 0)
+      await page.waitForFunction(() => document.querySelector('#quick-start-progress strong').textContent === 'Connecting...')
+      assert.equal(await page.locator('#quick-start-progress progress').getAttribute('value'), null)
+      assert.deepEqual(state.errors, [])
+      assert(!state.calls.some(call => /^(installMiner|installMinerUpdate|startJob)$/.test(call.method)))
+    })
     await t.test('available update is visible on dashboard and Quick Start, without automatic installation', async () => {
       const { page, state } = await open(available)
       assert(await page.locator('.module-update-summary').isVisible())
