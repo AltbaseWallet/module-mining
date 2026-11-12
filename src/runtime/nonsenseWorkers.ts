@@ -111,6 +111,8 @@ export const launchNonsenseWorkers = async (
     const results = await Promise.allSettled(workers.map(worker => worker.stop()))
     finishIfClosed()
     const cleanupErrors = results.filter((result): result is PromiseRejectedResult => result.status === 'rejected')
+    // AggregateError already retains the caught launch failure as its first error.
+    // eslint-disable-next-line preserve-caught-error
     if (cleanupErrors.length) throw new AggregateError([failure, ...cleanupErrors.map(result => result.reason)], 'Nonsense launch and cleanup failed')
     throw failure
   }

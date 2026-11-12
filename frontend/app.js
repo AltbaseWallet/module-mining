@@ -1279,27 +1279,14 @@
         : 'Direct')
   }
 
-  const downloadProgress = (received, total) => {
-    const bytes = Number.isFinite(received) && received > 0 ? received : 0
-    const knownTotal = Number.isFinite(total) && total > 0
-    const percent = knownTotal ? Math.max(0, Math.min(100, Math.round((bytes / total) * 100))) : null
-    const receivedSize = bytes < 1024 ? `${Math.floor(bytes)} B`
-      : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : formatDownloadSize(bytes)
-    return { percent, label: knownTotal ? `${percent}%` : bytes > 0 ? `${receivedSize} received` : 'Connecting...' }
-  }
-
   const setProgress = (selector, text, received, total) => {
     const container = q(selector)
     if (!container) return
     container.hidden = false
-    const { percent, label } = downloadProgress(received, total)
+    const percent = total > 0 ? Math.max(0, Math.min(100, Math.round((received / total) * 100))) : 0
     if (q('span', container)) q('span', container).textContent = text
-    if (q('strong', container)) q('strong', container).textContent = label
-    const bar = q('progress', container)
-    if (bar) {
-      if (percent === null) bar.removeAttribute('value')
-      else bar.value = percent
-    }
+    if (q('strong', container)) q('strong', container).textContent = `${percent}%`
+    if (q('progress', container)) q('progress', container).value = percent
   }
 
   const clearProgress = (selector) => {
@@ -1342,7 +1329,7 @@
     const job = await saveCurrentJob({ silent: true })
     const installed = state.installedMiners.some((entry) => entry.id === job.miner.id && entry.version === job.miner.version && entry.state === 'verified')
     if (!installed) {
-      setProgress(progressSelector, `Downloading ${job.miner.id} ${job.miner.version}...`, 0, 0)
+      setProgress(progressSelector, `Downloading ${job.miner.id} ${job.miner.version}...`, 0, 1)
       const update = updateForMiner(job.miner.id)
       const method = update?.updateAvailable === true && update.latestVersion === job.miner.version
         ? 'installMinerUpdate'
@@ -2182,7 +2169,7 @@
       customPools.forEach(appendReadyPool)
     }
     if (verifiedPools.length > 0) {
-      appendGroup('Configured pools', 'Complete one-click endpoints from the signed catalog; live status updates after Start', 'verified-pool-group')
+      appendGroup('Configured pools', 'Complete one-click endpoints from the module catalog; live status updates after Start', 'verified-pool-group')
       verifiedPools.forEach(appendReadyPool)
     }
     const configuredHosts = new Set(configuredPools.flatMap((pool) => pool.endpoints.map((endpoint) => {
@@ -2352,7 +2339,7 @@
     const label = q('span', notice)
     if (label) {
       label.textContent = latestAvailable
-        ? `Mining module ${installVersion} is available. It is signed by Altbase and compatible with wallet API ${state.status?.walletApiVersion || '1.x'}.`
+        ? `Mining module ${installVersion} is available. It is compatible with wallet API ${state.status?.walletApiVersion || '1.x'}.`
         : update?.error
           ? `The release channel could not be checked: ${update.error}. The currently verified module remains active.`
           : !update
@@ -2543,12 +2530,12 @@
   q('#install-module')?.addEventListener('click', async () => {
     const button = q('#install-module')
     button.disabled = true
-    setProgress('#install-progress', 'Checking the signed GitHub release...', 1, 4)
+    setProgress('#install-progress', 'Checking the GitHub release...', 1, 4)
     try {
       const update = await refreshModuleUpdate(true)
       const remoteAvailable = Boolean(update?.latestVersion) && (update?.installable === true || update?.updateAvailable === true)
-      if (!remoteAvailable) throw new Error(update?.error || 'No compatible signed Mining module release is available on GitHub')
-      setProgress('#install-progress', `Downloading signed module ${update.latestVersion}...`, 2, 4)
+      if (!remoteAvailable) throw new Error(update?.error || 'No compatible Mining module release is available on GitHub')
+      setProgress('#install-progress', `Downloading module ${update.latestVersion}...`, 2, 4)
       await request('installModuleUpdate', { version: update.latestVersion })
       setProgress('#install-progress', 'Package verified and installed.', 4, 4)
       window.location.reload()
@@ -2770,18 +2757,18 @@
 
   if (host?.onEvent) host.onEvent((event) => {
     if (event?.type === 'module-download-progress') {
-      setProgress('#install-progress', `${event.resumed ? 'Continuing' : 'Downloading'} signed module ${event.version}...`, event.received, event.total)
-      setProgress('#module-update-progress', `${event.resumed ? 'Continuing' : 'Downloading'} signed module ${event.version}...`, event.received, event.total)
+      setProgress('#install-progress', `${event.resumed ? 'Continuing' : 'Downloading'} module ${event.version}...`, event.received, event.total)
+      setProgress('#module-update-progress', `${event.resumed ? 'Continuing' : 'Downloading'} module ${event.version}...`, event.received, event.total)
     }
     if (event?.type === 'miner-download-progress') {
       setProgress('#miner-progress', `${event.resumed ? 'Continuing' : 'Downloading'} ${event.minerId} ${event.version}...`, event.received, event.total)
       if (q('#quick-start-dialog')?.open) {
         setProgress('#quick-start-progress', `${event.resumed ? 'Continuing' : 'Downloading'} ${event.minerId} ${event.version}...`, event.received, event.total)
-        const { percent, label: progressLabel } = downloadProgress(event.received, event.total)
+        const percent = event.total > 0 ? Math.max(0, Math.min(100, Math.round((event.received / event.total) * 100))) : 0
         const button = q('#quick-start-run')
         const label = q('span', button)
         const icon = q('i', button)
-        if (label) label.textContent = percent === null ? progressLabel : `Downloading ${percent}%`
+        if (label) label.textContent = `Downloading ${percent}%`
         if (icon) icon.setAttribute('data-lucide', 'loader-circle')
         refreshIcons()
       }

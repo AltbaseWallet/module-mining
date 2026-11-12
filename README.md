@@ -48,20 +48,20 @@ views over the same normalized config.
 
 The Mining module has its own signed GitHub release channel and can advance
 independently while the host wallet remains on the same release. Version
-`0.1.14` fixes download progress when a publisher does not provide the total size: received bytes remain visible while the progress bar is indeterminate. GrandPool defaults, Xelis/Nexa GPU configurations, external ASIC setup and warm runtime updates are retained. It remains
+`0.1.13` adds GrandPool defaults, Xelis/Nexa GPU configurations and external ASIC setup, while retaining warm runtime updates. It remains
 compatible with the existing Altbase Wallet module API (including Wallet
 `0.1.8`).
 
 ## Release contract
 
 - Repository: `AltbaseWallet/module-mining`
-- Stable tag for this release: `v0.1.14`
-- Automatic-update archive: `altbase-mining-module-0.1.14.tar.gz`
-- Windows x64: `altbase-mining-module-0.1.14-windows-x64.tar.gz`
-- Linux x64: `altbase-mining-module-0.1.14-linux-x64.tar.gz`
-- macOS Intel: `altbase-mining-module-0.1.14-macos-x64.tar.gz`
-- macOS Apple Silicon: `altbase-mining-module-0.1.14-macos-arm64.tar.gz`
-- Signed manifest: `altbase-mining-module-0.1.14.manifest.json`
+- Stable tag for this release: `v0.1.13`
+- Automatic-update archive: `altbase-mining-module-0.1.13.tar.gz`
+- Windows x64: `altbase-mining-module-0.1.13-windows-x64.tar.gz`
+- Linux x64: `altbase-mining-module-0.1.13-linux-x64.tar.gz`
+- macOS Intel: `altbase-mining-module-0.1.13-macos-x64.tar.gz`
+- macOS Apple Silicon: `altbase-mining-module-0.1.13-macos-arm64.tar.gz`
+- Signed manifest: `altbase-mining-module-0.1.13.manifest.json`
 - Signature: Ed25519 with the Altbase Mining release key embedded in the wallet
 - Package format: signed OS-neutral module code published under explicit
   platform names; miner executables are selected and downloaded separately for

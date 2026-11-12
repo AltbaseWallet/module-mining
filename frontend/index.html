@@ -61,11 +61,11 @@
             <aside class="panel trust-panel">
               <h3>Security boundary</h3>
               <div class="trust-item safe"><i data-lucide="key-round"></i><span><strong>No seed access</strong><small>Blocked by module permissions</small></span></div>
-              <div class="trust-item safe"><i data-lucide="package-check"></i><span><strong>Verified package</strong><small>Altbase signature and every packaged file are verified</small></span></div>
+              <div class="trust-item safe"><i data-lucide="package-check"></i><span><strong>Verified package</strong><small>Every packaged file is checked against its SHA-256 hash</small></span></div>
               <div class="trust-item safe"><i data-lucide="trash-2"></i><span><strong>Clean removal</strong><small>All module files can be deleted</small></span></div>
               <div class="trust-item warning"><i data-lucide="triangle-alert"></i><span><strong>Miner risk remains separate</strong><small>Each optional miner has its own publisher and scan result</small></span></div>
               <hr />
-              <div class="hash-block"><span>Verification method</span><code>Ed25519 release signature + SHA-256 for every file</code></div>
+              <div class="hash-block"><span>Verification method</span><code>SHA-256 for every file; no publisher signature required</code></div>
             </aside>
           </div>
         </section>
@@ -372,11 +372,11 @@
               <div class="module-info"><div><span>Installed version</span><strong>0.1.6</strong></div><div><span>Catalog version</span><strong>2026.07.16.7</strong></div><div><span>Publisher</span><strong>Altbase</strong></div><div><span>Integrity status</span><strong>Not checked</strong></div></div>
               <div class="module-update-banner" id="module-update-notice" hidden>
                 <i data-lucide="bell-ring"></i>
-                <span>Checking the signed Altbase module release channel...</span>
+                <span>Checking the module release channel...</span>
                 <button class="button primary small" id="install-module-update" hidden><i data-lucide="download"></i><span>Update</span></button>
               </div>
               <div class="button-row"><button class="button secondary" id="refresh-module"><i data-lucide="refresh-cw"></i><span>Check for updates</span></button><button class="button secondary" id="verify-module"><i data-lucide="file-check"></i><span>Verify module files</span></button></div>
-              <div class="install-progress" id="module-update-progress" hidden><div><span>Downloading signed module...</span><strong>0%</strong></div><progress value="0" max="100"></progress></div>
+              <div class="install-progress" id="module-update-progress" hidden><div><span>Downloading module...</span><strong>0%</strong></div><progress value="0" max="100"></progress></div>
             </section>
             <section class="panel settings-card">
               <h2>Storage</h2><p>Module data is isolated from wallet and seed storage.</p>

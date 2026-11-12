@@ -1,13 +1,12 @@
 # Changelog
 
-## 0.1.14 — Accurate progress for downloads without a known size
+## 0.1.14 — Local module freedom and current wallet integration
 
-- Fix downloads such as QLI Client 3.8.10 appearing stuck at 0% when the publisher omits Content-Length.
-- Show received bytes and an indeterminate progress bar until the total size is known; keep percentages for known-size downloads.
-- Apply the same progress display to Quick Start, its action button, miner downloads and module downloads.
-- Show the connection phase before the first bytes arrive, and reset progress correctly between downloads.
-- Add browser regression checks for missing sizes, byte counts, resumed downloads and completion.
-- Preserve wallet API compatibility, miner binaries, pool settings and saved jobs. No wallet binary update is required.
+- Allow locally modified unsigned module packages in the current wallet host while retaining package integrity checks.
+- Retain download cancellation, resumable artifacts, bounded worker startup and explicit module/miner updates.
+- Integrate the current wallet delist policy while preserving historical adapters and user job data.
+- Verify runtime replacement, three-worker startup/stop, partial-start cleanup and all supported platform argument combinations with isolated fixtures.
+
 
 ## 0.1.13 — GrandPool defaults and new mining coins
 

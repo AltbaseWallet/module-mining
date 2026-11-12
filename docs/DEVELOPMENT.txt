@@ -1,0 +1,39 @@
+Mining module development (local policy updated 2026-10-26)
+
+The current Altbase host accepts independently built mining modules without a
+publisher signature in development and packaged applications. No Altbase private
+key, owner public key or special development bypass is needed. Legacy signature
+metadata is ignored for compatibility; it does not restrict installation.
+
+From the wallet root, run `npm run test:mining` or `node scripts/build-mining.cjs`.
+Both build the actual runtime and frontend, then regenerate package.manifest.json
+with the size and SHA-256 of each distributed file. Tests leave the newly built
+module in place. `npm run build` also performs this module build automatically.
+From modules/mining, `npm run build` runs the same steps using installed project
+dependencies. Compilation must run on Linux with CPU affinity restricted to one
+core in this workspace.
+
+To modify a module, edit its sources, build it, and use the generated manifest.
+Do not edit a bundled file without regenerating the manifest. Hash verification
+detects corruption and incomplete copies; it does not authenticate a publisher.
+The supported wallet API range, exact package file list and safe archive/path
+checks are still enforced. No module signing operation is part of this build.
+
+For local replacement, exit the wallet and copy the distributed files listed in
+the generated manifest plus package.manifest.json into the active profile's
+modules/mining directory. Keep the separate mining data directory if retaining
+jobs/downloads. Use a module version/releaseEpoch at least as recent as the bundled
+module so the normal bundled-update policy does not select an older local copy.
+Runtime and frontend sources, catalogs and docs remain in the source tree; runtime
+and dist/frontend outputs plus package metadata are what the wallet loads.
+
+Forks may set module.json updates.repository to their own GitHub owner/repository.
+The host follows that repository for the usual release assets; it does not pin
+the Altbase repository. Publish the manifest as
+altbase-mining-module-VERSION.manifest.json and the listed files plus manifest as
+altbase-mining-module-VERSION.tar.gz. Automatic downloads still compare GitHub's
+archive digest and file hashes and check API/version compatibility. This local
+change does not publish any release or modify already installed older wallets.
+
+Historical VERIFICATION files describe older releases that required signatures.
+They are retained as historical evidence, not as the policy for this local build.

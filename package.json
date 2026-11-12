@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.json && node scripts/build-runtime.cjs",
+    "build": "tsc -p tsconfig.json && node scripts/build-runtime.cjs && node scripts/build-frontend.cjs && node scripts/build-manifest.cjs",
     "test": "npm run build && node --test dist/tests/*.test.js tests/runtime-update.test.cjs"
   }
 }

@@ -3,7 +3,7 @@
   "id": "mining",
   "version": "0.1.14",
   "releaseEpoch": 2,
-  "generatedAt": "2026-09-24T19:11:07.079Z",
+  "generatedAt": "2026-11-12T21:50:49.362Z",
   "walletApi": {
     "min": "1.0.0",
     "maxExclusive": "2.0.0"
@@ -13,11 +13,6 @@
       "path": "catalog/default-catalog.json",
       "size": 72832,
       "sha256": "13c3f3df12d2e756901b7b0be0ed932e56d9c7c5733a04b39a04ae6583a4ec8f"
-    },
-    {
-      "path": "dist/frontend/assets/CapStash.png",
-      "size": 49537,
-      "sha256": "ced504d8f03f20380c007bb7e4f2c3fa4dc5e51085f82d17876942de5f11ee87"
     },
     {
       "path": "dist/frontend/assets/bch2.png",
@@ -30,19 +25,24 @@
       "sha256": "6242c673bbae4fdb4f46873c9a28d8bdd4f79483bfc61937e20d9986d81cc912"
     },
     {
-      "path": "dist/frontend/assets/bitcoinII.png",
-      "size": 21606,
-      "sha256": "e6f75d75b6072c7c2ec828202e27d0eb8c80a70a177d96ffc3356a90774c4bce"
-    },
-    {
       "path": "dist/frontend/assets/bitcoincash.svg",
       "size": 1232,
       "sha256": "6cb15b7fcefe7e93182944b9c9b905a4be27564ecc2267f19f698784b9456987"
     },
     {
+      "path": "dist/frontend/assets/bitcoinII.png",
+      "size": 21606,
+      "sha256": "e6f75d75b6072c7c2ec828202e27d0eb8c80a70a177d96ffc3356a90774c4bce"
+    },
+    {
       "path": "dist/frontend/assets/btgs.png",
       "size": 48047,
       "sha256": "ba830868eacec0b093a1536646bab4fc1298dab513033d0c4e016ed695347c64"
+    },
+    {
+      "path": "dist/frontend/assets/CapStash.png",
+      "size": 49537,
+      "sha256": "ced504d8f03f20380c007bb7e4f2c3fa4dc5e51085f82d17876942de5f11ee87"
     },
     {
       "path": "dist/frontend/assets/ckb.svg",
@@ -196,8 +196,8 @@
     },
     {
       "path": "dist/frontend/index.html",
-      "size": 875202,
-      "sha256": "c660be64b2f918014ad9094f2d8c73b0aa67dc3bfb124aa69da1a1f23911df62"
+      "size": 874525,
+      "sha256": "5897652ef1cf15b2427177bd341191da89d80aae0fab5acb3516aa86d75c52fa"
     },
     {
       "path": "dist/src/adapters/common.d.ts",
@@ -341,8 +341,8 @@
     },
     {
       "path": "dist/src/runtime-bundle.js",
-      "size": 79156,
-      "sha256": "9e9da329d4f63fc5e2e180457dbff1a61f2c49a243ec1eb4656568aec926fc23"
+      "size": 78901,
+      "sha256": "2b57ad837830216b8eedc70b63ccf786994a9e4edd0a26a06b441620cf269cd6"
     },
     {
       "path": "dist/src/runtime/launcher.d.ts",
@@ -371,8 +371,8 @@
     },
     {
       "path": "dist/src/runtime/nonsenseWorkers.js",
-      "size": 5457,
-      "sha256": "93e7971fa446b45c1683168c51a6f41b1198e600ad8919fc7490c87604257675"
+      "size": 5603,
+      "sha256": "e692d0e45e6b8818228c066049a9517152692ea4f12154a5f0cc0d5299ac1278"
     },
     {
       "path": "dist/src/security/pathPolicy.d.ts",
@@ -405,9 +405,14 @@
       "sha256": "5a7b3eb6b76d5ca1ed583f99ed5f0db757e2c465672d911d62968f8040063110"
     },
     {
+      "path": "docs/DEVELOPMENT.txt",
+      "size": 2536,
+      "sha256": "822c3a95a6ef310d55489f351391d69ac0c393c094593509e38c814d7816d652"
+    },
+    {
       "path": "docs/MINING_MODULE_RESEARCH.md",
-      "size": 55794,
-      "sha256": "8f084dad5f8924c576f18ab7a5fed2198d75da04c0b912f42ea7479ddaa32801"
+      "size": 55778,
+      "sha256": "24105e6fd395f55f7f000968f620e9f50369cb055c2a3c92ff40ac692b6d1e1b"
     },
     {
       "path": "docs/VERIFICATION-0.1.10.md",
@@ -430,11 +435,6 @@
       "sha256": "82017fdeeaf163ae0ecb1666772ac0aee2a86a2dcb2b889a56fd6a749cde971f"
     },
     {
-      "path": "docs/VERIFICATION-0.1.14.md",
-      "size": 1850,
-      "sha256": "4a226e971370df28fe3f8c04faedfa76a2e5fee55575d18a7fdd0eb64e0f9e10"
-    },
-    {
       "path": "docs/VERIFICATION-0.1.9.md",
       "size": 3674,
       "sha256": "5cd9fb06e75b0eb98ae8a76141909143765d45d4238a55ea952d6598e6622f58"
@@ -446,13 +446,8 @@
     },
     {
       "path": "package.json",
-      "size": 286,
-      "sha256": "7242cc5f1464546d4ca2e58c0346579a691e5b40e8e458e2ad125542fa39e515"
+      "size": 356,
+      "sha256": "82b20dc7d1d48bfb1203f5a234b4a6a38eb68ae638f0b4d68d219eb704297a04"
     }
-  ],
-  "signature": {
-    "algorithm": "ed25519",
-    "keyId": "altbase-mining-406c067310831fba",
-    "value": "ZhRuLf3gNBNiJJoxQwDPy+OsvnWmzqnfSl7KHubbSrZj0S8QFwR94xddzEe45ZaYqMR1zF9OK4rXg2uKkPGGBA=="
-  }
+  ]
 }

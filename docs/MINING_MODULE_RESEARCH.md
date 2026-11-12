@@ -737,11 +737,11 @@ To preserve the clean reputation of the main wallet package:
 
 1. The base wallet and installer must contain **no miner executable, miner DLL,
    kernel, firmware image or miner archive**.
-2. Mining is a separately signed module downloaded only after an explicit user
+2. Mining is a separate module downloaded only after an explicit user
    action. The module manager may be part of the wallet; hashing engines are not.
 3. The catalog service returns metadata, never executable command lines. Local
    trusted adapters construct arguments and reject unknown flags/paths.
-4. Miner downloads use HTTPS and remain independent from the signed module
+4. Miner downloads use HTTPS and remain independent from the module
    release. Missing or changed publisher checksums do not disable installation.
    The manager records a local post-install fingerprint only to detect later
    on-disk modification.
