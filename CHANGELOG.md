@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.14 — Local module freedom and current wallet integration
+## 0.1.15 — Local module freedom and current wallet integration
 
 - Allow locally modified unsigned module packages in the current wallet host while retaining package integrity checks.
 - Retain download cancellation, resumable artifacts, bounded worker startup and explicit module/miner updates.
