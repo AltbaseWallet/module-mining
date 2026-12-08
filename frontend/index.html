@@ -62,7 +62,7 @@
           <section class="panel active-jobs compact-jobs">
             <div class="section-header"><div><h2>Activity</h2><p>Running and saved miners</p></div></div>
             <article class="job-row running" id="altbase-active-job" hidden>
-              <div class="job-coin"><img src="assets/logo.png" alt="" /><span><strong>Altbase Coin</strong><small>ALTB · SHA-256d</small></span></div>
+              <div class="job-coin"><img src="assets/logo.png" alt="" /><span><strong>Altbase Coin</strong><small id="altbase-job-algorithm">ALTB · SHA-256d</small></span></div>
               <div class="job-summary"><span>CPU</span><strong id="altbase-job-threads"></strong></div>
               <div class="job-summary"><span id="altbase-job-shares"></span><strong id="altbase-job-hashrate"></strong></div>
               <div class="job-runtime"><strong id="altbase-job-status"></strong></div>
@@ -80,16 +80,48 @@
 
         <section class="screen" data-view="altbase">
           <div class="page-title title-actions">
-            <div><button class="back-button" data-screen="dashboard"><i data-lucide="arrow-left"></i><span>Mining</span></button><h1>Altbase Coin</h1><p>ALTB · SHA-256d</p></div>
+            <div><button class="back-button" data-screen="dashboard"><i data-lucide="arrow-left"></i><span>Mining</span></button><h1>Altbase Coin</h1><p id="altbase-algorithm-caption">ALTB · SHA-256d</p></div>
             <button class="button secondary mining-updates-trigger" type="button" data-review-module-update title="Mining updates">
               <span data-update-trigger-label>Updates</span><span class="mining-update-arrow" aria-hidden="true" hidden><i data-lucide="arrow-down"></i></span>
             </button>
           </div>
           <section class="panel altbase-mining-controls">
-            <div class="segmented" role="group" aria-label="Mining hardware">
-              <button class="active" type="button" data-altbase-mode="cpu" aria-pressed="true"><i data-lucide="cpu"></i> CPU</button>
-              <button type="button" data-altbase-mode="gpu" aria-pressed="false"><i data-lucide="monitor-cog"></i> GPU</button>
-            </div>
+            <label class="field"><span>Algorithm</span>
+              <select id="altbase-algorithm">
+                <option value="sha256d">SHA-256d</option>
+                <option value="scrypt">Scrypt</option>
+                <option value="kawpow">KawPoW</option>
+              </select>
+            </label>
+            <label class="field"><span>Connection</span>
+              <select id="altbase-connection">
+                <option value="official">Altbase pool</option>
+                <option value="custom">Custom pool</option>
+                <option value="solo">Solo via your node</option>
+              </select>
+            </label>
+            <label class="field" id="altbase-endpoint-field" hidden><span>Stratum URL</span>
+              <input id="altbase-endpoint" type="text" inputmode="url" autocomplete="off" placeholder="stratum+tcp://pool.example:3333" />
+            </label>
+            <label class="field"><span>Miner</span>
+              <select id="altbase-device">
+                <option value="cpu">CPU</option>
+                <option value="gpu">GPU</option>
+                <option value="external">External miner / ASIC</option>
+              </select>
+            </label>
+            <label class="field" id="altbase-gpu-miner-field" hidden><span>GPU software</span>
+              <select id="altbase-gpu-miner"></select>
+            </label>
+            <label class="field" id="altbase-gpu-device-field" hidden><span>GPU device</span>
+              <select id="altbase-gpu-device"></select>
+            </label>
+            <label class="field"><span>Worker name (optional)</span>
+              <input id="altbase-worker" type="text" maxlength="32" autocomplete="off" />
+            </label>
+            <label class="field" id="altbase-password-field" hidden><span>Stratum password</span>
+              <input id="altbase-password" type="password" maxlength="128" autocomplete="off" placeholder="x" />
+            </label>
             <div class="info-banner" role="status" id="altbase-mining-status"></div>
             <div class="field">
               <span id="altbase-address-label">Reward address</span>
@@ -99,6 +131,7 @@
               <span><b id="altbase-cpu-threads-label">CPU threads</b><output id="altbase-cpu-threads-output" for="altbase-cpu-threads"></output></span>
               <input id="altbase-cpu-threads" type="range" min="1" max="1" value="1" disabled />
             </label>
+            <pre id="altbase-external-settings" hidden tabindex="0"></pre>
             <p id="altbase-mining-metrics"></p>
             <p role="alert" id="altbase-mining-error" hidden></p>
             <div class="button-row">

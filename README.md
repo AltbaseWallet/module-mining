@@ -47,16 +47,32 @@ views over the same normalized config.
   separate from wallet seed and transaction storage.
 
 The Mining module has its own GitHub release channel and can advance
-independently while the host wallet remains on the same release. Version
-`0.1.19` adds a CPU thread selector and dashboard activity for Altbase Coin
-using the wallet's version 1 module API.
+independently while the host wallet remains on the same release.
+
+## Altbase Coin mining
+
+Choose SHA-256d, Scrypt or KawPoW on the **Altbase Coin** mining screen.
+The official Altbase pool is selected by default. Choose **Custom pool** to
+enter another Stratum endpoint or **Solo via your node** to use a node with
+Stratum enabled. The solo defaults are TCP ports 3335 for SHA-256d, 3334 for
+Scrypt and 3333 for KawPoW. Override the URL if your node uses different ports.
+
+The built-in CPU miner supports SHA-256d, Scrypt and KawPoW. KawPoW CPU
+workers use the Altbase Core proof-of-work implementation in WebAssembly.
+KawPoW GPU jobs use a compatible Rigel or SRBMiner-MULTI release on Windows or Linux. Select an
+external miner to see the endpoint, worker and password settings for an ASIC
+or another Stratum client. The wallet validates each managed miner download
+and starts it only when requested.
+
+Building the module from source requires Go 1.24 or newer to build the
+[KawPoW WebAssembly worker](src/kawpow/README.md).
 
 ## Release contract
 
 - Repository: `AltbaseWallet/module-mining`
-- Stable tag: `v0.1.19`
-- Automatic-update archive: `altbase-mining-module-0.1.19.tar.gz`
-- Manifest: `altbase-mining-module-0.1.19.manifest.json`
+- Stable tag: `v0.1.20`
+- Automatic-update archive: `altbase-mining-module-0.1.20.tar.gz`
+- Manifest: `altbase-mining-module-0.1.20.manifest.json`
 - Windows, Linux, and macOS use the same module archive. The module downloads
   miner executables separately for the active host platform.
 

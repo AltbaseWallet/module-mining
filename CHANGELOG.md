@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.20 — Altbase Coin algorithms and Stratum connections
+
+- Choose SHA-256d, Scrypt or KawPoW on the Altbase Coin mining screen.
+- Select the official Altbase pool, a custom Stratum pool or a node with Stratum enabled for solo mining.
+- Run SHA-256d, Scrypt or KawPoW on CPU. KawPoW also supports GPU jobs with Rigel or SRBMiner-MULTI on compatible Windows and Linux systems.
+- Show Stratum settings for external miners and ASICs, including on macOS.
+
 ## 0.1.19 — Altbase Coin CPU mining controls
 
 - Let users select the number of logical CPU threads for Altbase Coin mining.

@@ -594,58 +594,138 @@
     },
   }
 
-  const altbaseMining = { mode: 'cpu', cpuThreads: 1, address: '', state: null, reading: false, busy: false, revision: 0, error: '', statusError: '' }
+  const altbaseAlgorithms = {
+    sha256d: { label: 'SHA-256d', port: 3335 },
+    scrypt: { label: 'Scrypt', port: 3334 },
+    kawpow: { label: 'KawPoW', port: 3333 },
+  }
+  const altbaseJobId = 'altbase-native-kawpow'
+  const altbaseMining = {
+    algorithm: 'sha256d', connection: 'official', device: 'cpu', endpoints: {},
+    cpuThreads: 1, address: '', state: null, reading: false, busy: false, revision: 0, error: '', statusError: '',
+  }
   const altbaseActive = () => ['connecting', 'waiting', 'mining'].includes(altbaseMining.state?.phase)
+  const altbaseGpuActive = () => state.jobs.some(job => job.id === altbaseJobId && ['running', 'paused', 'connecting', 'restarting'].includes(job.runtimeState))
   const altbaseLabels = () => Object.hasOwn(altbaseMiningLabels, state.context.language)
     ? altbaseMiningLabels[state.context.language] : altbaseMiningLabels.en
-  const altbasePhaseLabel = miner => miner?.phase === 'mining' ? altbaseLabels().altbaseCpuRunning : altbaseLabels().altbaseCpuWaiting
+  const altbasePhaseLabel = miner => miner?.phase === 'mining' ? altbaseLabels().altbaseCpuRunning : 'Waiting for Stratum work…'
   const altbaseShareLabel = miner => altbaseLabels().altbaseAcceptedShares.replace('{count}', String(miner?.accepted ?? 0))
+  const altbaseEndpointKey = () => altbaseMining.connection + ':' + altbaseMining.algorithm
+
+  function altbaseEndpointText() {
+    const { algorithm, connection, state: miner } = altbaseMining
+    if (connection === 'official') return miner?.poolStatus === 'ready' ? miner.officialPools?.[algorithm] || '' : ''
+    return altbaseMining.endpoints[altbaseEndpointKey()] ??
+      (connection === 'solo' ? 'stratum+tcp://127.0.0.1:' + altbaseAlgorithms[algorithm].port : '')
+  }
+
+  function altbaseEndpoint() {
+    const text = altbaseEndpointText().trim()
+    if (!text || text.length > 512 || /[\s\\]/u.test(text)) return ''
+    try {
+      const url = new URL(text)
+      if (!['stratum+tcp:', 'stratum+ssl:'].includes(url.protocol) || !url.hostname || !url.port
+        || url.username || url.password || url.search || url.hash || (url.pathname !== '' && url.pathname !== '/')) return ''
+      return url.protocol + '//' + url.host
+    } catch { return '' }
+  }
+
+  function altbaseGpuChoices() {
+    const platform = state.status?.platform
+    return (state.catalog?.miners || [])
+      .filter(miner => ['rigel', 'srbminer'].includes(miner.id))
+      .flatMap(miner => miner.releases.filter(release =>
+        release.algorithms.includes('kawpow') && release.artifacts.some(artifact => artifact.platform === platform),
+      ).map(release => ({ miner, release, value: miner.id + ':' + release.version })))
+  }
+
+  function syncAltbaseSelect(select, options) {
+    const currentValue = select.value
+    if (JSON.stringify([...select.options].map(option => [option.value, option.textContent])) !== JSON.stringify(options)) {
+      select.replaceChildren(...options.map(([id, name]) => new Option(name, id)))
+      if (options.some(([id]) => id === currentValue)) select.value = currentValue
+    }
+  }
 
   function renderAltbaseMining() {
     const labels = altbaseLabels()
-    const { state: miner, address, mode, busy, error } = altbaseMining
-    const gpu = mode === 'gpu'
-    const running = altbaseActive()
-    const status = gpu ? labels.gpuUnavailable
-      : running ? altbasePhaseLabel(miner)
-      : miner?.poolStatus === 'paused' ? labels.altbasePoolPaused
-      : miner?.poolStatus === 'ready' ? labels.altbasePoolReady
-      : miner ? labels.altbasePoolUnavailable : '…'
+    const { state: miner, address, algorithm, connection, device, busy, error } = altbaseMining
+    const gpu = device === 'gpu'
+    const external = device === 'external'
+    const cpuRunning = altbaseActive()
+    const gpuRunning = altbaseGpuActive()
+    const locked = cpuRunning || gpuRunning || busy
+    const endpoint = altbaseEndpoint()
+    const selection = q('#altbase-device')
+    for (const option of selection.options) {
+      option.disabled = option.value === 'gpu' && algorithm !== 'kawpow'
+    }
+    selection.value = device
+    q('#altbase-algorithm').value = algorithm
+    q('#altbase-connection').value = connection
+    q('#altbase-algorithm-caption').textContent = 'ALTB · ' + altbaseAlgorithms[algorithm].label
+    q('#altbase-endpoint-field').hidden = connection === 'official'
+    q('#altbase-password-field').hidden = connection === 'official'
+    q('#altbase-endpoint').value = altbaseEndpointText()
+    for (const id of ['algorithm', 'connection', 'device', 'endpoint', 'worker', 'password', 'gpu-miner', 'gpu-device']) {
+      q('#altbase-' + id).disabled = locked
+    }
+    const choices = altbaseGpuChoices()
+    syncAltbaseSelect(q('#altbase-gpu-miner'), choices.map(({ miner, release, value }) =>
+      [value, miner.displayName + ' ' + release.version]))
+    const selectedMiner = choices.find(choice => choice.value === q('#altbase-gpu-miner').value)?.miner
+    const devices = (state.hardware?.gpus || []).filter(device =>
+      device.usable && /^\d+$/.test(device.id) &&
+      (selectedMiner?.id !== 'rigel' || device.vendorId === 0x10de || /nvidia/i.test(device.driverVendor || device.renderer || '')))
+    syncAltbaseSelect(q('#altbase-gpu-device'), devices.map(device => [device.id, device.renderer || ('GPU ' + device.id)]))
+    q('#altbase-gpu-miner-field').hidden = !gpu
+    q('#altbase-gpu-device-field').hidden = !gpu
+    const status = cpuRunning ? altbasePhaseLabel(miner) : gpuRunning ? 'KawPoW mining job is active.'
+      : (gpu && (!selectedMiner || !devices.length)) ? 'KawPoW GPU mining requires a compatible detected GPU and miner. External Stratum mining is available.'
+      : connection === 'official' && miner?.poolStatus === 'paused' ? labels.altbasePoolPaused
+      : endpoint || (connection === 'solo' ? 'Enter the Stratum endpoint of your node.' :
+        connection === 'custom' ? 'Enter the pool Stratum URL.' : miner ? 'The Altbase pool has no endpoint for this algorithm.' : '…')
     q('#altbase-mining-status').textContent = status
     q('#altbase-address-label').textContent = labels.altbasePayoutAddress
     q('#altbase-address').textContent = address || '—'
     const threadInput = q('#altbase-cpu-threads')
     const threadLimit = miner?.maxCpuThreads || 1
     altbaseMining.cpuThreads = Math.min(threadLimit, altbaseMining.cpuThreads)
-    const threads = running ? miner.cpuThreads || 1 : altbaseMining.cpuThreads
+    const threads = cpuRunning ? miner.cpuThreads || 1 : altbaseMining.cpuThreads
     threadInput.max = String(Math.max(threadLimit, threads))
     threadInput.value = String(threads)
-    threadInput.disabled = running || busy || !miner?.maxCpuThreads
-    q('#altbase-cpu-threads-field').hidden = gpu
+    threadInput.disabled = locked || !miner?.maxCpuThreads
+    q('#altbase-cpu-threads-field').hidden = device !== 'cpu'
     q('#altbase-cpu-threads-label').textContent = labels.cpuThreads
-    q('#altbase-cpu-threads-output').textContent = `${threads} / ${threadInput.max}`
+    q('#altbase-cpu-threads-output').textContent = threads + ' / ' + threadInput.max
     const metrics = q('#altbase-mining-metrics')
-    metrics.hidden = gpu
-    metrics.textContent = `${formatHashrate(miner?.hashrate ?? 0)} · ${altbaseShareLabel(miner)}`
+    metrics.hidden = device !== 'cpu'
+    metrics.textContent = formatHashrate(miner?.hashrate ?? 0) + ' · ' + altbaseShareLabel(miner)
     const failure = q('#altbase-mining-error')
-    failure.textContent = error || altbaseMining.statusError || miner?.error || ''
-    failure.hidden = gpu || !failure.textContent
+    failure.textContent = error || altbaseMining.statusError || (device === 'cpu' ? miner?.error : '') || ''
+    failure.hidden = !failure.textContent
     const start = q('#altbase-cpu-start')
     start.textContent = labels.startCpuMining
-    start.hidden = gpu || running
-    start.disabled = busy || !address || miner?.poolStatus !== 'ready'
+    start.hidden = device !== 'cpu' || cpuRunning || gpuRunning
+    start.disabled = locked || !address || !endpoint
     const stop = q('#altbase-cpu-stop')
-    stop.textContent = labels.stopCpuMining
-    stop.hidden = !running
+    stop.textContent = cpuRunning ? labels.stopCpuMining : 'Stop GPU mining'
+    stop.hidden = !cpuRunning && !gpuRunning
     stop.disabled = busy
     const startGpu = q('#altbase-gpu-start')
-    startGpu.textContent = labels.startGpuMining
-    startGpu.hidden = !gpu
-    qa('[data-altbase-mode]').forEach(button => {
-      const selected = button.dataset.altbaseMode === mode
-      button.classList.toggle('active', selected)
-      button.setAttribute('aria-pressed', String(selected))
-    })
+    const installed = choices.some(choice => choice.value === q('#altbase-gpu-miner').value &&
+      state.installedMiners.some(miner => miner.state === 'verified' && miner.id === choice.miner.id && miner.version === choice.release.version))
+    startGpu.textContent = installed ? labels.startGpuMining : 'Download GPU miner and start'
+    startGpu.hidden = !gpu || gpuRunning || cpuRunning
+    startGpu.disabled = locked || !address || !endpoint || !selectedMiner || !devices.length
+    const settings = q('#altbase-external-settings')
+    settings.hidden = !external || !endpoint || !address
+    if (!settings.hidden) {
+      const worker = value('#altbase-worker').trim()
+      settings.textContent = ['Algorithm: ' + altbaseAlgorithms[algorithm].label, 'URL: ' + endpoint,
+        'Worker: ' + address + (worker ? '.' + worker : ''),
+        'Password: ' + (connection !== 'official' && value('#altbase-password') ? 'Use the password entered above' : 'x')].join('\n')
+    } else settings.textContent = ''
   }
 
   function renderAltbaseActivity() {
@@ -656,7 +736,8 @@
     row.hidden = !active || state.jobFilter === 'stopped'
     if (!row.hidden) {
       const labels = altbaseLabels()
-      q('#altbase-job-threads').textContent = `${labels.cpuThreads} · ${miner.cpuThreads || 1}`
+      q('#altbase-job-algorithm').textContent = 'ALTB · ' + altbaseAlgorithms[miner.algorithm || 'sha256d'].label
+      q('#altbase-job-threads').textContent = labels.cpuThreads + ' · ' + (miner.cpuThreads || 1)
       q('#altbase-job-shares').textContent = altbaseShareLabel(miner)
       q('#altbase-job-hashrate').textContent = formatHashrate(miner.hashrate)
       q('#altbase-job-status').textContent = altbasePhaseLabel(miner)
@@ -664,7 +745,8 @@
       q('#altbase-job-stop').disabled = altbaseMining.busy
     }
     const empty = q('.active-jobs .empty-state')
-    if (empty) empty.hidden = !row.hidden
+    if (empty && !row.hidden) empty.hidden = true
+    if (empty && row.hidden && wasVisible) renderJobs()
     renderJobMetrics()
     if (active || wasVisible) scheduleMiniConsoleRefresh()
   }
@@ -693,6 +775,51 @@
     }
   }
 
+  function altbaseJobSettings() {
+    const { address, connection, algorithm, cpuThreads } = altbaseMining
+    const endpoint = altbaseEndpoint()
+    const worker = value('#altbase-worker').trim()
+    if (!/^(?:0x00[0-7][a-f0-9]{37})$/i.test(address)) throw new Error('Unlock the wallet to use an ALTB reward address')
+    if (!endpoint) throw new Error('Enter a valid Stratum URL')
+    if (worker && !/^[a-z0-9][a-z0-9_-]{0,31}$/i.test(worker)) throw new Error('Invalid Stratum worker name')
+    const password = connection === 'official' ? 'x' : value('#altbase-password') || 'x'
+    return { address, connection, algorithm, cpuThreads, endpoint, worker, password }
+  }
+
+  async function startAltbaseGpu() {
+    const settings = altbaseJobSettings()
+    const { miner, release } = altbaseGpuChoices().find(choice => choice.value === q('#altbase-gpu-miner').value) || {}
+    const device = q('#altbase-gpu-device').value
+    if (!miner || !release || !device) throw new Error('Select compatible KawPoW software and a GPU')
+    const existing = (await request('listJobs')).find(job => job.id === altbaseJobId)
+    if (existing && (existing.coinId !== 'altbase' || existing.algorithm !== 'kawpow')) throw new Error('The Altbase KawPoW job name is already in use')
+    if (existing && ['running', 'paused'].includes(existing.runtimeState)) return
+    const job = {
+      schemaVersion: 1, id: altbaseJobId, name: 'Altbase Coin · KawPoW', coinId: 'altbase',
+      network: 'mainnet', algorithm: 'kawpow', payoutAddress: settings.address, workerName: settings.worker || 'altbase',
+      miner: { id: miner.id, version: release.version, adapterVersion: release.adapterVersion },
+      profile: 'balanced', moduleConfigFile: altbaseJobId + '.job.json',
+      pools: [{
+        id: 'altbase-' + settings.connection, name: settings.connection === 'solo' ? 'Solo node' : settings.connection === 'custom' ? 'Custom pool' : 'Altbase pool',
+        url: settings.endpoint, usernameTemplate: settings.worker ? '{wallet}.{worker}' : '{wallet}',
+        ...(settings.password !== 'x' ? { passwordRef: 'pool-password' } : {}), priority: 0,
+      }],
+      devices: { mode: 'gpu', ids: [device], intensity: 'auto', temperatureLimitCelsius: 78 },
+      api: { enabled: false, host: '127.0.0.1', port: 5000 },
+      options: miner.id === 'rigel' ? { '--no-tui': true, '--no-colour': true } : {},
+      runtime: { reconnectAttempts: 5, connectionTimeoutSeconds: 15, statisticsIntervalSeconds: 10, restartAfterCrash: false,
+        restartDelaySeconds: 15, startWithWallet: false, keepRunningAfterWalletClose: false, pauseOnBattery: true,
+        pauseForFullscreen: false, idleOnly: false, idleDelayMinutes: 10 },
+    }
+    await request('validateJob', { job })
+    await request('saveJob', { job })
+    if (settings.password !== 'x') await request('setSecret', { jobId: job.id, secretRef: 'pool-password', value: settings.password })
+    const installed = state.installedMiners.some(entry => entry.id === miner.id && entry.version === release.version && entry.state === 'verified')
+    if (!installed) await request('installMiner', { minerId: miner.id, version: release.version })
+    await request('startJob', { jobId: job.id })
+    await refreshData()
+  }
+
   async function controlAltbaseCpu(action) {
     if (altbaseMining.busy) return
     altbaseMining.revision++
@@ -701,10 +828,15 @@
     renderAltbaseMining()
     renderAltbaseActivity()
     try {
-      // The wallet host relays this argument unchanged to the installed module.
-      const { state: miner, address, cpuThreads } = altbaseMining
-      const params = action === 'start' ? { action, address: miner?.maxCpuThreads ? { address, cpuThreads } : address } : { action }
-      altbaseMining.state = await request('altbaseCpu', params)
+      if (action === 'gpu') await startAltbaseGpu()
+      else if (action === 'stop' && altbaseGpuActive()) {
+        await request('stopJob', { jobId: altbaseJobId })
+        await refreshData()
+      } else {
+        const params = action === 'start' ? { action, address: altbaseJobSettings() } : { action }
+        const updated = await request('altbaseCpu', params)
+        altbaseMining.state = { ...updated, officialPools: altbaseMining.state?.officialPools || updated.officialPools }
+      }
     } catch (error) {
       altbaseMining.error = error.message
       if (q('[data-view="dashboard"]').classList.contains('active')) showError(error)
@@ -715,15 +847,32 @@
     }
   }
 
-  qa('[data-altbase-mode]').forEach(button => button.addEventListener('click', () => {
-    altbaseMining.mode = button.dataset.altbaseMode
+  q('#altbase-algorithm').addEventListener('change', event => {
+    altbaseMining.algorithm = event.currentTarget.value
+    if (altbaseMining.device === 'gpu' && altbaseMining.algorithm !== 'kawpow') altbaseMining.device = 'cpu'
     renderAltbaseMining()
-  }))
+  })
+  q('#altbase-connection').addEventListener('change', event => {
+    altbaseMining.connection = event.currentTarget.value
+    q('#altbase-password').value = ''
+    renderAltbaseMining()
+  })
+  q('#altbase-device').addEventListener('change', event => {
+    altbaseMining.device = event.currentTarget.value
+    renderAltbaseMining()
+  })
+  q('#altbase-endpoint').addEventListener('input', event => {
+    altbaseMining.endpoints[altbaseEndpointKey()] = event.currentTarget.value
+    renderAltbaseMining()
+  })
+  for (const key of ['worker', 'password']) q('#altbase-' + key).addEventListener('input', renderAltbaseMining)
+  for (const key of ['gpu-miner', 'gpu-device']) q('#altbase-' + key).addEventListener('change', renderAltbaseMining)
   q('#altbase-cpu-threads').addEventListener('input', event => {
     altbaseMining.cpuThreads = Number(event.currentTarget.value)
     renderAltbaseMining()
   })
   q('#altbase-cpu-start').addEventListener('click', () => void controlAltbaseCpu('start'))
+  q('#altbase-gpu-start').addEventListener('click', () => void controlAltbaseCpu('gpu'))
   q('#altbase-cpu-stop').addEventListener('click', () => void controlAltbaseCpu('stop'))
   q('#altbase-job-stop').addEventListener('click', () => void controlAltbaseCpu('stop'))
   window.setInterval(() => {
