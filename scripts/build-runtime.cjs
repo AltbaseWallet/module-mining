@@ -22,6 +22,8 @@ const fs = require('node:fs/promises')
     }
     const target = path.join(root, 'dist/src/runtime-bundle.js')
     await fs.writeFile(target, chunk.code, 'utf8')
+    await fs.copyFile(path.join(root, 'src/runtime/altbase-cpu-worker.cjs'),
+      path.join(root, 'dist/src/altbase-cpu-worker.cjs'))
     console.log('Mining runtime bundled as one versioned ESM entry (Node built-ins only).')
   } finally { await bundle.close() }
 })().catch(error => { console.error(error.message); process.exitCode = 1 })

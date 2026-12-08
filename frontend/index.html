@@ -11,69 +11,33 @@
   <div class="wallet-shell">
     <section class="wallet-workspace">
       <main class="wallet-main">
-        <div class="module-update-banner module-update-summary" data-module-update-summary role="status" hidden>
-          <i data-lucide="bell-ring"></i><span></span>
-          <button class="button primary small" type="button" data-review-module-update>Open updates</button>
-        </div>
         <section class="screen" data-view="install">
-          <div class="page-title">
-            <div>
-              <h1>Mining</h1>
-              <p>Optional module</p>
+          <div class="page-title"><div><h1>Mining</h1></div></div>
+          <section class="panel mining-install-card">
+            <div class="module-mark"><i data-lucide="pickaxe"></i></div>
+            <h2>Install Mining</h2>
+            <p id="install-module-detail" role="status">Checking the module package…</p>
+            <p>Miner software is installed separately when you choose it.</p>
+            <div class="button-row">
+              <button class="button primary" id="install-module" disabled><i data-lucide="download"></i><span>Install</span></button>
+              <button class="button secondary" id="install-bundled-module" hidden>Use wallet copy</button>
+              <button class="button secondary" type="button" data-cancel-update hidden>Cancel download</button>
             </div>
-          </div>
-
-          <div class="install-layout">
-            <section class="panel install-main">
-              <div class="module-mark"><i data-lucide="pickaxe"></i></div>
-              <span class="status-pill verified"><i data-lucide="badge-check"></i> Signed by Altbase</span>
-              <h2>Install Mining module</h2>
-              <p class="lead">Add mining controls without placing miner binaries inside the base wallet.</p>
-
-              <div class="module-facts">
-                <div><span>Module version</span><strong id="install-module-version">0.1.6</strong></div>
-                <div><span>Install source</span><strong id="install-module-source">Signed wallet fallback</strong></div>
-                <div><span>Publisher</span><strong>Altbase</strong></div>
-                <div><span>Verification</span><strong>Ed25519 + SHA-256</strong></div>
-              </div>
-
-              <div class="permission-list">
-                <h3>Module permissions</h3>
-                <div><i data-lucide="network"></i><span><strong>Network access</strong><small>Configured pools and direct miner downloads</small></span></div>
-                <div><i data-lucide="cpu"></i><span><strong>Hardware information</strong><small>CPU and GPU identity for compatible job configuration</small></span></div>
-                <div><i data-lucide="square-terminal"></i><span><strong>Start miner processes</strong><small>Only miners that you explicitly install and start</small></span></div>
-                <div><i data-lucide="folder-cog"></i><span><strong>Module storage</strong><small>Dedicated folder outside wallet and seed data</small></span></div>
-              </div>
-
-              <label class="check-row"><input id="install-confirm-downloads" type="checkbox" /><span>I understand miners are separate third-party downloads and may be detected by antivirus software.</span></label>
-              <label class="check-row"><input id="install-confirm-boundary" type="checkbox" /><span>The Mining module may use public wallet addresses, but never seed phrases or private keys.</span></label>
-
-              <div class="button-row">
-                <button class="button primary" id="install-module" disabled><i data-lucide="download"></i><span>Install module</span></button>
-                <button class="button secondary" id="view-module-manifest"><i data-lucide="file-text"></i><span>View package manifest</span></button>
-              </div>
-              <div class="install-progress" id="install-progress" hidden>
-                <div><span>Verifying package...</span><strong>0%</strong></div>
-                <progress value="0" max="100"></progress>
-              </div>
-            </section>
-
-            <aside class="panel trust-panel">
-              <h3>Security boundary</h3>
-              <div class="trust-item safe"><i data-lucide="key-round"></i><span><strong>No seed access</strong><small>Blocked by module permissions</small></span></div>
-              <div class="trust-item safe"><i data-lucide="package-check"></i><span><strong>Verified package</strong><small>Every packaged file is checked against its SHA-256 hash</small></span></div>
-              <div class="trust-item safe"><i data-lucide="trash-2"></i><span><strong>Clean removal</strong><small>All module files can be deleted</small></span></div>
-              <div class="trust-item warning"><i data-lucide="triangle-alert"></i><span><strong>Miner risk remains separate</strong><small>Each optional miner has its own publisher and scan result</small></span></div>
-              <hr />
-              <div class="hash-block"><span>Verification method</span><code>SHA-256 for every file; no publisher signature required</code></div>
-            </aside>
-          </div>
+            <div class="install-progress" id="install-progress" hidden role="status">
+              <div><span></span><strong></strong></div><progress max="100"></progress>
+            </div>
+            <p class="negative" id="install-module-error" role="alert" hidden></p>
+          </section>
         </section>
 
         <section class="screen active" data-view="dashboard">
           <div class="page-title title-actions minimal-mining-header">
-            <div><h1>Mining</h1><p id="dashboard-module-version">Optional module 0.1.6</p></div>
+            <div><h1>Mining</h1><p id="dashboard-module-version"></p></div>
             <div class="button-row">
+              <button class="button secondary mining-updates-trigger" type="button" data-review-module-update title="Mining updates">
+                <span data-update-trigger-label>Updates</span><span class="mining-update-arrow" aria-hidden="true" hidden><i data-lucide="arrow-down"></i></span>
+              </button>
+              <button class="button secondary" data-screen="altbase"><i data-lucide="pickaxe"></i><span>Altbase Coin</span></button>
               <button class="button primary" id="quick-start-dashboard"><i data-lucide="play"></i><span>Start mining</span></button>
               <details class="advanced-menu" id="mining-advanced-menu">
                 <summary class="icon-button" data-tooltip="Advanced mining tools" aria-label="Advanced mining tools"><i data-lucide="sliders-horizontal"></i></summary>
@@ -97,6 +61,13 @@
 
           <section class="panel active-jobs compact-jobs">
             <div class="section-header"><div><h2>Activity</h2><p>Running and saved miners</p></div></div>
+            <article class="job-row running" id="altbase-active-job" hidden>
+              <div class="job-coin"><img src="assets/logo.png" alt="" /><span><strong>Altbase Coin</strong><small>ALTB · SHA-256d</small></span></div>
+              <div class="job-summary"><span>CPU</span><strong id="altbase-job-threads"></strong></div>
+              <div class="job-summary"><span id="altbase-job-shares"></span><strong id="altbase-job-hashrate"></strong></div>
+              <div class="job-runtime"><strong id="altbase-job-status"></strong></div>
+              <div class="job-actions"><button class="icon-button danger-soft" id="altbase-job-stop" type="button" aria-label="Stop CPU mining"><i data-lucide="square"></i></button></div>
+            </article>
             <div class="empty-state"><strong>No mining jobs yet</strong><small>Press Start mining. The wallet fills in the technical settings automatically.</small></div>
           </section>
 
@@ -105,6 +76,57 @@
             <pre id="mining-mini-console">Start a miner to see its latest output.</pre>
           </section>
 
+        </section>
+
+        <section class="screen" data-view="altbase">
+          <div class="page-title title-actions">
+            <div><button class="back-button" data-screen="dashboard"><i data-lucide="arrow-left"></i><span>Mining</span></button><h1>Altbase Coin</h1><p>ALTB · SHA-256d</p></div>
+            <button class="button secondary mining-updates-trigger" type="button" data-review-module-update title="Mining updates">
+              <span data-update-trigger-label>Updates</span><span class="mining-update-arrow" aria-hidden="true" hidden><i data-lucide="arrow-down"></i></span>
+            </button>
+          </div>
+          <section class="panel altbase-mining-controls">
+            <div class="segmented" role="group" aria-label="Mining hardware">
+              <button class="active" type="button" data-altbase-mode="cpu" aria-pressed="true"><i data-lucide="cpu"></i> CPU</button>
+              <button type="button" data-altbase-mode="gpu" aria-pressed="false"><i data-lucide="monitor-cog"></i> GPU</button>
+            </div>
+            <div class="info-banner" role="status" id="altbase-mining-status"></div>
+            <div class="field">
+              <span id="altbase-address-label">Reward address</span>
+              <div class="wallet-identity-display"><code id="altbase-address">—</code></div>
+            </div>
+            <label class="range-field" id="altbase-cpu-threads-field">
+              <span><b id="altbase-cpu-threads-label">CPU threads</b><output id="altbase-cpu-threads-output" for="altbase-cpu-threads"></output></span>
+              <input id="altbase-cpu-threads" type="range" min="1" max="1" value="1" disabled />
+            </label>
+            <p id="altbase-mining-metrics"></p>
+            <p role="alert" id="altbase-mining-error" hidden></p>
+            <div class="button-row">
+              <button class="button primary" type="button" id="altbase-cpu-start" disabled>Start CPU mining</button>
+              <button class="button secondary" type="button" id="altbase-cpu-stop" hidden>Stop CPU mining</button>
+              <button class="button primary" type="button" id="altbase-gpu-start" aria-describedby="altbase-mining-status" hidden disabled>Start GPU mining</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="screen" data-view="updates">
+          <div class="page-title title-actions">
+            <div><button class="back-button" type="button" id="close-mining-updates"><i data-lucide="arrow-left"></i><span>Back</span></button><h1>Mining updates</h1></div>
+            <button class="button secondary" type="button" id="refresh-module"><i data-lucide="refresh-cw"></i><span>Check for updates</span></button>
+          </div>
+          <section class="panel mining-update-panel">
+            <div class="mining-update-row" id="module-update-notice">
+              <div><h2>Mining module</h2><p id="installed-module-version">Installed —</p><p id="module-update-detail" role="status">Checking for updates…</p></div>
+              <button class="button primary small" id="install-module-update" type="button" hidden><i data-lucide="download"></i><span>Update</span></button>
+            </div>
+          </section>
+          <section class="panel mining-update-panel">
+            <div class="section-header"><div><h2>Installed miners</h2><p>Saved jobs keep their selected miner versions.</p></div></div>
+            <div id="miner-update-rows"></div>
+          </section>
+          <div class="install-progress" id="module-update-progress" hidden role="status"><div><span></span><strong></strong></div><progress max="100"></progress></div>
+          <button class="button secondary small" type="button" data-cancel-update hidden>Cancel download</button>
+          <p class="negative" id="mining-update-error" role="alert" hidden></p>
         </section>
 
         <section class="screen" data-view="job">
@@ -329,8 +351,7 @@
         </section>
 
         <section class="screen" data-view="miners">
-          <div class="page-title title-actions"><div><button class="back-button" data-screen="dashboard"><i data-lucide="arrow-left"></i><span>Mining</span></button><h1>Miner software</h1><p>Installed packages and direct upstream releases</p></div><button class="icon-button" id="refresh-miners" data-tooltip="Check miner updates" aria-label="Check miner updates"><i data-lucide="refresh-cw"></i></button></div>
-          <div class="inline-note" id="miner-update-notice" hidden><i data-lucide="bell-ring"></i><span>No upstream updates detected.</span></div>
+          <div class="page-title title-actions"><div><button class="back-button" data-screen="dashboard"><i data-lucide="arrow-left"></i><span>Mining</span></button><h1>Miner software</h1></div><button class="button secondary" type="button" data-review-module-update>Updates</button></div>
           <section class="panel">
             <div class="section-header"><div><h2>Installed miners</h2><p id="installed-miner-count">No packages installed</p></div></div>
             <div class="data-table miner-table" id="installed-miners">
@@ -370,13 +391,7 @@
             <section class="panel settings-card">
               <div class="section-header"><div><h2>Module status</h2><p>Installed and ready</p></div><span class="status-pill ready"><i data-lucide="circle-check"></i> Active</span></div>
               <div class="module-info"><div><span>Installed version</span><strong>0.1.6</strong></div><div><span>Catalog version</span><strong>2026.07.16.7</strong></div><div><span>Publisher</span><strong>Altbase</strong></div><div><span>Integrity status</span><strong>Not checked</strong></div></div>
-              <div class="module-update-banner" id="module-update-notice" hidden>
-                <i data-lucide="bell-ring"></i>
-                <span>Checking the module release channel...</span>
-                <button class="button primary small" id="install-module-update" hidden><i data-lucide="download"></i><span>Update</span></button>
-              </div>
-              <div class="button-row"><button class="button secondary" id="refresh-module"><i data-lucide="refresh-cw"></i><span>Check for updates</span></button><button class="button secondary" id="verify-module"><i data-lucide="file-check"></i><span>Verify module files</span></button></div>
-              <div class="install-progress" id="module-update-progress" hidden><div><span>Downloading module...</span><strong>0%</strong></div><progress value="0" max="100"></progress></div>
+              <div class="button-row"><button class="button secondary" type="button" data-review-module-update>Updates</button><button class="button secondary" id="verify-module"><i data-lucide="file-check"></i><span>Verify module files</span></button></div>
             </section>
             <section class="panel settings-card">
               <h2>Storage</h2><p>Module data is isolated from wallet and seed storage.</p>
@@ -424,7 +439,7 @@
 
       <div class="quick-start-content">
         <div class="module-update-banner" data-module-update-summary role="status" hidden>
-          <i data-lucide="bell-ring"></i><span></span>
+          <i data-lucide="arrow-down-circle"></i><span></span>
           <button class="button primary small" type="button" data-review-module-update>Open updates</button>
         </div>
         <div class="minimal-setup-grid">

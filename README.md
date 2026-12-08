@@ -46,32 +46,24 @@ views over the same normalized config.
 - Custom pools are stored atomically in the module data directory and remain
   separate from wallet seed and transaction storage.
 
-The Mining module has its own signed GitHub release channel and can advance
+The Mining module has its own GitHub release channel and can advance
 independently while the host wallet remains on the same release. Version
-`0.1.13` adds GrandPool defaults, Xelis/Nexa GPU configurations and external ASIC setup, while retaining warm runtime updates. It remains
-compatible with the existing Altbase Wallet module API (including Wallet
-`0.1.8`).
+`0.1.19` adds a CPU thread selector and dashboard activity for Altbase Coin
+using the wallet's version 1 module API.
 
 ## Release contract
 
 - Repository: `AltbaseWallet/module-mining`
-- Stable tag for this release: `v0.1.13`
-- Automatic-update archive: `altbase-mining-module-0.1.13.tar.gz`
-- Windows x64: `altbase-mining-module-0.1.13-windows-x64.tar.gz`
-- Linux x64: `altbase-mining-module-0.1.13-linux-x64.tar.gz`
-- macOS Intel: `altbase-mining-module-0.1.13-macos-x64.tar.gz`
-- macOS Apple Silicon: `altbase-mining-module-0.1.13-macos-arm64.tar.gz`
-- Signed manifest: `altbase-mining-module-0.1.13.manifest.json`
-- Signature: Ed25519 with the Altbase Mining release key embedded in the wallet
-- Package format: signed OS-neutral module code published under explicit
-  platform names; miner executables are selected and downloaded separately for
-  the active host platform
+- Stable tag: `v0.1.19`
+- Automatic-update archive: `altbase-mining-module-0.1.19.tar.gz`
+- Manifest: `altbase-mining-module-0.1.19.manifest.json`
+- Windows, Linux, and macOS use the same module archive. The module downloads
+  miner executables separately for the active host platform.
 
-The user starts installation from the wallet. The wallet reads the latest
-stable GitHub release, validates the signed manifest, downloads the exact
-versioned archive, verifies every packaged module file, and installs it into
-the per-user data directory. The private signing key remains outside every
-source repository and release asset.
+The user starts installation or an update from the wallet. The wallet checks
+the latest stable GitHub release, downloads the versioned archive, checks the
+manifest and each file's hash, and installs the module into the per-user data
+directory. A package signature is optional.
 
 ## Desktop platform matrix
 
@@ -93,21 +85,20 @@ macOS arm64 release there. A miner without a matching package remains
 unavailable instead of silently falling back to an Intel executable that
 requires Rosetta.
 
-Build and test from the wallet repository root:
+Build and test on Linux from the wallet repository root.
 
-```powershell
-node_modules\.bin\tsc.cmd -p modules\mining\tsconfig.json
-node --test modules\mining\dist\tests\*.test.js
+```bash
+npm run test:mining
 ```
 
-Create the signed GitHub release assets from any supported development host:
+Package the built module on Linux.
 
 ```bash
 npm run release:mining
 ```
 
-The command writes the signed manifest, the backward-compatible automatic-update
-archive, and four platform-labelled archives to `release/mining-module/`.
+The command writes the manifest, module archive, and SHA-256 checksums to
+`artifacts/mining-0.1.19/`.
 
 The frontend vendors Lucide `0.468.0` locally under `frontend/vendor` so an
 installed module never executes UI code from a CDN. The upstream ISC license is
@@ -142,6 +133,5 @@ existing wallet hosts. The native log's `Submitting block` line is not an
 acceptance acknowledgement; acceptance counters are shown as unavailable.
 Use the node or explorer to verify submitted blocks and matured rewards.
 
-A regular signed module manifest is provided for existing wallet compatibility.
-Users do not create or install signing certificates. Individual miner packages
-continue using the standard upstream download and local integrity-record flow.
+Individual miner packages use their configured upstream downloads and a local
+integrity record.

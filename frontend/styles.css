@@ -1551,6 +1551,80 @@ pre {
   padding: 18px;
 }
 
+.mining-install-card,
+.mining-update-panel {
+  max-width: 760px;
+}
+
+.mining-install-card p,
+.mining-update-row p,
+.mining-update-empty {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.mining-install-card .button-row,
+.mining-update-panel + .mining-update-panel {
+  margin-top: 16px;
+}
+
+.mining-update-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.mining-update-row + .mining-update-row {
+  border-top: 1px solid var(--border);
+}
+
+.mining-update-row h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.mining-update-arrow {
+  display: inline-grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--amber);
+  color: #242025;
+}
+
+.mining-update-arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mining-updates-trigger.has-updates {
+  border-color: var(--amber);
+}
+
+[data-view="updates"] [data-cancel-update] {
+  margin-top: 12px;
+}
+
+.altbase-mining-controls {
+  display: grid;
+  gap: 12px;
+  max-width: 680px;
+}
+
+.altbase-mining-controls .segmented {
+  justify-self: start;
+}
+
+.altbase-mining-controls .info-banner {
+  margin-top: 0;
+}
+
 .button,
 .icon-button {
   position: relative;

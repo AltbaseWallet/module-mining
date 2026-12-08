@@ -15,13 +15,16 @@
     installedMiners: [],
     moduleUpdate: null,
     minerUpdates: [],
+    minerUpdateError: '',
+    updateTask: null,
+    updatesReturnTo: 'dashboard',
     poolFailures: {},
     miningIdentity: null,
     hardware: null,
     hardwareMode: 'gpu',
     jobFilter: 'all',
     userSelectedCoinId: null,
-    context: { coins: [], selectedCoinId: launchCoinId, entryMode: launchEntryMode, theme: 'dark' },
+    context: { coins: [], selectedCoinId: launchCoinId, entryMode: launchEntryMode, theme: 'dark', language: 'en' },
     editingJobId: null,
     rawDirty: false,
     currentStep: 1,
@@ -485,9 +488,247 @@
     notifyParent('screen', { screen: target })
     if (target === 'logs') void refreshLogs()
     if (target === 'dashboard') void refreshMiniConsole()
+    if (target === 'altbase' || target === 'dashboard') void refreshAltbaseMining()
     renderModuleUpdate()
     void refreshModuleUpdateIfDue()
   }
+
+  const altbaseMiningLabels = {
+    en: {
+      altbasePoolPaused: 'The Altbase pool is paused.',
+      altbasePoolUnavailable: 'The Altbase SHA-256 pool is unavailable.',
+      altbasePoolReady: 'The Altbase SHA-256 pool is ready.',
+      altbaseCpuRunning: 'Mining on CPU.',
+      cpuThreads: 'CPU threads',
+      altbaseCpuWaiting: 'Waiting for work from the Altbase pool…',
+      altbasePayoutAddress: 'Reward address',
+      altbaseAcceptedShares: 'Accepted shares: {count}',
+      startCpuMining: 'Start CPU mining',
+      stopCpuMining: 'Stop CPU mining',
+      startGpuMining: "Start GPU mining",
+      gpuUnavailable: "No compatible ALTB SHA-256d GPU miner is available in this module.",
+    },
+    de: {
+      altbasePoolPaused: 'Der Altbase-Pool ist pausiert.',
+      altbasePoolUnavailable: 'Der Altbase-SHA-256-Pool ist nicht verfügbar.',
+      altbasePoolReady: 'Der Altbase-SHA-256-Pool ist bereit.',
+      altbaseCpuRunning: 'Mining auf der CPU.',
+      cpuThreads: 'CPU-Threads',
+      altbaseCpuWaiting: 'Warte auf Arbeit vom Altbase-Pool…',
+      altbasePayoutAddress: 'Auszahlungsadresse',
+      altbaseAcceptedShares: 'Akzeptierte Shares: {count}',
+      startCpuMining: 'CPU-Mining starten',
+      stopCpuMining: 'CPU-Mining stoppen',
+      startGpuMining: "GPU-Mining starten",
+      gpuUnavailable: "Dieses Modul enthält keinen kompatiblen ALTB-SHA-256d-GPU-Miner.",
+    },
+    fr: {
+      altbasePoolPaused: 'Le pool Altbase est en pause.',
+      altbasePoolUnavailable: 'Le pool SHA-256 Altbase est indisponible.',
+      altbasePoolReady: 'Le pool SHA-256 Altbase est prêt.',
+      altbaseCpuRunning: 'Minage sur le processeur.',
+      cpuThreads: 'Threads du processeur',
+      altbaseCpuWaiting: 'En attente de travail du pool Altbase…',
+      altbasePayoutAddress: 'Adresse de récompense',
+      altbaseAcceptedShares: 'Parts acceptées : {count}',
+      startCpuMining: 'Démarrer le minage CPU',
+      stopCpuMining: 'Arrêter le minage CPU',
+      startGpuMining: "Démarrer le minage GPU",
+      gpuUnavailable: "Ce module ne contient aucun mineur GPU ALTB SHA-256d compatible.",
+    },
+    zh: {
+      altbasePoolPaused: 'Altbase 矿池已暂停。',
+      altbasePoolUnavailable: 'Altbase SHA-256 矿池暂不可用。',
+      altbasePoolReady: 'Altbase SHA-256 矿池已就绪。',
+      altbaseCpuRunning: '正在使用 CPU 挖矿。',
+      cpuThreads: 'CPU 线程',
+      altbaseCpuWaiting: '正在等待 Altbase 矿池分配任务…',
+      altbasePayoutAddress: '奖励地址',
+      altbaseAcceptedShares: '已接受份额：{count}',
+      startCpuMining: '开始 CPU 挖矿',
+      stopCpuMining: '停止 CPU 挖矿',
+      startGpuMining: "开始 GPU 挖矿",
+      gpuUnavailable: "此模块没有兼容 ALTB SHA-256d 的 GPU 矿工。",
+    },
+    ja: {
+      altbasePoolPaused: 'Altbase プールは一時停止中です。',
+      altbasePoolUnavailable: 'Altbase SHA-256 プールを利用できません。',
+      altbasePoolReady: 'Altbase SHA-256 プールは接続可能です。',
+      altbaseCpuRunning: 'CPU でマイニング中です。',
+      cpuThreads: 'CPU スレッド',
+      altbaseCpuWaiting: 'Altbase プールのジョブを待っています…',
+      altbasePayoutAddress: '報酬アドレス',
+      altbaseAcceptedShares: '承認済みシェア：{count}',
+      startCpuMining: 'CPU マイニングを開始',
+      stopCpuMining: 'CPU マイニングを停止',
+      startGpuMining: "GPU マイニングを開始",
+      gpuUnavailable: "このモジュールには ALTB SHA-256d 対応の GPU マイナーがありません。",
+    },
+    ru: {
+      altbasePoolPaused: 'Пул Altbase на паузе.',
+      altbasePoolUnavailable: 'Пул Altbase SHA-256 недоступен.',
+      altbasePoolReady: 'Пул Altbase SHA-256 готов.',
+      altbaseCpuRunning: 'Майнинг на CPU.',
+      cpuThreads: 'Потоки CPU',
+      altbaseCpuWaiting: 'Ждём задание от пула Altbase…',
+      altbasePayoutAddress: 'Адрес для наград',
+      altbaseAcceptedShares: 'Принято шар: {count}',
+      startCpuMining: 'Запустить CPU-майнинг',
+      stopCpuMining: 'Остановить CPU-майнинг',
+      startGpuMining: "Запустить GPU-майнинг",
+      gpuUnavailable: "В модуле пока нет совместимого GPU-майнера ALTB SHA-256d.",
+    },
+    uk: {
+      altbasePoolPaused: 'Пул Altbase призупинено.',
+      altbasePoolUnavailable: 'Пул Altbase SHA-256 недоступний.',
+      altbasePoolReady: 'Пул Altbase SHA-256 готовий.',
+      altbaseCpuRunning: 'Майнінг на CPU.',
+      cpuThreads: 'Потоки CPU',
+      altbaseCpuWaiting: 'Очікуємо завдання від пулу Altbase…',
+      altbasePayoutAddress: 'Адреса для винагород',
+      altbaseAcceptedShares: 'Прийнято часток: {count}',
+      startCpuMining: 'Запустити CPU-майнінг',
+      stopCpuMining: 'Зупинити CPU-майнінг',
+      startGpuMining: "Запустити GPU-майнінг",
+      gpuUnavailable: "У модулі поки немає сумісного GPU-майнера ALTB SHA-256d.",
+    },
+  }
+
+  const altbaseMining = { mode: 'cpu', cpuThreads: 1, address: '', state: null, reading: false, busy: false, revision: 0, error: '', statusError: '' }
+  const altbaseActive = () => ['connecting', 'waiting', 'mining'].includes(altbaseMining.state?.phase)
+  const altbaseLabels = () => Object.hasOwn(altbaseMiningLabels, state.context.language)
+    ? altbaseMiningLabels[state.context.language] : altbaseMiningLabels.en
+  const altbasePhaseLabel = miner => miner?.phase === 'mining' ? altbaseLabels().altbaseCpuRunning : altbaseLabels().altbaseCpuWaiting
+  const altbaseShareLabel = miner => altbaseLabels().altbaseAcceptedShares.replace('{count}', String(miner?.accepted ?? 0))
+
+  function renderAltbaseMining() {
+    const labels = altbaseLabels()
+    const { state: miner, address, mode, busy, error } = altbaseMining
+    const gpu = mode === 'gpu'
+    const running = altbaseActive()
+    const status = gpu ? labels.gpuUnavailable
+      : running ? altbasePhaseLabel(miner)
+      : miner?.poolStatus === 'paused' ? labels.altbasePoolPaused
+      : miner?.poolStatus === 'ready' ? labels.altbasePoolReady
+      : miner ? labels.altbasePoolUnavailable : '…'
+    q('#altbase-mining-status').textContent = status
+    q('#altbase-address-label').textContent = labels.altbasePayoutAddress
+    q('#altbase-address').textContent = address || '—'
+    const threadInput = q('#altbase-cpu-threads')
+    const threadLimit = miner?.maxCpuThreads || 1
+    altbaseMining.cpuThreads = Math.min(threadLimit, altbaseMining.cpuThreads)
+    const threads = running ? miner.cpuThreads || 1 : altbaseMining.cpuThreads
+    threadInput.max = String(Math.max(threadLimit, threads))
+    threadInput.value = String(threads)
+    threadInput.disabled = running || busy || !miner?.maxCpuThreads
+    q('#altbase-cpu-threads-field').hidden = gpu
+    q('#altbase-cpu-threads-label').textContent = labels.cpuThreads
+    q('#altbase-cpu-threads-output').textContent = `${threads} / ${threadInput.max}`
+    const metrics = q('#altbase-mining-metrics')
+    metrics.hidden = gpu
+    metrics.textContent = `${formatHashrate(miner?.hashrate ?? 0)} · ${altbaseShareLabel(miner)}`
+    const failure = q('#altbase-mining-error')
+    failure.textContent = error || altbaseMining.statusError || miner?.error || ''
+    failure.hidden = gpu || !failure.textContent
+    const start = q('#altbase-cpu-start')
+    start.textContent = labels.startCpuMining
+    start.hidden = gpu || running
+    start.disabled = busy || !address || miner?.poolStatus !== 'ready'
+    const stop = q('#altbase-cpu-stop')
+    stop.textContent = labels.stopCpuMining
+    stop.hidden = !running
+    stop.disabled = busy
+    const startGpu = q('#altbase-gpu-start')
+    startGpu.textContent = labels.startGpuMining
+    startGpu.hidden = !gpu
+    qa('[data-altbase-mode]').forEach(button => {
+      const selected = button.dataset.altbaseMode === mode
+      button.classList.toggle('active', selected)
+      button.setAttribute('aria-pressed', String(selected))
+    })
+  }
+
+  function renderAltbaseActivity() {
+    const row = q('#altbase-active-job')
+    const wasVisible = !row.hidden
+    const miner = altbaseMining.state
+    const active = altbaseActive()
+    row.hidden = !active || state.jobFilter === 'stopped'
+    if (!row.hidden) {
+      const labels = altbaseLabels()
+      q('#altbase-job-threads').textContent = `${labels.cpuThreads} · ${miner.cpuThreads || 1}`
+      q('#altbase-job-shares').textContent = altbaseShareLabel(miner)
+      q('#altbase-job-hashrate').textContent = formatHashrate(miner.hashrate)
+      q('#altbase-job-status').textContent = altbasePhaseLabel(miner)
+      q('#altbase-job-stop').setAttribute('aria-label', labels.stopCpuMining)
+      q('#altbase-job-stop').disabled = altbaseMining.busy
+    }
+    const empty = q('.active-jobs .empty-state')
+    if (empty) empty.hidden = !row.hidden
+    renderJobMetrics()
+    if (active || wasVisible) scheduleMiniConsoleRefresh()
+  }
+
+  async function refreshAltbaseMining() {
+    if (!hostReady || !state.status?.installed || altbaseMining.reading || altbaseMining.busy) return
+    const revision = altbaseMining.revision
+    altbaseMining.reading = true
+    try {
+      const [miner, identity] = await Promise.all([
+        request('altbaseCpu', { action: 'status' }),
+        !altbaseMining.address && q('[data-view="altbase"]').classList.contains('active')
+          ? request('getMiningIdentity', { coinId: 'altbase', algorithm: 'sha256d' }).catch(() => null) : null,
+      ])
+      if (revision === altbaseMining.revision) {
+        altbaseMining.state = miner
+        altbaseMining.address = identity?.value || altbaseMining.address
+        altbaseMining.statusError = ''
+      }
+    } catch (error) {
+      if (revision === altbaseMining.revision) altbaseMining.statusError = error.message
+    } finally {
+      altbaseMining.reading = false
+      renderAltbaseMining()
+      renderAltbaseActivity()
+    }
+  }
+
+  async function controlAltbaseCpu(action) {
+    if (altbaseMining.busy) return
+    altbaseMining.revision++
+    altbaseMining.busy = true
+    altbaseMining.error = ''
+    renderAltbaseMining()
+    renderAltbaseActivity()
+    try {
+      // The wallet host relays this argument unchanged to the installed module.
+      const { state: miner, address, cpuThreads } = altbaseMining
+      const params = action === 'start' ? { action, address: miner?.maxCpuThreads ? { address, cpuThreads } : address } : { action }
+      altbaseMining.state = await request('altbaseCpu', params)
+    } catch (error) {
+      altbaseMining.error = error.message
+      if (q('[data-view="dashboard"]').classList.contains('active')) showError(error)
+    } finally {
+      altbaseMining.busy = false
+      renderAltbaseMining()
+      renderAltbaseActivity()
+    }
+  }
+
+  qa('[data-altbase-mode]').forEach(button => button.addEventListener('click', () => {
+    altbaseMining.mode = button.dataset.altbaseMode
+    renderAltbaseMining()
+  }))
+  q('#altbase-cpu-threads').addEventListener('input', event => {
+    altbaseMining.cpuThreads = Number(event.currentTarget.value)
+    renderAltbaseMining()
+  })
+  q('#altbase-cpu-start').addEventListener('click', () => void controlAltbaseCpu('start'))
+  q('#altbase-cpu-stop').addEventListener('click', () => void controlAltbaseCpu('stop'))
+  q('#altbase-job-stop').addEventListener('click', () => void controlAltbaseCpu('stop'))
+  window.setInterval(() => {
+    if (q('.screen.active')?.matches('[data-view="altbase"], [data-view="dashboard"]')) void refreshAltbaseMining()
+  }, 2500)
 
   qa('[data-screen]').forEach((button) => button.addEventListener('click', () => setScreen(button.dataset.screen)))
 
@@ -1285,8 +1526,11 @@
     container.hidden = false
     const percent = total > 0 ? Math.max(0, Math.min(100, Math.round((received / total) * 100))) : 0
     if (q('span', container)) q('span', container).textContent = text
-    if (q('strong', container)) q('strong', container).textContent = `${percent}%`
-    if (q('progress', container)) q('progress', container).value = percent
+    const bytes = received > 0 ? `${(received / 1024 ** 2).toFixed(1)} MB` : ''
+    if (q('strong', container)) q('strong', container).textContent = total > 0 ? `${percent}%` : bytes
+    const bar = q('progress', container)
+    if (bar && total > 0) bar.value = percent
+    else bar?.removeAttribute('value')
   }
 
   const clearProgress = (selector) => {
@@ -1371,11 +1615,10 @@
     if (button) button.disabled = !checked('#review-confirm-config') || !checked('#review-confirm-risk')
   }
 
-  const renderJobs = () => {
-    const section = q('.active-jobs')
-    if (!section) return
-    qa('.job-row, .empty-state', section).forEach((entry) => entry.remove())
-    const activeCount = state.jobs.filter((job) => job.runtimeState === 'running').length
+  function renderJobMetrics() {
+    const activeJobs = state.jobs.filter(job => job.runtimeState === 'running')
+    const altbaseRunning = altbaseActive()
+    const activeCount = activeJobs.length + Number(altbaseRunning)
     const navCount = q('.nav-running')
     if (navCount) { navCount.textContent = String(activeCount); navCount.hidden = activeCount === 0 }
     const metric = q('#active-job-metric')
@@ -1384,9 +1627,8 @@
       q('small', metric).textContent = activeCount ? `${activeCount} managed process${activeCount === 1 ? '' : 'es'}` : 'No managed processes'
     }
     const metrics = qa('.metrics-grid .metric')
-    const activeMetrics = state.jobs
-      .filter((job) => job.runtimeState === 'running' && job.runtimeMetrics)
-      .map((job) => job.runtimeMetrics)
+    const activeMetrics = activeJobs.map(job => job.runtimeMetrics).filter(Boolean)
+    if (altbaseRunning && altbaseMining.state.hashrate > 0) activeMetrics.push({ hashrateHps: altbaseMining.state.hashrate, hashrateUnit: 'h/s' })
     const rateGroups = new Map()
     for (const entry of activeMetrics) {
       const rate = Number(entry.hashrateHps) || 0
@@ -1414,6 +1656,13 @@
       q('small', metrics[3]).textContent = hottest > 0 ? 'Parsed from managed miner output' : 'Not reported by miner'
     }
     if (metrics[4]) { q('strong', metrics[4]).textContent = '--'; q('small', metrics[4]).textContent = 'Pool estimate unavailable' }
+  }
+
+  const renderJobs = () => {
+    const section = q('.active-jobs')
+    if (!section) return
+    qa('.job-row:not(#altbase-active-job), .empty-state', section).forEach(entry => entry.remove())
+    renderAltbaseActivity()
     qa('.share-chart span').forEach((bar) => { bar.style.height = '0%' })
     const visibleJobs = state.jobs.filter((job) => {
       const managed = ['running', 'connecting', 'paused', 'restarting'].includes(job.runtimeState)
@@ -1424,7 +1673,7 @@
       const help = state.jobFilter === 'all'
         ? 'Create a job to choose a coin, managed miner and pool.'
         : 'Change the filter to view other mining jobs.'
-      section.insertAdjacentHTML('beforeend', `<div class="empty-state"><strong>${escapeHtml(label)}</strong><small>${escapeHtml(help)}</small></div>`)
+      section.insertAdjacentHTML('beforeend', `<div class="empty-state" ${q('#altbase-active-job').hidden ? '' : 'hidden'}><strong>${escapeHtml(label)}</strong><small>${escapeHtml(help)}</small></div>`)
       return
     }
     for (const job of visibleJobs) {
@@ -1514,18 +1763,6 @@
     if (q('#installed-miner-count')) q('#installed-miner-count').textContent = state.installedMiners.length === 0
       ? 'No packages installed'
       : `${verifiedCount} installed${invalidCount ? `, ${invalidCount} requires reinstall` : ''}`
-    const pendingUpdates = state.minerUpdates.filter((update) => update.updateAvailable === true
-      && update.latestVersion
-      && !state.installedMiners.some((entry) => entry.id === update.id && entry.version === update.latestVersion && entry.state === 'verified'))
-    const notice = q('#miner-update-notice')
-    if (notice) {
-      notice.hidden = state.minerUpdates.length === 0
-      const label = q('span', notice)
-      if (label) label.textContent = pendingUpdates.length > 0
-        ? `${pendingUpdates.length} miner update${pendingUpdates.length === 1 ? '' : 's'} available directly from upstream repositories.`
-        : `Upstream check complete. ${state.minerUpdates.filter((entry) => !entry.error).length} repositories are up to date.`
-      notice.classList.toggle('warning', pendingUpdates.length > 0)
-    }
     const catalog = q('#catalog-miners')
     if (catalog) catalog.innerHTML = (state.catalog?.miners || []).map((miner) => {
       const release = effectiveReleases(miner).find((entry) => entry.artifacts.some((artifact) => artifact.platform === state.status?.platform))
@@ -2038,6 +2275,10 @@
   }
 
   const openQuickStartForCoin = async (coinId) => {
+    if (coinId === 'altbase') {
+      setScreen('altbase')
+      return
+    }
     const pool = quickPoolsForCoin(coinId)[0] || allPools().find((entry) => entry.coinId === coinId && entry.endpoints?.length)
     if (!pool) { setScreen('pools'); renderPools(); return }
     if (localModesForPool(pool).length === 0) { setScreen('pools'); renderPools() }
@@ -2308,49 +2549,98 @@
     renderModuleUpdate()
   }
 
-  const renderModuleUpdate = () => {
+  function moduleOffer({ bundledOnly = false } = {}) {
     const update = state.moduleUpdate
-    const remoteAvailable = Boolean(update?.latestVersion) && (update?.updateAvailable === true || update?.installable === true)
-    const bundledAvailable = state.status?.updateAvailable === true
-    const latestAvailable = remoteAvailable || bundledAvailable
-    const installVersion = remoteAvailable ? update.latestVersion : state.status?.bundledVersion
-    if (q('#install-module-version')) q('#install-module-version').textContent = installVersion || 'Unavailable'
-    if (q('#install-module-source')) q('#install-module-source').textContent = remoteAvailable
-      ? 'Signed GitHub latest'
-      : bundledAvailable
-        ? 'Signed wallet update'
-        : 'Signed wallet fallback'
-    const installLabel = q('#install-module span')
-    if (installLabel) installLabel.textContent = latestAvailable ? `Install latest ${installVersion}` : 'Install module'
-    const notice = q('#module-update-notice')
-    const updateButton = q('#install-module-update')
-    qa('[data-module-update-summary]').forEach((summary) => {
-      summary.hidden = !state.status?.installed || (!latestAvailable && !update?.error)
-        || (summary.classList.contains('module-update-summary') && q('[data-view="settings"]')?.classList.contains('active'))
-      summary.classList.toggle('warning', true)
-      q('span', summary).textContent = latestAvailable
-        ? `Mining module ${installVersion} is available (installed: ${state.status?.installedVersion || update?.currentVersion}).`
-        : `Mining update check failed: ${update?.error || 'No result'}. Update availability is unknown.`
-      q('button', summary).textContent = latestAvailable ? `Review update ${installVersion}` : 'Open updates'
+    const bundled = (!state.status?.installed || state.status.updateAvailable) && state.status?.bundledVersion
+    const remote = !update?.error && update?.latestVersion && (state.status?.installed ? update.updateAvailable : update.installable)
+    if (!bundledOnly && remote && (!bundled || update.preferredSource !== 'bundled')) {
+      return { version: update.latestVersion, source: 'GitHub', method: 'installModuleUpdate' }
+    }
+    return bundled ? { version: bundled, source: 'wallet copy', method: 'install' } : null
+  }
+
+  function compareMinerVersions(left, right) {
+    const [leftCore, leftSuffix = ''] = String(left).split(/-(.*)/s)
+    const [rightCore, rightSuffix = ''] = String(right).split(/-(.*)/s)
+    const a = leftCore.split('.').map(Number)
+    const b = rightCore.split('.').map(Number)
+    for (let i = 0; i < 3; i++) {
+      if (a[i] !== b[i]) return a[i] > b[i] ? 1 : -1
+    }
+    if (!leftSuffix || !rightSuffix) return Number(!leftSuffix) - Number(!rightSuffix)
+    return leftSuffix.localeCompare(rightSuffix, 'en', { numeric: true })
+  }
+
+  function installedMinerUpdates() {
+    const installed = new Map()
+    for (const miner of state.installedMiners) {
+      const current = installed.get(miner.id)
+      if (!current || (miner.state !== current.state ? miner.state === 'verified'
+        : compareMinerVersions(miner.version, current.version) > 0)) installed.set(miner.id, miner)
+    }
+    return Array.from(installed.values()).map(current => {
+      const miner = state.catalog?.miners.find(entry => entry.id === current.id)
+      const releases = effectiveReleases(miner).filter(release => release.artifacts.some(artifact => artifact.platform === state.status?.platform))
+      const latest = releases.reduce((best, release) => !best || compareMinerVersions(release.version, best.version) > 0 ? release : best, null)
+      const available = latest && (compareMinerVersions(latest.version, current.version) > 0
+        || (current.state !== 'verified' && latest.version === current.version))
+      const offer = available ? { id: current.id, version: latest.version, method: latest.upstream ? 'installMinerUpdate' : 'installMiner' } : null
+      const upstream = updateForMiner(current.id)
+      const status = offer ? `${latest.version} available · ${latest.upstream ? 'Publisher' : 'Wallet catalog'}`
+        : current.state !== 'verified' ? 'Local package needs a reinstall'
+        : upstream?.error || state.minerUpdateError ? `Check failed: ${upstream?.error || state.minerUpdateError}`
+        : !miner ? 'No catalog entry on this platform'
+        : !upstream ? 'Checking for updates…' : 'Up to date'
+      return { current, offer, status, name: current.displayName || miner?.displayName || current.id }
     })
-    if (!notice) return
-    notice.hidden = false
-    notice.classList.toggle('warning', latestAvailable || Boolean(update?.error))
-    const label = q('span', notice)
-    if (label) {
-      label.textContent = latestAvailable
-        ? `Mining module ${installVersion} is available. It is compatible with wallet API ${state.status?.walletApiVersion || '1.x'}.`
-        : update?.error
-          ? `The release channel could not be checked: ${update.error}. The currently verified module remains active.`
-          : !update
-            ? 'Checking for Mining module updates...'
-            : `Mining module ${update?.currentVersion || state.status?.installedVersion || state.status?.bundledVersion || ''} is up to date.`
-    }
-    if (updateButton) {
-      updateButton.hidden = !latestAvailable
-      const buttonLabel = q('span', updateButton)
-      if (buttonLabel) buttonLabel.textContent = latestAvailable ? `Update to ${installVersion}` : 'Update'
-    }
+  }
+
+  const renderModuleUpdate = () => {
+    const status = state.status
+    const update = state.moduleUpdate
+    const offer = moduleOffer()
+    const miners = installedMinerUpdates()
+    const busy = Boolean(state.updateTask)
+    const runningJobs = status?.runningJobs?.length > 0
+    const availableCount = Number(Boolean(status?.installed && offer)) + miners.filter(row => row.offer).length
+    const installButton = q('#install-module')
+    q('span', installButton).textContent = offer ? `Install ${offer.version}` : 'Install'
+    installButton.disabled = !offer || busy
+    const useBundled = q('#install-bundled-module')
+    useBundled.hidden = offer?.method !== 'installModuleUpdate' || !status?.bundledVersion
+    useBundled.disabled = busy
+    useBundled.textContent = `Use wallet copy ${status?.bundledVersion || ''}`.trim()
+    q('#install-module-detail').textContent = offer ? `${offer.version} · ${offer.source}`
+      : status ? 'No compatible module package available' : 'Checking the module package…'
+
+    const moduleButton = q('#install-module-update')
+    moduleButton.hidden = !offer
+    moduleButton.disabled = busy || runningJobs
+    q('span', moduleButton).textContent = offer ? `Update to ${offer.version}` : 'Update'
+    q('#installed-module-version').textContent = `Installed ${status?.installedVersion || '—'}`
+    q('#module-update-detail').textContent = offer
+      ? `${offer.version} available · ${offer.source}${runningJobs ? ' · Stop active mining jobs to update' : ''}`
+      : update?.error ? `Check failed: ${update.error}` : update ? 'Up to date' : 'Checking for updates…'
+    q('#miner-update-rows').innerHTML = miners.map(({ current, name, offer: minerOffer, status: minerStatus }) =>
+      `<div class="mining-update-row"><div><h3>${escapeHtml(name)}</h3><p>${current.state === 'verified' ? 'Installed' : 'Invalid'} ${escapeHtml(current.version)}</p><p>${escapeHtml(minerStatus)}</p></div>${minerOffer ? `<button class="button primary small" type="button" data-miner-update="${escapeHtml(current.id)}" ${busy ? 'disabled' : ''}>${current.state === 'verified' ? 'Update to' : 'Install'} ${escapeHtml(minerOffer.version)}</button>` : ''}</div>`
+    ).join('') || '<p class="mining-update-empty">No miners installed.</p>'
+
+    qa('.mining-updates-trigger').forEach(button => {
+      const label = availableCount ? `${availableCount} update${availableCount === 1 ? '' : 's'}` : 'Updates'
+      q('[data-update-trigger-label]', button).textContent = label
+      q('.mining-update-arrow', button).hidden = availableCount === 0
+      button.classList.toggle('has-updates', availableCount > 0)
+      button.setAttribute('aria-label', availableCount ? `Mining updates, ${availableCount} available` : 'Mining updates')
+    })
+    qa('[data-module-update-summary]').forEach(summary => {
+      summary.hidden = !status?.installed || (!availableCount && !update?.error)
+      summary.classList.toggle('warning', availableCount > 0)
+      q('span', summary).textContent = availableCount ? `${availableCount} mining update${availableCount === 1 ? '' : 's'} available.`
+        : 'Mining update check failed.'
+    })
+    qa('[data-cancel-update]').forEach(button => {
+      button.hidden = !state.updateTask?.canCancel
+    })
   }
 
   const renderLogSelect = () => {
@@ -2396,14 +2686,15 @@
     const status = q('#mini-console-state')
     if (!output || !label || !status) return
     const job = state.jobs.find((entry) => ['running', 'connecting', 'restarting'].includes(entry.runtimeState))
-    status.classList.toggle('active', Boolean(job))
-    status.textContent = job ? 'Live' : 'Idle'
+    const miner = altbaseActive() ? altbaseMining.state : null
+    const sequence = ++miniConsoleSequence
+    status.classList.toggle('active', Boolean(job || miner))
+    status.textContent = job || miner ? 'Live' : 'Idle'
     if (!job) {
-      label.textContent = 'No active miner'
-      output.textContent = 'Start a miner to see its latest output.'
+      label.textContent = miner ? 'Altbase Coin - CPU' : 'No active miner'
+      output.textContent = miner ? `${altbasePhaseLabel(miner)}\n${formatHashrate(miner.hashrate)} · ${altbaseShareLabel(miner)}` : 'Start a miner to see its latest output.'
       return
     }
-    const sequence = ++miniConsoleSequence
     label.textContent = `${job.name} - ${job.miner?.id || 'miner'}`
     try {
       const lines = await request('logs', { jobId: job.id, limit: 12 })
@@ -2445,12 +2736,24 @@
     }, 750)
   }
 
+  let minerUpdateRequest = null
   async function refreshMinerUpdates(force = false) {
     if (!state.status?.installed) return
-    const result = await request('checkMinerUpdates', { force })
-    state.minerUpdates = Array.isArray(result?.miners) ? result.miners : []
-    renderCoinOptions()
-    renderMiners()
+    if (minerUpdateRequest) return minerUpdateRequest
+    minerUpdateRequest = (async () => {
+      try {
+        const result = await request('checkMinerUpdates', { force })
+        state.minerUpdates = Array.isArray(result?.miners) ? result.miners : []
+        state.minerUpdateError = ''
+      } catch (error) {
+        state.minerUpdates = []
+        state.minerUpdateError = error.message
+      }
+      renderCoinOptions()
+      renderMiners()
+      renderModuleUpdate()
+    })()
+    try { await minerUpdateRequest } finally { minerUpdateRequest = null }
   }
 
   let moduleUpdateRequest = null
@@ -2480,20 +2783,25 @@
     if (!host || !hostReady || !state.status || document.hidden) return
     const retry = Boolean(state.moduleUpdate?.error)
     const interval = retry ? 5 * 60_000 : 15 * 60_000
-    if (Date.now() - lastModuleUpdateAttempt >= interval) await refreshModuleUpdate(retry)
+    if (Date.now() - lastModuleUpdateAttempt >= interval) {
+      await Promise.all([refreshModuleUpdate(retry), refreshMinerUpdates(retry)])
+    }
   }
 
   document.addEventListener('visibilitychange', () => void refreshModuleUpdateIfDue())
   window.addEventListener('focus', () => void refreshModuleUpdateIfDue())
-  qa('[data-review-module-update]').forEach((button) => button.addEventListener('click', () => {
+  qa('[data-review-module-update]').forEach(button => button.addEventListener('click', () => {
     const quickStart = q('#quick-start-dialog')
     if (quickStart?.open) quickStart.close()
-    setScreen('settings')
+    state.updatesReturnTo = q('.screen.active')?.dataset.view || 'dashboard'
+    setScreen('updates')
   }))
+  q('#close-mining-updates')?.addEventListener('click', () => setScreen(state.updatesReturnTo))
 
   async function refreshData() {
     state.status = await request('status')
     if (!state.status.installed) {
+      altbaseMining.state = null
       state.jobs = []
       state.installedMiners = []
       state.customPools = []
@@ -2521,35 +2829,65 @@
     void refreshMiniConsole()
   }
 
-  const updateInstallConsent = () => {
-    const button = q('#install-module')
-    if (button) button.disabled = !checked('#install-confirm-downloads') || !checked('#install-confirm-boundary')
+  async function applyPackageUpdate(offer, { initial = false } = {}) {
+    if (!offer || state.updateTask) return
+    const remote = offer.method === 'installModuleUpdate'
+    const name = offer.id || 'Mining'
+    const errorLabel = q(initial ? '#install-module-error' : '#mining-update-error')
+    const progress = initial ? '#install-progress' : '#module-update-progress'
+    const params = offer.id ? { minerId: offer.id, version: offer.version } : { version: offer.version }
+    state.updateTask = { ...offer, progress, canCancel: remote || Boolean(offer.id) }
+    errorLabel.hidden = true
+    renderModuleUpdate()
+    setProgress(progress, `${offer.method === 'install' ? 'Verifying' : 'Downloading'} ${name} ${offer.version}…`, 0, 0)
+    try {
+      if (!initial && !offer.id) {
+        state.status = await request('status')
+        if (state.status.runningJobs?.length) throw new Error('Stop active mining jobs to update the module.')
+      }
+      const result = await request(offer.method, params)
+      if (!offer.id) {
+        if (!result?.installed || result.installedVersion !== offer.version) throw new Error('The requested version was not installed. Check for updates again.')
+        window.location.reload()
+        return
+      }
+      await refreshData()
+      showToast(`${name} ${offer.version} installed`)
+    } catch (error) {
+      errorLabel.textContent = error.message
+      errorLabel.hidden = false
+    } finally {
+      state.updateTask = null
+      clearProgress(progress)
+      renderModuleUpdate()
+    }
   }
-  qa('#install-confirm-downloads, #install-confirm-boundary').forEach((input) => input.addEventListener('change', updateInstallConsent))
 
-  q('#install-module')?.addEventListener('click', async () => {
-    const button = q('#install-module')
-    button.disabled = true
-    setProgress('#install-progress', 'Checking the GitHub release...', 1, 4)
-    try {
-      const update = await refreshModuleUpdate(true)
-      const remoteAvailable = Boolean(update?.latestVersion) && (update?.installable === true || update?.updateAvailable === true)
-      if (!remoteAvailable) throw new Error(update?.error || 'No compatible Mining module release is available on GitHub')
-      setProgress('#install-progress', `Downloading module ${update.latestVersion}...`, 2, 4)
-      await request('installModuleUpdate', { version: update.latestVersion })
-      setProgress('#install-progress', 'Package verified and installed.', 4, 4)
-      window.location.reload()
-    } catch (error) { showError(error) } finally { button.disabled = false }
+  q('#install-module')?.addEventListener('click', () => void applyPackageUpdate(moduleOffer(), { initial: true }))
+  q('#install-bundled-module')?.addEventListener('click', () => void applyPackageUpdate(moduleOffer({ bundledOnly: true }), { initial: true }))
+  q('#install-module-update')?.addEventListener('click', () => void applyPackageUpdate(moduleOffer()))
+  q('#miner-update-rows')?.addEventListener('click', event => {
+    const button = event.target.closest('[data-miner-update]')
+    if (!button) return
+    const miner = installedMinerUpdates().find(row => row.current.id === button.dataset.minerUpdate)
+    void applyPackageUpdate(miner?.offer)
   })
-  q('#view-module-manifest')?.addEventListener('click', async () => {
+  qa('[data-cancel-update]').forEach(button => button.addEventListener('click', async () => {
+    const task = state.updateTask
+    if (!task?.canCancel) return
     try {
-      const manifest = await request('manifest')
-      showToast(`Module ${manifest.version}: ${manifest.files.length} files in package manifest`)
+      const response = task.id ? await request('cancelMinerDownload', { minerId: task.id }) : await request('cancelModuleDownload')
+      if (response?.ok === false) showToast('No download is active yet.')
     } catch (error) { showError(error) }
-  })
+  }))
+
   q('#refresh-dashboard')?.addEventListener('click', () => void Promise.all([refreshData(), refreshModuleUpdate(true)]).catch(showError))
   q('#quick-start-dashboard')?.addEventListener('click', () => {
     const preferredCoinId = state.context.selectedCoinId || state.quickCoinId || value('#job-coin')
+    if (preferredCoinId === 'altbase') {
+      setScreen('altbase')
+      return
+    }
     const coinId = quickPoolsForCoin(preferredCoinId).length > 0
       ? preferredCoinId
       : (state.catalog?.coins || []).find((coin) => quickPoolsForCoin(coin.id).length > 0)?.id
@@ -2557,17 +2895,6 @@
     void openQuickStartForCoin(coinId).catch(showError)
   })
   q('#refresh-catalog')?.addEventListener('click', () => void refreshData().then(() => showToast('Bundled catalog refreshed')).catch(showError))
-  q('#refresh-miners')?.addEventListener('click', () => {
-    const button = q('#refresh-miners')
-    button.disabled = true
-    void refreshMinerUpdates(true)
-      .then(() => {
-        const available = state.minerUpdates.filter((entry) => entry.updateAvailable).length
-        showToast(available ? `${available} upstream miner update${available === 1 ? '' : 's'} available` : 'All upstream miner repositories are up to date')
-      })
-      .catch(showError)
-      .finally(() => { button.disabled = false })
-  })
   q('#detect-hardware')?.addEventListener('click', async () => {
     const button = q('#detect-hardware')
     button.disabled = true
@@ -2578,32 +2905,17 @@
     button.disabled = true
     try { state.hardware = await request('hardware'); renderHardware(); showToast('Hardware detection refreshed') } catch (error) { showError(error) } finally { button.disabled = false }
   })
-  q('#refresh-module')?.addEventListener('click', () => {
-    const button = q('#refresh-module')
+  q('#refresh-module')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget
     button.disabled = true
-    void Promise.all([refreshData(), refreshModuleUpdate(true)])
-      .then(() => {
-        if (state.moduleUpdate?.error) throw new Error(`Mining update check failed: ${state.moduleUpdate.error}`)
-        const availableVersion = state.moduleUpdate?.updateAvailable
-          ? state.moduleUpdate.latestVersion
-          : state.status?.updateAvailable
-            ? state.status.bundledVersion
-            : null
-        showToast(availableVersion ? `Mining module ${availableVersion} is available` : 'Mining module is up to date')
-      })
-      .catch(showError)
-      .finally(() => { button.disabled = false })
-  })
-  q('#install-module-update')?.addEventListener('click', async () => {
-    const button = q('#install-module-update')
-    const remoteAvailable = state.moduleUpdate?.updateAvailable && state.moduleUpdate.latestVersion
-    if (!remoteAvailable && !state.status?.updateAvailable) return
-    button.disabled = true
+    q('span', button).textContent = 'Checking…'
     try {
-      if (remoteAvailable) await request('installModuleUpdate', { version: state.moduleUpdate.latestVersion })
-      else await request('install')
-      window.location.reload()
-    } catch (error) { showError(error) } finally { button.disabled = false }
+      await refreshData()
+      await Promise.all([refreshModuleUpdate(true), refreshMinerUpdates(true)])
+    } catch (error) { showError(error) } finally {
+      button.disabled = false
+      q('span', button).textContent = 'Check for updates'
+    }
   })
   q('#verify-module')?.addEventListener('click', async () => {
     try { const result = await request('verify'); showToast(`Verified ${result.files} module files`) } catch (error) { showError(error) }
@@ -2739,8 +3051,11 @@
         selectedCoinId: nextSelectedCoinId,
         entryMode: nextEntryMode,
         theme: event.data.theme || 'dark',
+        language: event.data.language || 'en',
       }
       document.body.classList.toggle('light-module', state.context.theme === 'light')
+      renderAltbaseMining()
+      renderAltbaseActivity()
       if (state.catalog) {
         renderCoinOptions()
         renderPools()
@@ -2757,10 +3072,14 @@
 
   if (host?.onEvent) host.onEvent((event) => {
     if (event?.type === 'module-download-progress') {
-      setProgress('#install-progress', `${event.resumed ? 'Continuing' : 'Downloading'} module ${event.version}...`, event.received, event.total)
-      setProgress('#module-update-progress', `${event.resumed ? 'Continuing' : 'Downloading'} module ${event.version}...`, event.received, event.total)
+      if (state.updateTask?.method === 'installModuleUpdate' && event.version === state.updateTask.version) {
+        setProgress(state.updateTask.progress, `${event.resumed ? 'Continuing' : 'Downloading'} Mining ${event.version}…`, event.received, event.total)
+      }
     }
     if (event?.type === 'miner-download-progress') {
+      if (state.updateTask?.id === event.minerId && state.updateTask.version === event.version) {
+        setProgress(state.updateTask.progress, `${event.resumed ? 'Continuing' : 'Downloading'} ${event.minerId} ${event.version}…`, event.received, event.total)
+      }
       setProgress('#miner-progress', `${event.resumed ? 'Continuing' : 'Downloading'} ${event.minerId} ${event.version}...`, event.received, event.total)
       if (q('#quick-start-dialog')?.open) {
         setProgress('#quick-start-progress', `${event.resumed ? 'Continuing' : 'Downloading'} ${event.minerId} ${event.version}...`, event.received, event.total)
@@ -2809,9 +3128,6 @@
         ])
       }
       state.status = await request('status')
-      if (state.status.installed && state.status.updateAvailable && (state.status.runningJobs || []).length === 0) {
-        state.status = await request('install')
-      }
       void refreshModuleUpdate(false).catch(() => undefined)
       if (!state.status.installed) setScreen('install')
       else {
@@ -2820,7 +3136,7 @@
             ? 'dashboard'
             : requestedScreen
         setScreen(initialScreen)
-        if (state.context.entryMode === 'coin' && state.context.selectedCoinId) {
+        if (initialScreen === 'dashboard' && state.context.entryMode === 'coin' && state.context.selectedCoinId) {
           state.autoOpenedCoinId = state.context.selectedCoinId
           await openQuickStartForCoin(state.context.selectedCoinId)
         }

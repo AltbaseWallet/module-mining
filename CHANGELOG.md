@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.19 — Altbase Coin CPU mining controls
+
+- Let users select the number of logical CPU threads for Altbase Coin mining.
+- Share one Stratum connection across the hashing threads and give each thread a distinct nonce range.
+- Show active Altbase Coin mining, hashrate and accepted shares in the Mining dashboard, with a stop control.
+
+## 0.1.17 — Simpler mining updates
+
+- Install the Mining module from one primary action that shows its version and source.
+- Mark available updates with a circular download indicator. Show installed and offered versions for the module and installed miners together.
+- Show download progress, cancellation, and update check failures in the same view.
+- Apply module updates after the user selects Update.
+
+## 0.1.16 — Altbase Coin mining
+
+- Run Altbase Coin SHA-256d CPU mining from the optional Mining module.
+- Add CPU and GPU controls for ALTB. GPU start remains disabled until a compatible miner is available.
+- Offer installation of the wallet's bundled module alongside GitHub releases.
+
 ## 0.1.15 — Local module freedom and current wallet integration
 
 - Allow locally modified unsigned module packages in the current wallet host while retaining package integrity checks.

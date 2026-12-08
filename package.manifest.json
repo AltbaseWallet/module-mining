@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "id": "mining",
-  "version": "0.1.14",
+  "version": "0.1.19",
   "releaseEpoch": 2,
-  "generatedAt": "2026-11-12T21:50:49.362Z",
+  "generatedAt": "2026-12-08T14:36:57.840Z",
   "walletApi": {
     "min": "1.0.0",
     "maxExclusive": "2.0.0"
@@ -196,8 +196,8 @@
     },
     {
       "path": "dist/frontend/index.html",
-      "size": 874525,
-      "sha256": "5897652ef1cf15b2427177bd341191da89d80aae0fab5acb3516aa86d75c52fa"
+      "size": 892867,
+      "sha256": "a16643c93e1aa2b38f53c125536de023f0d357fe53ed460b3a2c79ed701ae331"
     },
     {
       "path": "dist/src/adapters/common.d.ts",
@@ -270,6 +270,11 @@
       "sha256": "d8db64967440056dae633df746ad7df4b6b2a7a75f2ca290e0da787eed7ba770"
     },
     {
+      "path": "dist/src/altbase-cpu-worker.cjs",
+      "size": 9112,
+      "sha256": "ea95984878bf69b9c360c437565274a4c391951f95fc070ce5e15b5dd456b280"
+    },
+    {
       "path": "dist/src/catalog/download.d.ts",
       "size": 374,
       "sha256": "79287e67dfb6285381be4d572e5e8f78cc29d1d602aaedc33a48a2c020516d75"
@@ -331,18 +336,28 @@
     },
     {
       "path": "dist/src/index.d.ts",
-      "size": 410,
-      "sha256": "e0359bef19a6a23d78688798d5f63b403d69de3258e772ac399fb1135bee2b7d"
+      "size": 456,
+      "sha256": "0f69d36f87009e094f01e7298b9d53a855abb59ec63dd0fb7b51b2d54ea0618f"
     },
     {
       "path": "dist/src/index.js",
-      "size": 410,
-      "sha256": "e0359bef19a6a23d78688798d5f63b403d69de3258e772ac399fb1135bee2b7d"
+      "size": 456,
+      "sha256": "0f69d36f87009e094f01e7298b9d53a855abb59ec63dd0fb7b51b2d54ea0618f"
     },
     {
       "path": "dist/src/runtime-bundle.js",
-      "size": 78901,
-      "sha256": "2b57ad837830216b8eedc70b63ccf786994a9e4edd0a26a06b441620cf269cd6"
+      "size": 83732,
+      "sha256": "5b4dddc1b9d7388108f5f97f262151fff3e827aea54788af9990e5369fcb4464"
+    },
+    {
+      "path": "dist/src/runtime/altbaseCpuMiner.d.ts",
+      "size": 1254,
+      "sha256": "0838c43f759f7ba020fe18abc89ca088ad35098cb5a04489dc344520526d369a"
+    },
+    {
+      "path": "dist/src/runtime/altbaseCpuMiner.js",
+      "size": 5860,
+      "sha256": "174641df2a7a99db7fd831e6508ce6e9f6c7e228112591f9c5fc76ca1f37365f"
     },
     {
       "path": "dist/src/runtime/launcher.d.ts",
@@ -442,12 +457,12 @@
     {
       "path": "module.json",
       "size": 900,
-      "sha256": "cf1fd5a5f331ff73dccd9407e6595d0dd6185612f139f2a8460071665450ad26"
+      "sha256": "1a458e275a934d78e4e9f6d3fcf4d454a3d1e19949ab58f93fc49e55b55efcc4"
     },
     {
       "path": "package.json",
       "size": 356,
-      "sha256": "82b20dc7d1d48bfb1203f5a234b4a6a38eb68ae638f0b4d68d219eb704297a04"
+      "sha256": "3372bca8d79e04ad56ee9346c2843cc907989df40a647becc8860b6bff00ef03"
     }
   ]
 }
